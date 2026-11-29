@@ -244,7 +244,7 @@ D1215	null
 D1216	null
 D1217	Boolean true
 D1218	Boolean false
-D1219	List[Interval[DateTime 2020-03-01, DateTime 2020-03-01], Interval[DateTime 2020-03-01T10:00:00.000, DateTime 2020-03-01T10:00:00.000]]
+D1219	List[Interval[DateTime 2020-03-01, DateTime 2020-03-01]]
 D122	Boolean true
 D1220	null
 D1221	DateTime 2020-03-01
@@ -267,7 +267,7 @@ D1236	null
 D1237	null
 D1238	null
 D1239	null
-D124	List[Interval[DateTime 2020-03-01, DateTime 2020-03-01], Interval[DateTime 2020-03-01T10:00:00.000, DateTime 2020-03-01T10:00:00.000]]
+D124	List[Interval[DateTime 2020-03-01, DateTime 2020-03-01]]
 D1240	null
 D1241	null
 D1242	null

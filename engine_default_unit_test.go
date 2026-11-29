@@ -837,8 +837,12 @@ func TestTheDiagnosticNamesTheOperationTheAuthorWrote(t *testing.T) {
 func TestCollapsePerMergesWhatIsWithinAStep(t *testing.T) {
 	const twoApart = "collapse {Interval[1, 3], Interval[5, 7]}"
 	for _, tt := range []struct{ per, want string }{
-		// One point lies between them, so one step closes it and none does not.
-		{" per 1", "{Interval[1, 7]}"},
+		// One point lies between them. Plan 027 (D2): two intervals merge when
+		// low <= high + per, so per 1 answers what no per answers — «If the per
+		// argument is null, a per value will be constructed based on the coarsest
+		// precision» — and a step of 2 closes the gap.
+		{" per 1", "{Interval[1, 3], Interval[5, 7]}"},
+		{" per 2", "{Interval[1, 7]}"},
 		{" per 3", "{Interval[1, 7]}"},
 		{" per 0", "{Interval[1, 3], Interval[5, 7]}"},
 		{"", "{Interval[1, 3], Interval[5, 7]}"},
@@ -860,7 +864,9 @@ func TestCollapsePerMergesWhatIsWithinAStep(t *testing.T) {
 		{"quantities", "collapse {Interval[1 'cm', 3 'cm'], Interval[5 'cm', 7 'cm']} per 2 'cm'", "{Interval[1 'cm', 7 'cm']}"},
 		// A step written in another scale of the same dimension converts first.
 		{"a step in millimeters", "collapse {Interval[1 'cm', 3 'cm'], Interval[5 'cm', 7 'cm']} per 20 'mm'", "{Interval[1 'cm', 7 'cm']}"},
-		{"dates, one day apart", "collapse {Interval[@2020-01-01, @2020-01-03], Interval[@2020-01-05, @2020-01-07]} per 1 day", "{Interval[2020-01-01, 2020-01-07]}"},
+		// Plan 027: a day apart does not meet at the day (Java and cql-execution, r027b D59); two days reach.
+		{"dates, one day apart", "collapse {Interval[@2020-01-01, @2020-01-03], Interval[@2020-01-05, @2020-01-07]} per 1 day", "{Interval[2020-01-01, 2020-01-03], Interval[2020-01-05, 2020-01-07]}"},
+		{"dates, one day apart, two days", "collapse {Interval[@2020-01-01, @2020-01-03], Interval[@2020-01-05, @2020-01-07]} per 2 days", "{Interval[2020-01-01, 2020-01-07]}"},
 		{"dates, two days apart", "collapse {Interval[@2020-01-01, @2020-01-03], Interval[@2020-01-06, @2020-01-07]} per 1 day", "{Interval[2020-01-01, 2020-01-03], Interval[2020-01-06, 2020-01-07]}"},
 	} {
 		if got := evalDefaultUnit(t, tt.expr); got != tt.want {
@@ -895,14 +901,15 @@ func TestCollapsePerMergesWhatIsWithinAStep(t *testing.T) {
 	// and closed answered the same, which the rest of the package does not do.
 	for _, tt := range []struct{ expr, want string }{
 		// [1, 3) holds up to 2, so the gap to [5, 7] is two points, not one.
-		{"collapse {Interval[1, 3), Interval[5, 7]} per 1", "{Interval[1, 3), Interval[5, 7]}"},
-		{"collapse {Interval[1, 3), Interval[5, 7]} per 2", "{Interval[1, 7]}"},
+		// Plan 027: end of [1, 3) is 2, and 5 <= 2 + per merges from per 3.
+		{"collapse {Interval[1, 3), Interval[5, 7]} per 2", "{Interval[1, 3), Interval[5, 7]}"},
+		{"collapse {Interval[1, 3), Interval[5, 7]} per 3", "{Interval[1, 7]}"},
 		// (5, 7] starts at 6, so it is the low bound that moves in.
-		{"collapse {Interval[1, 3], Interval(5, 7]} per 1", "{Interval[1, 3], Interval(5, 7]}"},
-		{"collapse {Interval[1, 3], Interval(5, 7]} per 2", "{Interval[1, 7]}"},
+		{"collapse {Interval[1, 3], Interval(5, 7]} per 2", "{Interval[1, 3], Interval(5, 7]}"},
+		{"collapse {Interval[1, 3], Interval(5, 7]} per 3", "{Interval[1, 7]}"},
 		// Both open: three points between them.
-		{"collapse {Interval[1, 3), Interval(5, 7]} per 2", "{Interval[1, 3), Interval(5, 7]}"},
-		{"collapse {Interval[1, 3), Interval(5, 7]} per 3", "{Interval[1, 7]}"},
+		{"collapse {Interval[1, 3), Interval(5, 7]} per 3", "{Interval[1, 3), Interval(5, 7]}"},
+		{"collapse {Interval[1, 3), Interval(5, 7]} per 4", "{Interval[1, 7]}"},
 	} {
 		if got := evalDefaultUnit(t, tt.expr); got != tt.want {
 			t.Errorf("%s = %s, want %s", tt.expr, got, tt.want)
@@ -911,10 +918,10 @@ func TestCollapsePerMergesWhatIsWithinAStep(t *testing.T) {
 
 	// A chain merges through, and one link too far away breaks it.
 	for _, tt := range []struct{ expr, want string }{
-		{"collapse {Interval[1, 3], Interval[5, 7], Interval[9, 11]} per 1", "{Interval[1, 11]}"},
-		{"collapse {Interval[1, 3], Interval[5, 7], Interval[20, 21]} per 1", "{Interval[1, 7], Interval[20, 21]}"},
+		{"collapse {Interval[1, 3], Interval[5, 7], Interval[9, 11]} per 2", "{Interval[1, 11]}"},
+		{"collapse {Interval[1, 3], Interval[5, 7], Interval[20, 21]} per 2", "{Interval[1, 7], Interval[20, 21]}"},
 		// The order they are written in does not decide it; they are sorted first.
-		{"collapse {Interval[9, 11], Interval[1, 3], Interval[5, 7]} per 1", "{Interval[1, 11]}"},
+		{"collapse {Interval[9, 11], Interval[1, 3], Interval[5, 7]} per 2", "{Interval[1, 11]}"},
 	} {
 		if got := evalDefaultUnit(t, tt.expr); got != tt.want {
 			t.Errorf("%s = %s, want %s", tt.expr, got, tt.want)
@@ -1118,13 +1125,16 @@ func TestTheStepOfACollapseFollowsTheArithmeticItIsMadeOf(t *testing.T) {
 			"{Interval[1 'cm', 3 'cm'], Interval[5 'cm', 7 'cm']}"},
 		{"a bare step over quantities", "collapse {Interval[1 'cm', 3 'cm'], Interval[5 'cm', 7 'cm']} per 2",
 			"{Interval[1 'cm', 7 'cm']}"},
-		{"the UCUM day code", "collapse {Interval[@2020-01-01, @2020-01-03], Interval[@2020-01-05, @2020-01-07]} per 1 'd'",
+		{"the UCUM day code", "collapse {Interval[@2020-01-01, @2020-01-03], Interval[@2020-01-05, @2020-01-07]} per 2 'd'",
 			"{Interval[2020-01-01, 2020-01-07]}"},
 		{"a calendar year", "collapse {Interval[@2020-01-01, @2020-06-01], Interval[@2021-01-01, @2021-06-01]} per 1 year",
 			"{Interval[2020-01-01, 2021-06-01]}"},
 		{"the UCUM year code", "collapse {Interval[@2020-01-01, @2020-06-01], Interval[@2021-01-01, @2021-06-01]} per 1 'a'",
 			"{Interval[2020-01-01, 2020-06-01], Interval[2021-01-01, 2021-06-01]}"},
+		// Plan 027: May is not within a month of March; within two it is.
 		{"months, at month precision", "collapse {Interval[@2020-01, @2020-03], Interval[@2020-05, @2020-07]} per 1 month",
+			"{Interval[2020-01, 2020-03], Interval[2020-05, 2020-07]}"},
+		{"months, two of them", "collapse {Interval[@2020-01, @2020-03], Interval[@2020-05, @2020-07]} per 2 months",
 			"{Interval[2020-01, 2020-07]}"},
 		{"hours", "collapse {Interval[@2020-01-01T10:00:00, @2020-01-01T11:00:00], Interval[@2020-01-01T13:00:00, @2020-01-01T14:00:00]} per 2 hours",
 			"{Interval[2020-01-01T10:00:00, 2020-01-01T14:00:00]}"},
@@ -1230,7 +1240,7 @@ func TestAStepThatCannotBeTakenStillAsksWhetherTheBoundsTouch(t *testing.T) {
 			"collapse {Interval[@9999-12-28, @9999-12-31], Interval[@9999-12-31, @9999-12-31]} per 1000 years",
 			"{Interval[9999-12-28, 9999-12-31]}"},
 		{"the start of the calendar",
-			"collapse {Interval[@0001-01-01, @0001-01-02], Interval[@0001-01-04, @0001-01-05]} per 1 day",
+			"collapse {Interval[@0001-01-01, @0001-01-02], Interval[@0001-01-04, @0001-01-05]} per 2 days",
 			"{Interval[0001-01-01, 0001-01-05]}"},
 	} {
 		if got := evalDefaultUnit(t, tt.expr); got != tt.want {
@@ -1299,10 +1309,12 @@ func TestTimeStepsWrapAtMidnight(t *testing.T) {
 // integer one does at every step width.
 func TestALongBoundIsAnIntegerBound(t *testing.T) {
 	for _, tt := range []struct{ expr, want string }{
-		{"collapse {Interval[1L, 3L], Interval[5L, 7L]} per 1", "{Interval[1, 7]}"},
-		{"collapse {Interval[1L, 3L], Interval[5L, 7L]} per 1L", "{Interval[1, 7]}"},
-		{"collapse {Interval[1L, 3L], Interval[8L, 9L]} per 1", "{Interval[1, 3], Interval[8, 9]}"},
-		{"collapse {Interval[1, 3], Interval[5, 7]} per 1L", "{Interval[1, 7]}"},
+		// Plan 027 (D2): low <= high + per, as for an Integer.
+		{"collapse {Interval[1L, 3L], Interval[5L, 7L]} per 1", "{Interval[1, 3], Interval[5, 7]}"},
+		{"collapse {Interval[1L, 3L], Interval[5L, 7L]} per 2", "{Interval[1, 7]}"},
+		{"collapse {Interval[1L, 3L], Interval[5L, 7L]} per 2L", "{Interval[1, 7]}"},
+		{"collapse {Interval[1L, 3L], Interval[8L, 9L]} per 2", "{Interval[1, 3], Interval[8, 9]}"},
+		{"collapse {Interval[1, 3], Interval[5, 7]} per 2L", "{Interval[1, 7]}"},
 	} {
 		if got := evalDefaultUnit(t, tt.expr); got != tt.want {
 			t.Errorf("%s = %s, want %s", tt.expr, got, tt.want)

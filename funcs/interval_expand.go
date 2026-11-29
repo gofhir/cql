@@ -410,6 +410,27 @@ func datePartsRank(parts int) int {
 // rankUnits are the units a rank names. The week has none: it is seven days.
 var rankUnits = [...]string{"year", "month", "", "day", "hour", precMinute, precSecond, precMillisecond}
 
+// coarsestTemporalUnit is the unit of the coarsest precision among the temporal
+// boundaries of the intervals, and whether there is any boundary to read it from.
+// A week names no precision: a Date of its width is a day.
+func coarsestTemporalUnit(all []cqltypes.Interval) (string, bool) {
+	rank := len(rankUnits)
+	for _, iv := range all {
+		for _, b := range []fptypes.Value{iv.Low, iv.High} {
+			if r := temporalRank(b); r >= 0 {
+				rank = min(rank, r)
+			}
+		}
+	}
+	if rank == len(rankUnits) {
+		return "", false
+	}
+	if unit := rankUnits[max(rank, 0)]; unit != "" {
+		return unit, true
+	}
+	return "day", true
+}
+
 // expandTemporal expands Date, DateTime and Time intervals. all is the input
 // as it came: a per left out is read from it, and it is ordered and merged here.
 func expandTemporal(all, live []cqltypes.Interval, perAmount decimal.Decimal, perUnit string, limit int) (fptypes.Collection, error) {
@@ -421,21 +442,9 @@ func expandTemporal(all, live []cqltypes.Interval, perAmount decimal.Decimal, pe
 	if unit == "" || unit == "1" {
 		// «a per value will be constructed based on the coarsest precision of
 		// the boundaries of the intervals in the input set».
-		rank := len(rankUnits)
-		for _, iv := range all {
-			for _, b := range []fptypes.Value{iv.Low, iv.High} {
-				if r := temporalRank(b); r >= 0 {
-					rank = min(rank, r)
-				}
-			}
-		}
-		if rank == len(rankUnits) {
+		var ok bool
+		if unit, ok = coarsestTemporalUnit(all); !ok {
 			return nil, nil
-		}
-		// A week names no precision: a Date of its width is a day.
-		unit = rankUnits[max(rank, 0)]
-		if unit == "" {
-			unit = "day"
 		}
 	}
 	unit, err := normalizeTemporalUnit(unit)

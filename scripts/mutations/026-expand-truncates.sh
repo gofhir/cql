@@ -91,7 +91,7 @@ mutations = [
     ("a bound less precise than per contributes",
      (X, "if lr < perRank || hr < perRank {", "if lr < perRank-99 || hr < perRank-99 {"), COARSE, "want"),
     ("per is inferred from the finest bound",
-     (X, "\t\t\t\t\trank = min(rank, r)", "\t\t\t\t\trank = r"), INFER, "want"),
+     (X, "\t\t\t\trank = min(rank, r)", "\t\t\t\trank = r"), INFER, "want"),
     ("a week is a day",
      (X, "amount, unit = amount*7, \"day\"", "amount, unit = amount, \"day\""), AREA, MOVED),
     # Open bounds.
