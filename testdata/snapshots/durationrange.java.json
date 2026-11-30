@@ -1,7 +1,7 @@
 {
   "library" : "corpus durationrange.cql",
   "sourceSha256" : "09017306a337431ebe31982916eaa645426ee683d4cd18a814539da64da06247",
-  "engine" : "5.4.0",
+  "engine" : "5.8.0",
   "evaluationDateTime" : "2026-01-01T00:00:00-03:00",
   "results" : {
     "D0" : {
@@ -7748,20 +7748,56 @@
       "highClosed" : true
     },
     "D1923" : {
-      "error" : "InvalidInterval",
-      "message" : "Invalid Interval - the ending boundary (-2147447297) must be greater than or equal to the starting boundary (2147460000)."
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "2147460000"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "-2147447297"
+      },
+      "highClosed" : true
     },
     "D1924" : {
-      "error" : "InvalidInterval",
-      "message" : "Invalid Interval - the ending boundary (-2147447297) must be greater than or equal to the starting boundary (2147460000)."
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "2147460000"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "-2147447297"
+      },
+      "highClosed" : true
     },
     "D1925" : {
-      "error" : "InvalidInterval",
-      "message" : "Invalid Interval - the ending boundary (-2147460000) must be greater than or equal to the starting boundary (2147447297)."
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "2147447297"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "-2147460000"
+      },
+      "highClosed" : true
     },
     "D1926" : {
-      "error" : "InvalidInterval",
-      "message" : "Invalid Interval - the ending boundary (-2147460000) must be greater than or equal to the starting boundary (2147447297)."
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "2147447297"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "-2147460000"
+      },
+      "highClosed" : true
     },
     "D1927" : {
       "type" : "Interval",
@@ -7868,20 +7904,56 @@
       "highClosed" : true
     },
     "D1935" : {
-      "error" : "InvalidInterval",
-      "message" : "Invalid Interval - the ending boundary (-2147483597) must be greater than or equal to the starting boundary (2147483640)."
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "2147483640"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "-2147483597"
+      },
+      "highClosed" : true
     },
     "D1936" : {
-      "error" : "InvalidInterval",
-      "message" : "Invalid Interval - the ending boundary (-2147483597) must be greater than or equal to the starting boundary (2147483640)."
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "2147483640"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "-2147483597"
+      },
+      "highClosed" : true
     },
     "D1937" : {
-      "error" : "InvalidInterval",
-      "message" : "Invalid Interval - the ending boundary (-2147483640) must be greater than or equal to the starting boundary (2147483597)."
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "2147483597"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "-2147483640"
+      },
+      "highClosed" : true
     },
     "D1938" : {
-      "error" : "InvalidInterval",
-      "message" : "Invalid Interval - the ending boundary (-2147483640) must be greater than or equal to the starting boundary (2147483597)."
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "2147483597"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "-2147483640"
+      },
+      "highClosed" : true
     },
     "D1939" : {
       "type" : "Interval",
@@ -7936,13 +8008,31 @@
       "highClosed" : true
     },
     "D1943" : {
-      "error" : "InvalidInterval",
-      "message" : "Invalid Interval - the ending boundary (0) must be greater than or equal to the starting boundary (1616567297)."
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "1616567297"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "0"
+      },
+      "highClosed" : true
     },
     "D1944" : null,
     "D1945" : {
-      "error" : "InvalidInterval",
-      "message" : "Invalid Interval - the ending boundary (457032704) must be greater than or equal to the starting boundary (2073600001)."
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "2073600001"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "457032704"
+      },
+      "highClosed" : true
     },
     "D1946" : {
       "type" : "Integer",

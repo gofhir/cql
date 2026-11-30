@@ -1,7 +1,7 @@
 {
   "library" : "corpus arithmetic.cql",
   "sourceSha256" : "39051ea41fc207380fb7282eb5a9fe01b3bdf71c4b10616f83f7c82be90030df",
-  "engine" : "5.4.0",
+  "engine" : "5.8.0",
   "evaluationDateTime" : "2026-01-01T00:00:00-03:00",
   "results" : {
     "D0" : {
@@ -1517,10 +1517,7 @@
       "type" : "Decimal",
       "value" : "-2999.87654322"
     },
-    "D535" : {
-      "type" : "Integer",
-      "value" : "0"
-    },
+    "D535" : null,
     "D536" : {
       "type" : "Integer",
       "value" : "-3"
@@ -2181,10 +2178,7 @@
       "type" : "Decimal",
       "value" : "-24.0"
     },
-    "D755" : {
-      "type" : "Integer",
-      "value" : "0"
-    },
+    "D755" : null,
     "D756" : null,
     "D757" : null,
     "D758" : {

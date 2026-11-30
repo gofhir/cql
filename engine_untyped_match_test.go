@@ -17,7 +17,7 @@ import (
 // reference's that holds a value of no type — a Number, a Text or an Object
 // of cql-execution — which the area's oracle does not confirm: the match says
 // the value, and only the oracle, which does not read this engine, says the
-// type. Where Java gives an error, as on Any (D223, D393, D345), nothing else
+// type. Where Java gives an error, as on Any (D223, D393), nothing else
 // would say it. An area with no oracle for these values has no such match.
 func unconfirmedUntypedMatches(t *testing.T, area string, untyped map[string]answers.Answer) []string {
 	t.Helper()

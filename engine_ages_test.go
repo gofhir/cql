@@ -417,7 +417,7 @@ func TestTheAgeOfAPatient(t *testing.T) {
 	}
 }
 
-// TestAgesFromTheReferenceELM evaluates the ELM the Java translator 5.4.0 writes
+// TestAgesFromTheReferenceELM evaluates the ELM the Java translator 5.8.0 writes
 // for testdata/ages/cases.cql: CalculateAge and CalculateAgeAt, with the unit in
 // the precision, and the ToDateTime around a birthDate that the finer units
 // take. The import reads them as the AST's own call, so the answers are those of

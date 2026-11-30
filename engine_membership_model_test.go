@@ -24,7 +24,7 @@ const (
 
 // membershipModelCase is a membership whose operands meet only through the FHIR
 // model's conversions (backlog 1c11, plan 006). node is the overload the Java
-// translator 5.4.0 writes for the expression alone in its library, as the
+// translator 5.8.0 writes for the expression alone in its library, as the
 // harness translates each (3.26.0's choice depended on the definitions before
 // it, backlog 1c13). absent and present
 // are the answers over testdata/membershipmodel/absent.json and present.json:

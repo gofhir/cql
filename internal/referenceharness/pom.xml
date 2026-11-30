@@ -8,17 +8,17 @@
     <dependency>
       <groupId>org.cqframework</groupId>
       <artifactId>cql-to-elm-jvm</artifactId>
-      <version>5.4.0</version>
+      <version>5.8.0</version>
     </dependency>
     <dependency>
       <groupId>org.cqframework</groupId>
       <artifactId>quick</artifactId>
-      <version>5.4.0</version>
+      <version>5.8.0</version>
     </dependency>
     <dependency>
       <groupId>org.cqframework</groupId>
       <artifactId>engine-jvm</artifactId>
-      <version>5.4.0</version>
+      <version>5.8.0</version>
     </dependency>
     <dependency>
       <!-- The FHIR data provider and the R4 model resolver of the same engine,
@@ -26,7 +26,7 @@
            over expressions without data. -->
       <groupId>org.cqframework</groupId>
       <artifactId>engine-fhir-jvm</artifactId>
-      <version>5.4.0</version>
+      <version>5.8.0</version>
     </dependency>
     <dependency>
       <groupId>org.slf4j</groupId>

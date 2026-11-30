@@ -23,7 +23,7 @@ trap 'rm -rf "$work"' EXIT
 # would change the references under both runs alike, where their comparison
 # cannot see it. The latest LTS of each (plan 007).
 java_image=maven:3.10.0-eclipse-temurin-25
-node_image=node:24.22.1
+node_image=node:24.22.3
 
 areas="arithmetic integer scope types fhir codes codesets membership fhirmembership division units temporal crossmodel decimalstrings quantitystrings decimalliterals suitegaps limits limitsexp conversions durations uncertainty ages differences durationrange intervalbounds mixeddates fractionaloffset expansions collapses"
 

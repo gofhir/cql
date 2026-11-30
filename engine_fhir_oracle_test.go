@@ -1367,17 +1367,11 @@ func TestTheFHIROracleAgreesWhereTheReferencesAgree(t *testing.T) {
 // fhirReferenceDefectValues are the values a reference answers wrong, by
 // definition and reference, with why: the value differs from the oracle's, and
 // the divergence manifest records it as the reference's defect. Each has to
-// differ still.
-var fhirReferenceDefectValues = map[string]string{
-	"D345 java": valueSetCodesystems,
-	"D788 java": valueSetCodesystems,
-}
-
-// valueSetCodesystems is why the Java engine 5.4.0 answers a ValueSet built
-// with no codesystems otherwise than the oracle: it gives the element an empty
-// list, and an element an instance selector does not name is null (CQL,
-// Structured Values).
-const valueSetCodesystems = "the Java engine 5.4.0 gives a ValueSet built without codesystems an empty list of them"
+// differ still, and each has to be exercised: an entry no row reaches, or that
+// the row's answer type no longer lets the check reach, fails the test. None
+// today: the Java engine 5.8.0 answers a ValueSet built without codesystems as
+// the oracle does.
+var fhirReferenceDefectValues = map[string]string{}
 
 // TestTheFHIROracleValuesAreTheReferences holds the values the oracle expects
 // to the references: wherever a reference answers a value of the type the
@@ -1388,6 +1382,7 @@ func TestTheFHIROracleValuesAreTheReferences(t *testing.T) {
 	defs := fhirDefinitions(t)
 	c := readFHIRCorpus(t)
 	checked := 0
+	exercised := map[string]bool{}
 	for _, ref := range []string{"java", "js"} {
 		answers := readReferenceResults(t, "fhir", ref)
 		for _, name := range slices.Sorted(maps.Keys(defs)) {
@@ -1402,13 +1397,21 @@ func TestTheFHIROracleValuesAreTheReferences(t *testing.T) {
 			got := fhirReferenceText(raw)
 			wantType, _, _ := strings.Cut(v.expected, " ")
 			gotType, _, _ := strings.Cut(got, " ")
+			why, excepted := fhirReferenceDefectValues[name+" "+ref]
 			// A Boolean is a verdict, not a value read: the verdicts hold it.
 			if wantType == "System.Boolean" || gotType != wantType ||
 				!strings.HasPrefix(wantType, "FHIR.") && !strings.HasPrefix(wantType, "System.") {
+				if excepted {
+					// An answer that turned into another type (an error, say) is no
+					// longer the value the exception was written about.
+					t.Errorf("%s: %s answers %s, not a value of the type the oracle expects (%s); the exception "+
+						"is not exercised (%s)", name, ref, got, v.expected, why)
+				}
 				continue
 			}
 			checked++
-			if why := fhirReferenceDefectValues[name+" "+ref]; why != "" {
+			if excepted {
+				exercised[name+" "+ref] = true
 				if got == v.expected {
 					t.Errorf("%s: %s answers the oracle's value now; it is no reference defect any longer (%s)", name, ref, why)
 				}
@@ -1417,6 +1420,11 @@ func TestTheFHIROracleValuesAreTheReferences(t *testing.T) {
 			if got != v.expected {
 				t.Errorf("%s: %s answers %s; the oracle expects %s (%s)", name, ref, got, v.expected, v.reason)
 			}
+		}
+	}
+	for _, key := range slices.Sorted(maps.Keys(fhirReferenceDefectValues)) {
+		if !exercised[key] {
+			t.Errorf("%s: no row exercises the exception; remove it from fhirReferenceDefectValues", key)
 		}
 	}
 	if checked == 0 {
