@@ -96,7 +96,7 @@ mutations = [
      ("engine_snapshot_test.go", 'd.GroupID == "org.cqframework"', 'd.GroupID == "info.cqframework"'),
      run("TestTheReferencesAreOfTheirCorpus"), "pom.xml pins no org.cqframework:engine-jvm"),
     ("the probe folded by another translator than the one pinned",
-     ("internal/referenceharness/pom.xml", "<artifactId>cql-to-elm-jvm</artifactId>\n      <version>5.4.0</version>",
+     ("internal/referenceharness/pom.xml", "<artifactId>cql-to-elm-jvm</artifactId>\n      <version>5.8.0</version>",
       "<artifactId>cql-to-elm-jvm</artifactId>\n      <version>9.99.0</version>"), STATIC, 'the harness pins "cql-to-elm 9.99.0"'),
     # What 5.4.0 writes otherwise than 3.26.0 (PR 2).
     ("the context definition compared as an expression",
@@ -120,10 +120,6 @@ mutations = [
      ("engine_fhir_oracle_test.go", "var fhirBothReferencesWrong = map[string]string{\n",
       'var fhirBothReferencesWrong = map[string]string{\n\t"D797": "both fail on a cast to Any",\n'),
      run("TestTheFHIROracleAgreesWhereTheReferencesAgree"), "D797: the references no longer agree"),
-    ("a reference defect of a value gone unnoticed",
-     ("testdata/snapshots/fhir.java.json", '"D345" : {\n      "type" : "ValueSet",\n      "fields" : {\n        "codesystems" : {\n          "type" : "List",\n          "elements" : [ ]\n        },',
-      '"D345" : {\n      "type" : "ValueSet",\n      "fields" : {\n        "codesystems" : null,'),
-     run("TestTheFHIROracleValuesAreTheReferences"), "no reference defect any longer"),
     ("the empty list of ADR 003 decision 8 left to the element",
      ("engine_types_oracle_test.go", 'emptyList := lit == "List<Integer>{}" && t.name == "List" && !of',
       'emptyList := false && lit == "List<Integer>{}" && t.name == "List" && !of'),
@@ -135,8 +131,8 @@ mutations = [
 if os.environ.get("CQL_MUTATIONS_DOCKER") == "1":
     # The reference files depend on the run: two runs of the harness differ.
     mutations.append(("a reference that holds the time of its run",
-        (EVALUATE, 'out.put("results", results);\n        System.out.println(new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT).writeValueAsString(out));\n    }\n\n    /** A Java object',
-         'out.put("results", results);\n        out.put("ranAt", System.nanoTime());\n        System.out.println(new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT).writeValueAsString(out));\n    }\n\n    /** A Java object'),
+        (EVALUATE, 'out.put("results", results);\n        System.out.println(new ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(out));\n    }\n\n    /** A Java object',
+         'out.put("results", results);\n        out.put("ranAt", System.nanoTime());\n        System.out.println(new ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(out));\n    }\n\n    /** A Java object'),
         ["sh", "scripts/references.sh", "check"], "two runs of the harness differ"))
     # A reference in the repository other than the one the harness writes.
     mutations.append(("a reference other than the harness writes",
@@ -149,9 +145,6 @@ if os.environ.get("CQL_MUTATIONS_DOCKER") == "1":
     # toHapi, held by RoundTrip.java before any reference is written (PR 2).
     mutations.append(("toHapi drops a primitive's extensions",
         (EVALUATE, "                ((org.hl7.fhir.r4.model.Element) o).addExtension(e);\n", ""), CHECK, "differ"))
-    mutations.append(("toHapi builds a backbone element by its type's name",
-        (EVALUATE, "block instanceof RuntimeResourceBlockDefinition b\n                            ? toHapi(c, b.newInstance()) : toHapi(c)",
-         "block instanceof RuntimeResourceBlockDefinition b && false\n                            ? toHapi(c, b.newInstance()) : toHapi(c)"), CHECK, "differ"))
     mutations.append(("toHapi writes an Integer primitive as a Decimal",
         (EVALUATE, "p.setValueAsString(java.lang.Integer.toString(i.getValue()));", "p.setValueAsString(java.lang.Integer.toString(i.getValue()) + \".0\");"),
         CHECK, "differ"))

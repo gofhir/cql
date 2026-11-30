@@ -1,0 +1,104 @@
+area	definition	reference	old answer	new answer	class
+arithmetic	D535	java	Integer 0	null	corrected
+arithmetic	D755	java	Integer 0	null	corrected
+differences	D43	java	error InvalidInterval: Invalid Interval - the ending boundary (-1616567296) must be greater than or equal to the starting boundary (1120771073).	{"type":"Interval","low":{"type":"Integer","value":"1120771073"},"lowClosed":true,"high":{"type":"Integer","value":"-1616567296"},"highClosed":true}	still reference defect
+differences	D91	java	error InvalidInterval: Invalid Interval - the ending boundary (-1120771072) must be greater than or equal to the starting boundary (1616567297).	{"type":"Interval","low":{"type":"Integer","value":"1616567297"},"lowClosed":true,"high":{"type":"Integer","value":"-1120771072"},"highClosed":true}	still reference defect
+differences	D227	java	error InvalidInterval: Invalid Interval - the ending boundary (-1222909440) must be greater than or equal to the starting boundary (1600828929).	{"type":"Interval","low":{"type":"Integer","value":"1600828929"},"lowClosed":true,"high":{"type":"Integer","value":"-1222909440"},"highClosed":true}	still reference defect
+differences	D275	java	error InvalidInterval: Invalid Interval - the ending boundary (-1222909441) must be greater than or equal to the starting boundary (1600828928).	{"type":"Interval","low":{"type":"Integer","value":"1600828928"},"lowClosed":true,"high":{"type":"Integer","value":"-1222909441"},"highClosed":true}	still reference defect
+differences	D319	java	error InvalidInterval: Invalid Interval - the ending boundary (-1616567297) must be greater than or equal to the starting boundary (1120771072).	{"type":"Interval","low":{"type":"Integer","value":"1120771072"},"lowClosed":true,"high":{"type":"Integer","value":"-1616567297"},"highClosed":true}	still reference defect
+differences	D367	java	error InvalidInterval: Invalid Interval - the ending boundary (-1120771073) must be greater than or equal to the starting boundary (1616567296).	{"type":"Interval","low":{"type":"Integer","value":"1616567296"},"lowClosed":true,"high":{"type":"Integer","value":"-1120771073"},"highClosed":true}	still reference defect
+durationrange	D1923	java	error InvalidInterval: Invalid Interval - the ending boundary (-2147447297) must be greater than or equal to the starting boundary (2147460000).	{"type":"Interval","low":{"type":"Integer","value":"2147460000"},"lowClosed":true,"high":{"type":"Integer","value":"-2147447297"},"highClosed":true}	still reference defect
+durationrange	D1924	java	error InvalidInterval: Invalid Interval - the ending boundary (-2147447297) must be greater than or equal to the starting boundary (2147460000).	{"type":"Interval","low":{"type":"Integer","value":"2147460000"},"lowClosed":true,"high":{"type":"Integer","value":"-2147447297"},"highClosed":true}	still reference defect
+durationrange	D1925	java	error InvalidInterval: Invalid Interval - the ending boundary (-2147460000) must be greater than or equal to the starting boundary (2147447297).	{"type":"Interval","low":{"type":"Integer","value":"2147447297"},"lowClosed":true,"high":{"type":"Integer","value":"-2147460000"},"highClosed":true}	still reference defect
+durationrange	D1926	java	error InvalidInterval: Invalid Interval - the ending boundary (-2147460000) must be greater than or equal to the starting boundary (2147447297).	{"type":"Interval","low":{"type":"Integer","value":"2147447297"},"lowClosed":true,"high":{"type":"Integer","value":"-2147460000"},"highClosed":true}	still reference defect
+durationrange	D1935	java	error InvalidInterval: Invalid Interval - the ending boundary (-2147483597) must be greater than or equal to the starting boundary (2147483640).	{"type":"Interval","low":{"type":"Integer","value":"2147483640"},"lowClosed":true,"high":{"type":"Integer","value":"-2147483597"},"highClosed":true}	still reference defect
+durationrange	D1936	java	error InvalidInterval: Invalid Interval - the ending boundary (-2147483597) must be greater than or equal to the starting boundary (2147483640).	{"type":"Interval","low":{"type":"Integer","value":"2147483640"},"lowClosed":true,"high":{"type":"Integer","value":"-2147483597"},"highClosed":true}	still reference defect
+durationrange	D1937	java	error InvalidInterval: Invalid Interval - the ending boundary (-2147483640) must be greater than or equal to the starting boundary (2147483597).	{"type":"Interval","low":{"type":"Integer","value":"2147483597"},"lowClosed":true,"high":{"type":"Integer","value":"-2147483640"},"highClosed":true}	still reference defect
+durationrange	D1938	java	error InvalidInterval: Invalid Interval - the ending boundary (-2147483640) must be greater than or equal to the starting boundary (2147483597).	{"type":"Interval","low":{"type":"Integer","value":"2147483597"},"lowClosed":true,"high":{"type":"Integer","value":"-2147483640"},"highClosed":true}	still reference defect
+durationrange	D1943	java	error InvalidInterval: Invalid Interval - the ending boundary (0) must be greater than or equal to the starting boundary (1616567297).	{"type":"Interval","low":{"type":"Integer","value":"1616567297"},"lowClosed":true,"high":{"type":"Integer","value":"0"},"highClosed":true}	still reference defect
+durationrange	D1945	java	error InvalidInterval: Invalid Interval - the ending boundary (457032704) must be greater than or equal to the starting boundary (2073600001).	{"type":"Interval","low":{"type":"Integer","value":"2073600001"},"lowClosed":true,"high":{"type":"Integer","value":"457032704"},"highClosed":true}	still reference defect
+fhir	D322	java	error InvalidCast: Cannot cast FHIR.Quantity {\n  extension: null,\n  id: null,\n  value: FHIR.decimal {\n    extension: null,\n    id: null,\n    value: -5\n  },\n  comparator: null,\n  unit: FHIR.string {\n    extension: null,\n    id: null,\n    value: 'mg'\n  },\n  system: FHIR.uri {\n    extension: null,\n    id: null,\n    value: 'http:\\/\\/unitsofmeasure.org'\n  },\n  code: FHIR.code {\n    extension: null,\n    id: null,\n    value: 'mg'\n  }\n} to org.hl7.elm.r1.NamedTypeSpecifier@….	error InvalidCast: Cannot cast FHIR.Quantity {\n  id: null,\n  extension: null,\n  value: FHIR.decimal {\n    extension: null,\n    id: null,\n    value: -5\n  },\n  comparator: null,\n  unit: FHIR.string {\n    extension: null,\n    id: null,\n    value: 'mg'\n  },\n  system: FHIR.uri {\n    extension: null,\n    id: null,\n    value: 'http:\\/\\/unitsofmeasure.org'\n  },\n  code: FHIR.code {\n    extension: null,\n    id: null,\n    value: 'mg'\n  }\n} to org.hl7.elm.r1.NamedTypeSpecifier@….	still own defect
+fhir	D345	java	{"type":"ValueSet","fields":{"codesystems":{"type":"List","elements":[]},"id":"x","name":null,"version":null}}	{"type":"ValueSet","fields":{"codesystems":null,"id":"x","name":null,"version":null}}	corrected
+fhir	D406	java	error InvalidCast: Cannot cast FHIR.Quantity {\n  extension: null,\n  id: null,\n  value: FHIR.decimal {\n    extension: null,\n    id: null,\n    value: -5\n  },\n  comparator: null,\n  unit: FHIR.string {\n    extension: null,\n    id: null,\n    value: 'mg'\n  },\n  system: FHIR.uri {\n    extension: null,\n    id: null,\n    value: 'http:\\/\\/unitsofmeasure.org'\n  },\n  code: FHIR.code {\n    extension: null,\n    id: null,\n    value: 'mg'\n  }\n} to org.hl7.elm.r1.NamedTypeSpecifier@….	error InvalidCast: Cannot cast FHIR.Quantity {\n  id: null,\n  extension: null,\n  value: FHIR.decimal {\n    extension: null,\n    id: null,\n    value: -5\n  },\n  comparator: null,\n  unit: FHIR.string {\n    extension: null,\n    id: null,\n    value: 'mg'\n  },\n  system: FHIR.uri {\n    extension: null,\n    id: null,\n    value: 'http:\\/\\/unitsofmeasure.org'\n  },\n  code: FHIR.code {\n    extension: null,\n    id: null,\n    value: 'mg'\n  }\n} to org.hl7.elm.r1.NamedTypeSpecifier@….	still agrees
+fhir	D788	java	{"type":"ValueSet","fields":{"codesystems":{"type":"List","elements":[]},"id":"x","name":null,"version":null}}	{"type":"ValueSet","fields":{"codesystems":null,"id":"x","name":null,"version":null}}	corrected
+fhir	D890	java	error InvalidCast: Cannot cast FHIR.Quantity {\n  extension: null,\n  id: null,\n  value: FHIR.decimal {\n    extension: null,\n    id: null,\n    value: -5\n  },\n  comparator: null,\n  unit: FHIR.string {\n    extension: null,\n    id: null,\n    value: 'mg'\n  },\n  system: FHIR.uri {\n    extension: null,\n    id: null,\n    value: 'http:\\/\\/unitsofmeasure.org'\n  },\n  code: FHIR.code {\n    extension: null,\n    id: null,\n    value: 'mg'\n  }\n} to org.hl7.elm.r1.NamedTypeSpecifier@….	error InvalidCast: Cannot cast FHIR.Quantity {\n  id: null,\n  extension: null,\n  value: FHIR.decimal {\n    extension: null,\n    id: null,\n    value: -5\n  },\n  comparator: null,\n  unit: FHIR.string {\n    extension: null,\n    id: null,\n    value: 'mg'\n  },\n  system: FHIR.uri {\n    extension: null,\n    id: null,\n    value: 'http:\\/\\/unitsofmeasure.org'\n  },\n  code: FHIR.code {\n    extension: null,\n    id: null,\n    value: 'mg'\n  }\n} to org.hl7.elm.r1.NamedTypeSpecifier@….	still agrees
+integer	D29	java	Long -4294967292	Long -4294967290	still reference defect
+integer	D36	java	Integer -2	null	corrected
+integer	D41	java	Integer -2147483647	null	corrected
+integer	D44	java	Integer -1294967295	null	corrected
+integer	D51	java	Integer 2147483647	null	corrected
+integer	D65	java	Long 0	Long 65535	corrected
+integer	D83	java	Integer -2147483648	null	corrected
+integer	D90	java	Long 0	Long 1	corrected
+integer	D108	java	Integer -1	null	corrected
+integer	D110	java	Integer 2147483647	null	corrected
+integer	D128	java	Long 0	Long -2	still reference defect
+integer	D135	java	Integer -2147483648	null	corrected
+integer	D139	java	Integer 0	null	corrected
+integer	D148	java	Integer 1294967296	null	corrected
+integer	D154	java	Integer 2147483647	null	corrected
+integer	D158	java	Integer 2147483647	null	corrected
+integer	D167	java	Integer -1294967296	null	corrected
+integer	D175	java	Long 0	Long 1	corrected
+integer	D205	java	error TypeOverflow: The result of the successor operation exceeds the maximum value allowed for the Integer type	null	corrected
+integer	D236	java	Integer -852516353	null	corrected
+integer	D248	java	Long -9223372036854775808	Long -9223372036854775807	corrected
+integer	D249	java	Integer -46338	null	corrected
+integer	D263	java	Integer -2147483648	null	corrected
+integer	D264	java	Long -9223372030412324861	Long -9223372028264841212	still reference defect
+integer	D267	java	Long -9223372036854775808	Long -9223372036854775807	corrected
+integer	D269	java	Integer -2147483648	null	corrected
+integer	D297	java	Long -9223372036854775808	Long 9223372036854775807	corrected
+integer	D315	java	Integer -2147483648	null	corrected
+integer	D324	java	Integer 2147483647	null	corrected
+integer	D328	java	error TypeUnderflow: The result of the predecessor operation precedes the minimum value allowed for the Long type	Long 0	corrected
+integer	D334	java	Long 1582637105740251136	Long 1582637106108737552	still reference defect
+integer	D335	java	Integer -494665728	null	corrected
+integer	D356	java	Long -9223372036854775808	Long -9223372036854775807	corrected
+integer	D360	java	Long -9223372036854775808	Long -9223372036854775807	corrected
+integer	D373	java	Long 3037046842	Long 7332014138	new divergence
+integer	D390	java	Long 4611686025759355697	Long 4611686025759355698	still reference defect
+integer	D395	java	Integer 2147483647	null	corrected
+integer	D411	java	Long 4611686015390387405	Long 4611686015390387404	corrected
+integer	D435	java	Integer 2147483647	null	corrected
+integer	D459	java	Integer 2147483647	null	corrected
+integer	D460	java	Long 0	Long -10	still reference defect
+integer	D472	java	Integer -2147483648	null	corrected
+integer	D482	java	Long -4611686018427387904	Long -4611686018427387903	corrected
+integer	D491	java	Integer 2	null	corrected
+integer	D505	java	Long 0	Long -9223372036854775807	still reference defect
+integer	D518	java	Long -9223372036854775807	Long -9223372036854775806	corrected
+integer	D525	java	Integer 0	null	corrected
+integer	D546	java	Integer 0	null	corrected
+integer	D593	java	Integer -2147483648	null	corrected
+integer	D596	java	Long 0	null	corrected
+integer	D624	java	Long -9223372036854775808	Long -9223372036854775807	corrected
+integer	D652	java	Integer -2147483648	null	corrected
+integer	D684	java	error TypeOverflow: The result of the successor operation exceeds the maximum value allowed for the Integer type	null	corrected
+integer	D692	java	Integer 2147	null	corrected
+integer	D725	java	Long 1	Long 4294967297	still reference defect
+integer	D735	java	Long -9223372036854775808	Long -9223372036854775807	corrected
+integer	D738	java	Long -9223372036854775808	Long -9223372036854775807	corrected
+integer	D749	java	Long 463411	Long 3037463911	still reference defect
+integer	D753	java	Integer 2147	null	corrected
+integer	D756	java	Integer -1294967295	null	corrected
+integer	D762	java	Integer 0	null	corrected
+integer	D799	java	Long 0	Long -9223372036854775808	still reference defect
+integer	D812	java	Integer 0	null	corrected
+integer	D847	java	Integer 1	null	corrected
+integer	D859	java	Long -9223372036854775808	Long -9223372036854775807	corrected
+integer	D871	java	Long -1076607424032407552	null	corrected
+integer	D890	java	Long -9223372036854775808	Long -9223372036854775807	corrected
+integer	D891	java	Long -9223372027743774309	Long -9223372027743774308	corrected
+integer	D904	java	Long 0	Long 2147483648	still reference defect
+integer	D906	java	error TypeUnderflow: The result of the predecessor operation precedes the minimum value allowed for the Long type	Long -9223372036854775808	corrected
+integer	D910	java	Long -3037000500	error TypeOverflow: The result of the successor operation exceeds the maximum value allowed for the Long type	still reference defect
+integer	D918	java	Integer -2147483647	null	corrected
+integer	D953	java	Long 0	null	corrected
+integer	D966	java	Long -9223372036854710270	Long -9223372036854710269	corrected
+integer	D991	java	Integer -1294967295	null	corrected
+limits	D7	java	Long 9223372036854775806	error TypeUnderflow: The result of the predecessor operation precedes the minimum value allowed for the Long type	still reference defect
+runtime	IntegerTruncatePastTheType	java	Integer -1294967296	null	still agrees
+temporal	D1	java	error InvalidDateTime: Invalid date time components Text '2016-12-31T23:59:60.005Z' could not be parsed: Invalid value for SecondOfMinute (valid values 0 - 59): 60	error InvalidDateTime: Invalid date time components Text '2016-12-31T23:59:60.500Z' could not be parsed: Invalid value for SecondOfMinute (valid values 0 - 59): 60	still agrees
+temporal	D1	js	{"type":"DateTime","value":"2016-12-31T23:59:60.005+00:00","precision":"millisecond","instant":"2016-12-31T23:59:60.005Z"}	{"type":"DateTime","value":"2016-12-31T23:59:60.500+00:00","precision":"millisecond","instant":"2016-12-31T23:59:60.500Z"}	still reference defect
+types	D429	java	Boolean True	Boolean False	corrected

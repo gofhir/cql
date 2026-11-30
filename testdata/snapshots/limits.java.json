@@ -1,7 +1,7 @@
 {
   "library" : "corpus limits.cql",
   "sourceSha256" : "1e63a8b8d09be78dc5104df247a689b5b9135738eccfff45b2cf8e08c4e4ae34",
-  "engine" : "5.4.0",
+  "engine" : "5.8.0",
   "evaluationDateTime" : "2026-01-01T00:00:00-03:00",
   "results" : {
     "D0" : {
@@ -33,8 +33,8 @@
       "message" : "The result of the successor operation exceeds the maximum value allowed for the Long type"
     },
     "D7" : {
-      "type" : "Long",
-      "value" : "9223372036854775806"
+      "error" : "TypeUnderflow",
+      "message" : "The result of the predecessor operation precedes the minimum value allowed for the Long type"
     },
     "D8" : {
       "error" : "TypeOverflow",

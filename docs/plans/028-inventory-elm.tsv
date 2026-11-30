@@ -1,0 +1,6 @@
+file	class
+testdata/ages/cases.elm.json	elm changed
+testdata/membership/cases.elm.json	elm changed
+testdata/membershipmodel/cases.elm.json	elm changed
+testdata/mixeddates/cases.elm.json	elm changed
+testdata/reference/probe.expected.json	elm changed

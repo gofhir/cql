@@ -1,5 +1,5 @@
 {
-  "translator": "cql-to-elm 5.4.0",
+  "translator": "cql-to-elm 5.8.0",
   "source": "probe.cql",
   "definitions": [
     {

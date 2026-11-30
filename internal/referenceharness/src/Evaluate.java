@@ -1,12 +1,9 @@
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import tools.jackson.databind.ObjectMapper;
 import ca.uhn.fhir.context.BaseRuntimeChildDefinition;
 import ca.uhn.fhir.context.BaseRuntimeElementCompositeDefinition;
-import ca.uhn.fhir.context.BaseRuntimeElementDefinition;
-import ca.uhn.fhir.context.RuntimeResourceBlockDefinition;
 import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.parser.IParser;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.cqframework.cql.cql2elm.*;
 import org.hl7.elm.r1.ExpressionDef;
 import org.hl7.elm.r1.FunctionDef;
@@ -113,16 +110,20 @@ public class Evaluate {
         for (ExpressionDef def : lib.getStatements().getDef()) {
             if (def instanceof FunctionDef || def.getName().equals("Patient")) continue;
             Object entry;
+            Value answer = null;
+            Map<String, Object> failure = null;
             try {
-                entry = encode(evaluate(engine, lib.getIdentifier(), def.getName(), null));
+                answer = evaluate(engine, lib.getIdentifier(), def.getName(), null);
             } catch (Exception | StackOverflowError e) {
                 // Un error es una respuesta: se registra, no aborta el resto. Una
                 // recursión sin fondo también, aunque Java no la cuente como Exception.
-                Map<String, Object> err = new LinkedHashMap<>();
-                err.put("error", e.getClass().getSimpleName());
-                err.put("message", message(e.getMessage()));
-                entry = err;
+                failure = new LinkedHashMap<>();
+                failure.put("error", e.getClass().getSimpleName());
+                failure.put("message", message(e.getMessage()));
             }
+            // Only the evaluation's exception is an answer; encode() throws an
+            // EncodingError (an Error) for a failure of the harness itself.
+            entry = failure != null ? failure : encode(answer);
             results.put(def.getName(), entry);
         }
 
@@ -136,7 +137,7 @@ public class Evaluate {
         // ISO completo: toString() omite los segundos cuando son cero.
         out.put("evaluationDateTime", EVALUATION.format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));
         out.put("results", results);
-        System.out.println(new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT).writeValueAsString(out));
+        System.out.println(new ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(out));
     }
 
     /** A Java object's identity after its qualified class name, as
@@ -256,14 +257,16 @@ public class Evaluate {
             Library lib = t.toELM();
             elms.put(name, new ObjectMapper().readTree(t.toJson()));
             Object entry;
+            Value answer = null;
+            Map<String, Object> failure = null;
             try {
-                entry = encode(evaluate(engine, lib.getIdentifier(), name, context));
+                answer = evaluate(engine, lib.getIdentifier(), name, context);
             } catch (Exception | StackOverflowError e) {
-                Map<String, Object> err = new LinkedHashMap<>();
-                err.put("error", e.getClass().getSimpleName());
-                err.put("message", message(e.getMessage()));
-                entry = err;
+                failure = new LinkedHashMap<>();
+                failure.put("error", e.getClass().getSimpleName());
+                failure.put("message", message(e.getMessage()));
             }
+            entry = failure != null ? failure : encode(answer);
             results.put(name, entry);
         }
         if (args.length > 3) {
@@ -277,7 +280,7 @@ public class Evaluate {
         out.put("engine", org.cqframework.engine.BuildConfig.IMPLEMENTATION_VERSION);
         out.put("evaluationDateTime", EVALUATION.format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));
         out.put("results", results);
-        System.out.println(new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT).writeValueAsString(out));
+        System.out.println(new ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(out));
     }
 
     /** Los recursos de datos.json, servidos por tipo. Sin filtros de código ni de
@@ -292,7 +295,7 @@ public class Evaluate {
             ObjectMapper json = new ObjectMapper();
             FhirBundle b = new FhirBundle();
             JsonNode root = json.readTree(Files.readString(path));
-            root.fields().forEachRemaining(e -> {
+            root.properties().forEach(e -> {
                 List<JsonNode> items = new ArrayList<>();
                 if (e.getValue().isArray()) e.getValue().forEach(items::add); else items.add(e.getValue());
                 for (JsonNode item : items) {
@@ -318,6 +321,17 @@ public class Evaluate {
      *  vacía sigue siendo una lista, para no confundir las dos. Los números van
      *  como texto, para que 1 y 1.0 no se vuelvan iguales al serializar. */
     static Object encode(Value v) {
+        try {
+            return encodeValue(v);
+        } catch (EncodingError e) {
+            throw e;
+        } catch (RuntimeException | StackOverflowError e) {
+            // Any failure of encoding, at any depth, is the harness's: never an answer.
+            throw new EncodingError("encode " + (v == null ? "null" : v.getClass().getName()) + ": " + e);
+        }
+    }
+
+    static Object encodeValue(Value v) {
         if (v == null) return null;
         Map<String, Object> m = new LinkedHashMap<>();
         if (v instanceof org.opencds.cqf.cql.engine.runtime.Boolean b) {
@@ -373,14 +387,15 @@ public class Evaluate {
         } else if (v instanceof org.opencds.cqf.cql.engine.runtime.ValueSet vs) {
             // The CQL System ValueSet by its fields, as a tuple's are written.
             List<Object> systems = new ArrayList<>();
-            for (org.opencds.cqf.cql.engine.runtime.CodeSystem cs : vs.getCodeSystems()) systems.add(encode(cs));
+            if (vs.getCodeSystems() != null)
+                for (org.opencds.cqf.cql.engine.runtime.CodeSystem cs : vs.getCodeSystems()) systems.add(encode(cs));
             Map<String, Object> el = new TreeMap<>();
             el.put("id", vs.getId()); el.put("version", vs.getVersion()); el.put("name", vs.getName());
             // A LinkedHashMap, as every map written: Map.of's order changes from one
             // run to the next.
             Map<String, Object> list = new LinkedHashMap<>();
             list.put("type", "List"); list.put("elements", systems);
-            el.put("codesystems", list);
+            el.put("codesystems", vs.getCodeSystems() == null ? null : list);
             m.put("type", "ValueSet"); m.put("fields", el);
         } else if (v instanceof org.opencds.cqf.cql.engine.runtime.CodeSystem cs) {
             Map<String, Object> el = new TreeMap<>();
@@ -421,15 +436,11 @@ public class Evaluate {
      *  it from: the class by its type name, each child by its element name, a
      *  primitive's value by the resolver's own setter, and its extensions. An
      *  element it does not rebuild stops the harness: written without it, the
-     *  value would not be the one the engine answered. */
+     *  value would not be the one the engine answered. Since 5.6.0 (#1892) a
+     *  backbone element's type is its model info name (Claim.Payee), so its type
+     *  name alone resolves its class. */
     static IBase toHapi(ClassInstance ci) {
-        return toHapi(ci, FHIR.createHapiInstance(ci.getType().getLocalPart()));
-    }
-
-    /** toHapi into the instance o, made for it: a backbone element's class is its
-     *  parent's (Claim.PayeeComponent), and its type's name alone, PayeeComponent,
-     *  names another resource's as well. */
-    static IBase toHapi(ClassInstance ci, Object o) {
+        Object o = FHIR.createHapiInstance(ci.getType().getLocalPart());
         Map<String, Value> el = ci.getElements();
         java.util.Set<String> rebuilt = new java.util.HashSet<>();
         if (o instanceof IPrimitiveType<?> p) {
@@ -458,9 +469,7 @@ public class Evaluate {
                 for (Value item : items(el.get(child.getElementName()))) {
                     if (!(item instanceof ClassInstance c)) throw new EncodingError(
                             ci.getType().getLocalPart() + "." + child.getElementName() + " " + item.getClass().getName());
-                    BaseRuntimeElementDefinition<?> block = child.getChildByName(child.getElementName());
-                    child.getMutator().addValue((IBase) o, block instanceof RuntimeResourceBlockDefinition b
-                            ? toHapi(c, b.newInstance()) : toHapi(c));
+                    child.getMutator().addValue((IBase) o, toHapi(c));
                 }
             }
         }

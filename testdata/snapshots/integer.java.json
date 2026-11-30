@@ -1,7 +1,7 @@
 {
   "library" : "corpus integer.cql",
   "sourceSha256" : "a1f4e97b0a2da9f23ce8fd4d14a57189081af3e3b82dc7eb0db8de3e53da3986",
-  "engine" : "5.4.0",
+  "engine" : "5.8.0",
   "evaluationDateTime" : "2026-01-01T00:00:00-03:00",
   "results" : {
     "D0" : {
@@ -104,7 +104,7 @@
     },
     "D29" : {
       "type" : "Long",
-      "value" : "-4294967292"
+      "value" : "-4294967290"
     },
     "D30" : {
       "type" : "Long",
@@ -127,10 +127,7 @@
       "type" : "Integer",
       "value" : "0"
     },
-    "D36" : {
-      "type" : "Integer",
-      "value" : "-2"
-    },
+    "D36" : null,
     "D37" : null,
     "D38" : {
       "type" : "Integer",
@@ -144,19 +141,13 @@
       "type" : "Integer",
       "value" : "-10"
     },
-    "D41" : {
-      "type" : "Integer",
-      "value" : "-2147483647"
-    },
+    "D41" : null,
     "D42" : null,
     "D43" : {
       "type" : "Integer",
       "value" : "1073788173"
     },
-    "D44" : {
-      "type" : "Integer",
-      "value" : "-1294967295"
-    },
+    "D44" : null,
     "D45" : {
       "type" : "Integer",
       "value" : "2147483647"
@@ -181,10 +172,7 @@
       "type" : "Integer",
       "value" : "-1000001"
     },
-    "D51" : {
-      "type" : "Integer",
-      "value" : "2147483647"
-    },
+    "D51" : null,
     "D52" : null,
     "D53" : {
       "type" : "Integer",
@@ -233,7 +221,7 @@
     },
     "D65" : {
       "type" : "Long",
-      "value" : "0"
+      "value" : "65535"
     },
     "D66" : {
       "type" : "Integer",
@@ -294,10 +282,7 @@
       "type" : "Integer",
       "value" : "0"
     },
-    "D83" : {
-      "type" : "Integer",
-      "value" : "-2147483648"
-    },
+    "D83" : null,
     "D84" : {
       "type" : "Integer",
       "value" : "-2147483648"
@@ -321,7 +306,7 @@
     },
     "D90" : {
       "type" : "Long",
-      "value" : "0"
+      "value" : "1"
     },
     "D91" : {
       "type" : "Long",
@@ -376,15 +361,9 @@
       "type" : "Integer",
       "value" : "0"
     },
-    "D108" : {
-      "type" : "Integer",
-      "value" : "-1"
-    },
+    "D108" : null,
     "D109" : null,
-    "D110" : {
-      "type" : "Integer",
-      "value" : "2147483647"
-    },
+    "D110" : null,
     "D111" : {
       "type" : "Long",
       "value" : "4611686020574871552"
@@ -437,7 +416,7 @@
     },
     "D128" : {
       "type" : "Long",
-      "value" : "0"
+      "value" : "-2"
     },
     "D129" : {
       "type" : "Integer",
@@ -457,10 +436,7 @@
       "type" : "Integer",
       "value" : "-2147483647"
     },
-    "D135" : {
-      "type" : "Integer",
-      "value" : "-2147483648"
-    },
+    "D135" : null,
     "D136" : {
       "error" : "TypeOverflow",
       "message" : "The result of the successor operation exceeds the maximum value allowed for the Integer type"
@@ -473,10 +449,7 @@
       "type" : "Integer",
       "value" : "-2147483648"
     },
-    "D139" : {
-      "type" : "Integer",
-      "value" : "0"
-    },
+    "D139" : null,
     "D140" : {
       "type" : "Integer",
       "value" : "-1073741824"
@@ -509,10 +482,7 @@
       "type" : "Integer",
       "value" : "0"
     },
-    "D148" : {
-      "type" : "Integer",
-      "value" : "1294967296"
-    },
+    "D148" : null,
     "D149" : {
       "type" : "Integer",
       "value" : "92680"
@@ -530,20 +500,14 @@
       "value" : "65537"
     },
     "D153" : null,
-    "D154" : {
-      "type" : "Integer",
-      "value" : "2147483647"
-    },
+    "D154" : null,
     "D155" : {
       "type" : "Integer",
       "value" : "0"
     },
     "D156" : null,
     "D157" : null,
-    "D158" : {
-      "type" : "Integer",
-      "value" : "2147483647"
-    },
+    "D158" : null,
     "D159" : {
       "type" : "Long",
       "value" : "-3405450443"
@@ -570,10 +534,7 @@
       "type" : "Integer",
       "value" : "0"
     },
-    "D167" : {
-      "type" : "Integer",
-      "value" : "-1294967296"
-    },
+    "D167" : null,
     "D168" : {
       "type" : "Integer",
       "value" : "-1"
@@ -601,7 +562,7 @@
     },
     "D175" : {
       "type" : "Long",
-      "value" : "0"
+      "value" : "1"
     },
     "D176" : {
       "type" : "Integer",
@@ -710,10 +671,7 @@
     },
     "D203" : null,
     "D204" : null,
-    "D205" : {
-      "error" : "TypeOverflow",
-      "message" : "The result of the successor operation exceeds the maximum value allowed for the Integer type"
-    },
+    "D205" : null,
     "D206" : {
       "type" : "Long",
       "value" : "-4294967297"
@@ -813,10 +771,7 @@
       "type" : "Integer",
       "value" : "-1"
     },
-    "D236" : {
-      "type" : "Integer",
-      "value" : "-852516353"
-    },
+    "D236" : null,
     "D237" : {
       "type" : "Integer",
       "value" : "2"
@@ -857,12 +812,9 @@
     },
     "D248" : {
       "type" : "Long",
-      "value" : "-9223372036854775808"
+      "value" : "-9223372036854775807"
     },
-    "D249" : {
-      "type" : "Integer",
-      "value" : "-46338"
-    },
+    "D249" : null,
     "D250" : null,
     "D251" : {
       "type" : "Long",
@@ -906,13 +858,10 @@
       "type" : "Integer",
       "value" : "111872"
     },
-    "D263" : {
-      "type" : "Integer",
-      "value" : "-2147483648"
-    },
+    "D263" : null,
     "D264" : {
       "type" : "Long",
-      "value" : "-9223372030412324861"
+      "value" : "-9223372028264841212"
     },
     "D265" : null,
     "D266" : {
@@ -921,16 +870,13 @@
     },
     "D267" : {
       "type" : "Long",
-      "value" : "-9223372036854775808"
+      "value" : "-9223372036854775807"
     },
     "D268" : {
       "type" : "Integer",
       "value" : "-1"
     },
-    "D269" : {
-      "type" : "Integer",
-      "value" : "-2147483648"
-    },
+    "D269" : null,
     "D270" : {
       "type" : "Integer",
       "value" : "0"
@@ -1029,7 +975,7 @@
     },
     "D297" : {
       "type" : "Long",
-      "value" : "-9223372036854775808"
+      "value" : "9223372036854775807"
     },
     "D298" : {
       "type" : "Long",
@@ -1093,10 +1039,7 @@
       "type" : "Integer",
       "value" : "-2147483648"
     },
-    "D315" : {
-      "type" : "Integer",
-      "value" : "-2147483648"
-    },
+    "D315" : null,
     "D316" : {
       "type" : "Long",
       "value" : "2"
@@ -1129,10 +1072,7 @@
       "type" : "Integer",
       "value" : "46346"
     },
-    "D324" : {
-      "type" : "Integer",
-      "value" : "2147483647"
-    },
+    "D324" : null,
     "D325" : {
       "type" : "Long",
       "value" : "0"
@@ -1146,8 +1086,8 @@
       "value" : "2147437308"
     },
     "D328" : {
-      "error" : "TypeUnderflow",
-      "message" : "The result of the predecessor operation precedes the minimum value allowed for the Long type"
+      "type" : "Long",
+      "value" : "0"
     },
     "D329" : null,
     "D330" : null,
@@ -1165,12 +1105,9 @@
     },
     "D334" : {
       "type" : "Long",
-      "value" : "1582637105740251136"
+      "value" : "1582637106108737552"
     },
-    "D335" : {
-      "type" : "Integer",
-      "value" : "-494665728"
-    },
+    "D335" : null,
     "D336" : {
       "type" : "Long",
       "value" : "1"
@@ -1250,7 +1187,7 @@
     },
     "D356" : {
       "type" : "Long",
-      "value" : "-9223372036854775808"
+      "value" : "-9223372036854775807"
     },
     "D357" : {
       "type" : "Integer",
@@ -1266,7 +1203,7 @@
     },
     "D360" : {
       "type" : "Long",
-      "value" : "-9223372036854775808"
+      "value" : "-9223372036854775807"
     },
     "D361" : {
       "type" : "Integer",
@@ -1315,7 +1252,7 @@
     },
     "D373" : {
       "type" : "Long",
-      "value" : "3037046842"
+      "value" : "7332014138"
     },
     "D374" : {
       "type" : "Integer",
@@ -1365,7 +1302,7 @@
     "D389" : null,
     "D390" : {
       "type" : "Long",
-      "value" : "4611686025759355697"
+      "value" : "4611686025759355698"
     },
     "D391" : null,
     "D392" : {
@@ -1377,10 +1314,7 @@
       "value" : "1074741824"
     },
     "D394" : null,
-    "D395" : {
-      "type" : "Integer",
-      "value" : "2147483647"
-    },
+    "D395" : null,
     "D396" : {
       "error" : "TypeOverflow",
       "message" : "The result of the successor operation exceeds the maximum value allowed for the Long type"
@@ -1437,7 +1371,7 @@
     },
     "D411" : {
       "type" : "Long",
-      "value" : "4611686015390387405"
+      "value" : "4611686015390387404"
     },
     "D412" : {
       "type" : "Integer",
@@ -1522,10 +1456,7 @@
       "value" : "0"
     },
     "D434" : null,
-    "D435" : {
-      "type" : "Integer",
-      "value" : "2147483647"
-    },
+    "D435" : null,
     "D436" : {
       "type" : "Long",
       "value" : "2147483648"
@@ -1612,13 +1543,10 @@
       "type" : "Long",
       "value" : "7331967797"
     },
-    "D459" : {
-      "type" : "Integer",
-      "value" : "2147483647"
-    },
+    "D459" : null,
     "D460" : {
       "type" : "Long",
-      "value" : "0"
+      "value" : "-10"
     },
     "D461" : {
       "type" : "Integer",
@@ -1655,10 +1583,7 @@
       "value" : "1"
     },
     "D471" : null,
-    "D472" : {
-      "type" : "Integer",
-      "value" : "-2147483648"
-    },
+    "D472" : null,
     "D473" : {
       "type" : "Integer",
       "value" : "-2147483648"
@@ -1691,7 +1616,7 @@
     },
     "D482" : {
       "type" : "Long",
-      "value" : "-4611686018427387904"
+      "value" : "-4611686018427387903"
     },
     "D483" : {
       "type" : "Long",
@@ -1722,10 +1647,7 @@
       "type" : "Integer",
       "value" : "1073741824"
     },
-    "D491" : {
-      "type" : "Integer",
-      "value" : "2"
-    },
+    "D491" : null,
     "D492" : {
       "type" : "Integer",
       "value" : "-1"
@@ -1777,7 +1699,7 @@
     },
     "D505" : {
       "type" : "Long",
-      "value" : "0"
+      "value" : "-9223372036854775807"
     },
     "D506" : {
       "type" : "Long",
@@ -1820,7 +1742,7 @@
     "D517" : null,
     "D518" : {
       "type" : "Long",
-      "value" : "-9223372036854775807"
+      "value" : "-9223372036854775806"
     },
     "D519" : {
       "type" : "Long",
@@ -1840,10 +1762,7 @@
       "value" : "0"
     },
     "D524" : null,
-    "D525" : {
-      "type" : "Integer",
-      "value" : "0"
-    },
+    "D525" : null,
     "D526" : {
       "type" : "Integer",
       "value" : "0"
@@ -1921,10 +1840,7 @@
       "type" : "Long",
       "value" : "1"
     },
-    "D546" : {
-      "type" : "Integer",
-      "value" : "0"
-    },
+    "D546" : null,
     "D547" : {
       "type" : "Long",
       "value" : "6521908910570340352"
@@ -2082,10 +1998,7 @@
       "value" : "-46340"
     },
     "D592" : null,
-    "D593" : {
-      "type" : "Integer",
-      "value" : "-2147483648"
-    },
+    "D593" : null,
     "D594" : {
       "type" : "Integer",
       "value" : "20"
@@ -2094,10 +2007,7 @@
       "type" : "Integer",
       "value" : "46341"
     },
-    "D596" : {
-      "type" : "Long",
-      "value" : "0"
-    },
+    "D596" : null,
     "D597" : {
       "type" : "Integer",
       "value" : "-727379968"
@@ -2196,7 +2106,7 @@
     },
     "D624" : {
       "type" : "Long",
-      "value" : "-9223372036854775808"
+      "value" : "-9223372036854775807"
     },
     "D625" : {
       "type" : "Long",
@@ -2300,10 +2210,7 @@
       "type" : "Long",
       "value" : "0"
     },
-    "D652" : {
-      "type" : "Integer",
-      "value" : "-2147483648"
-    },
+    "D652" : null,
     "D653" : {
       "type" : "Long",
       "value" : "5184484147"
@@ -2410,10 +2317,7 @@
       "type" : "Integer",
       "value" : "2621440"
     },
-    "D684" : {
-      "error" : "TypeOverflow",
-      "message" : "The result of the successor operation exceeds the maximum value allowed for the Integer type"
-    },
+    "D684" : null,
     "D685" : {
       "type" : "Long",
       "value" : "9223372036854775807"
@@ -2439,10 +2343,7 @@
       "type" : "Long",
       "value" : "-1000000"
     },
-    "D692" : {
-      "type" : "Integer",
-      "value" : "2147"
-    },
+    "D692" : null,
     "D693" : {
       "type" : "Integer",
       "value" : "2147437306"
@@ -2555,7 +2456,7 @@
     },
     "D725" : {
       "type" : "Long",
-      "value" : "1"
+      "value" : "4294967297"
     },
     "D726" : {
       "type" : "Integer",
@@ -2595,7 +2496,7 @@
     },
     "D735" : {
       "type" : "Long",
-      "value" : "-9223372036854775808"
+      "value" : "-9223372036854775807"
     },
     "D736" : null,
     "D737" : {
@@ -2604,7 +2505,7 @@
     },
     "D738" : {
       "type" : "Long",
-      "value" : "-9223372036854775808"
+      "value" : "-9223372036854775807"
     },
     "D739" : {
       "type" : "Integer",
@@ -2645,7 +2546,7 @@
     },
     "D749" : {
       "type" : "Long",
-      "value" : "463411"
+      "value" : "3037463911"
     },
     "D750" : {
       "type" : "Long",
@@ -2659,10 +2560,7 @@
       "type" : "Long",
       "value" : "0"
     },
-    "D753" : {
-      "type" : "Integer",
-      "value" : "2147"
-    },
+    "D753" : null,
     "D754" : {
       "type" : "Integer",
       "value" : "10"
@@ -2671,10 +2569,7 @@
       "type" : "Integer",
       "value" : "1"
     },
-    "D756" : {
-      "type" : "Integer",
-      "value" : "-1294967295"
-    },
+    "D756" : null,
     "D757" : null,
     "D758" : {
       "type" : "Integer",
@@ -2692,10 +2587,7 @@
       "type" : "Long",
       "value" : "3037000499"
     },
-    "D762" : {
-      "type" : "Integer",
-      "value" : "0"
-    },
+    "D762" : null,
     "D763" : {
       "type" : "Long",
       "value" : "9223372033817775310"
@@ -2815,7 +2707,7 @@
     "D798" : null,
     "D799" : {
       "type" : "Long",
-      "value" : "0"
+      "value" : "-9223372036854775808"
     },
     "D800" : {
       "type" : "Long",
@@ -2862,10 +2754,7 @@
       "type" : "Long",
       "value" : "4294967296"
     },
-    "D812" : {
-      "type" : "Integer",
-      "value" : "0"
-    },
+    "D812" : null,
     "D813" : {
       "type" : "Integer",
       "value" : "1"
@@ -2987,10 +2876,7 @@
       "type" : "Long",
       "value" : "3037000499"
     },
-    "D847" : {
-      "type" : "Integer",
-      "value" : "1"
-    },
+    "D847" : null,
     "D848" : {
       "type" : "Integer",
       "value" : "1073741824"
@@ -3034,7 +2920,7 @@
     },
     "D859" : {
       "type" : "Long",
-      "value" : "-9223372036854775808"
+      "value" : "-9223372036854775807"
     },
     "D860" : {
       "type" : "Integer",
@@ -3071,10 +2957,7 @@
       "type" : "Integer",
       "value" : "65537"
     },
-    "D871" : {
-      "type" : "Long",
-      "value" : "-1076607424032407552"
-    },
+    "D871" : null,
     "D872" : {
       "type" : "Integer",
       "value" : "-2147390970"
@@ -3146,11 +3029,11 @@
     },
     "D890" : {
       "type" : "Long",
-      "value" : "-9223372036854775808"
+      "value" : "-9223372036854775807"
     },
     "D891" : {
       "type" : "Long",
-      "value" : "-9223372027743774309"
+      "value" : "-9223372027743774308"
     },
     "D892" : null,
     "D893" : {
@@ -3193,12 +3076,12 @@
     },
     "D904" : {
       "type" : "Long",
-      "value" : "0"
+      "value" : "2147483648"
     },
     "D905" : null,
     "D906" : {
-      "error" : "TypeUnderflow",
-      "message" : "The result of the predecessor operation precedes the minimum value allowed for the Long type"
+      "type" : "Long",
+      "value" : "-9223372036854775808"
     },
     "D907" : {
       "type" : "Long",
@@ -3213,8 +3096,8 @@
       "value" : "-2147483647"
     },
     "D910" : {
-      "type" : "Long",
-      "value" : "-3037000500"
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Long type"
     },
     "D911" : {
       "type" : "Long",
@@ -3241,10 +3124,7 @@
       "type" : "Integer",
       "value" : "2147483646"
     },
-    "D918" : {
-      "type" : "Integer",
-      "value" : "-2147483647"
-    },
+    "D918" : null,
     "D919" : {
       "type" : "Long",
       "value" : "3037000501"
@@ -3372,10 +3252,7 @@
       "type" : "Integer",
       "value" : "1976889471"
     },
-    "D953" : {
-      "type" : "Long",
-      "value" : "0"
-    },
+    "D953" : null,
     "D954" : {
       "type" : "Integer",
       "value" : "-2"
@@ -3420,7 +3297,7 @@
     },
     "D966" : {
       "type" : "Long",
-      "value" : "-9223372036854710270"
+      "value" : "-9223372036854710269"
     },
     "D967" : {
       "type" : "Integer",
@@ -3503,10 +3380,7 @@
       "type" : "Long",
       "value" : "0"
     },
-    "D991" : {
-      "type" : "Integer",
-      "value" : "-1294967295"
-    },
+    "D991" : null,
     "D992" : {
       "type" : "Integer",
       "value" : "-1"

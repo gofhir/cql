@@ -120,7 +120,7 @@ func TestTheMixedDatesAreTheirOracle(t *testing.T) {
 var mixedDatesKnownDifferences = map[string]string{}
 
 // TestTheMixedDatesPromotionsAreTheTranslators compares, definition by
-// definition, where the reference translator (cql-to-elm 5.4.0) inserts
+// definition, where the reference translator (cql-to-elm 5.8.0) inserts
 // ToDateTime and where sema records a DatePromotion (plan 019, item 8). The
 // number of nodes differs by construction (the translator writes the conversion
 // of an Interval<Date> as two, one per bound, and of `between` as one per

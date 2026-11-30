@@ -134,12 +134,12 @@ the encoding accounts for each:
 
 ```sh
 cd internal/referenceharness
-docker run --rm -v "$PWD/js":/w -w /w node:24.22.1 npm ci
+docker run --rm -v "$PWD/js":/w -w /w node:24.22.3 npm ci
 docker run --rm -v "$PWD":/w -v "$PWD/../../testdata/reference":/cql -w /w \
   maven:3.10.0-eclipse-temurin-25 java -cp "out:lib/*" Translate /cql/runtime.cql /cql \
   > elm.json
 docker run --rm -v "$PWD":/w -v "$PWD/../../testdata/reference":/cql -w /w \
-  node:24.22.1 node js/evaluate.js elm.json /cql/runtime.cql \
+  node:24.22.3 node js/evaluate.js elm.json /cql/runtime.cql \
   > runtime-js.json && mv runtime-js.json ../../testdata/reference/runtime.expected.js.json
 ```
 
@@ -288,7 +288,7 @@ docker run --rm -v "$PWD":/w -v /tmp/fhir:/cql -w /w maven:3.10.0-eclipse-temuri
   > /tmp/fhir/java.json && mv /tmp/fhir/java.json ../../testdata/snapshots/fhir.java.json
 docker run --rm -v "$PWD":/w -v /tmp/fhir:/cql -w /w maven:3.10.0-eclipse-temurin-25 \
   java -cp "out:lib/*" Translate /cql/FHIRHelpers-4.0.1.cql /cql > /tmp/fhir/FHIRHelpers.elm.json
-docker run --rm -v "$PWD":/w -v /tmp/fhir:/cql -w /w node:24.22.1 node js/evaluate.js --each \
+docker run --rm -v "$PWD":/w -v /tmp/fhir:/cql -w /w node:24.22.3 node js/evaluate.js --each \
   /cql/fhir.elm.json /cql/fhir.cql /cql/FHIRHelpers.elm.json /cql/fhir-data.json \
   > /tmp/fhir/js.json && mv /tmp/fhir/js.json ../../testdata/snapshots/fhir.js.json
 cd ../..

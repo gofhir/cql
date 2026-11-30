@@ -103,7 +103,7 @@ define IntegerNegateMinimum: -(-2147483648)                          // Java: -2
 define IntegerAbsMinimum: Abs(-2147483648)                           // Java: -2147483648
 define IntegerSumOverflow: Sum({2147483647, 1})                      // Java: -2147483648
 define IntegerProductOverflow: Product({65536, 65536})               // Java: 0
-define IntegerTruncatePastTheType: Truncate(3000000000.5)            // Java: -1294967296
+define IntegerTruncatePastTheType: Truncate(3000000000.5)            // Java: -1294967296 (5.4.0); null since 5.8.0, as this engine
 define LongAddOverflow: 9223372036854775807L + 1L                    // Java: -9223372036854775808
 ```
 

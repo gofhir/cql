@@ -1,7 +1,7 @@
 import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.parser.IParser;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.hl7.fhir.instance.model.api.IBaseResource;
 import org.opencds.cqf.cql.engine.runtime.ClassInstance;
 import java.nio.file.Files;
@@ -119,7 +119,7 @@ public class RoundTrip {
             return out;
         }
         JsonNode root = json.readTree(Files.readString(path));
-        root.fields().forEachRemaining(e -> {
+        root.properties().forEach(e -> {
             List<JsonNode> items = new ArrayList<>();
             if (e.getValue().isArray()) e.getValue().forEach(items::add); else items.add(e.getValue());
             for (JsonNode item : items) out.add(new Resource(path.getFileName() + " " + e.getKey(), item.toString()));

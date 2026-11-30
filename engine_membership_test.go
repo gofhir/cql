@@ -167,7 +167,7 @@ func TestMembershipWithNullFollowsTheSpecification(t *testing.T) {
 }
 
 // TestMembershipWithNullFromTheReferenceELM evaluates the cases from the ELM
-// the Java translator 5.4.0 writes for testdata/membership/cases.cql, which
+// the Java translator 5.8.0 writes for testdata/membership/cases.cql, which
 // resolves each overload itself: In and Contains for the membership one,
 // Includes and IncludedIn for the list-list one. It is the path of an imported
 // library, which has no static types.
