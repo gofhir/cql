@@ -714,3 +714,250 @@ define D711: collapse { Interval[@2021-04, @2022], Interval[@2021-04, @2021-05] 
 define D712: collapse { Interval[@2019, @2020-01], Interval[@2019, @2020-01-01] } per 1 day
 define D713: collapse { Interval[@T08, @T10], Interval[@T08, @T11] } per 1 hour
 define D714: collapse { Interval[@2021-02, @2021-02], Interval[@2021-02, @2021-03) } per day
+define D715: collapse { Interval(DateTime(2020, 10, 9, 2), DateTime(2020, 10, 9, 4)], Interval[DateTime(2020, 10, 9, 2, 38, 0), ToDateTime('2020-10-09T02:38:02')), Interval(@2020-10-09T07Z, DateTime(2020, 10, 9, 7)] } per 90 seconds
+define D716: collapse { Interval[@2020-10-09T12Z, DateTime(2020, 10, 9, 11)), Interval[@2020-10-09T10:45Z, DateTime(2020, 10, 9, 7, 47)), Interval[@2020-10-09T10Z, @2020-10-09T12Z] } per 90 seconds
+define D717: collapse { Interval(DateTime(2020, 10, 9, 12), @2020-10-09T18Z), Interval[@2020-10-09T13:23:00Z, DateTime(2020, 10, 9, 10, 23, 1)], Interval[DateTime(2020, 10, 9, 7, 20), @2020-10-09T10:23Z] } per 60 minutes
+define D718: collapse { Interval[DateTime(2020, 10, 9, 2, 3), @2020-10-09T05:04Z], Interval[@2020-10-09T05:03:00Z, @2020-10-09T05:03:00Z], Interval[@2020-10-09T05Z, @2020-10-09T06Z] }
+define D719: collapse { Interval[DateTime(2020, 10, 8, 23, 56), @2020-10-09T02:59Z], Interval[@2020-10-09T06:56:00Z, @2020-10-09T06:56:00Z] } per 2 hours
+define D720: collapse { Interval[@2020-10-09T12:00Z, @2020-10-09T12:01Z], Interval[DateTime(2020, 10, 9, 5), DateTime(2020, 10, 9, 7)], Interval[DateTime(2020, 10, 9, 10, 0, 0), @2020-10-09T13:00:00Z] } per 60 minutes
+define D721: collapse { Interval[DateTime(2020, 10, 9, 9, 51), @2020-10-09T12:53Z], Interval[DateTime(2020, 10, 9, 9), @2020-10-09T13Z], Interval(@2020-10-09T12:51:30Z, ToDateTime('2020-10-09T09:51:31')] } per 90 seconds
+define D722: collapse { Interval[DateTime(2020, 10, 9, 3, 3, 0), @2020-10-09T06:03:02Z], Interval[DateTime(2020, 10, 9, 5), @2020-10-09T11Z], Interval[@2020-10-09T10:03:02Z, ToDateTime('2020-10-09T07:03:03')] } per 2 hours
+define D723: collapse { Interval[DateTime(2020, 10, 9, 6, 19, 0), ToDateTime('2020-10-09T06:19:01')], Interval[@2020-10-09T07:19Z, DateTime(2020, 10, 9, 4, 21)), Interval[@2020-10-09T05Z, @2020-10-09T07Z] } per 2 hours
+define D724: collapse { Interval[DateTime(2020, 10, 9, 4), DateTime(2020, 10, 9, 7)], Interval[DateTime(2020, 10, 9, 4, 7, 0), ToDateTime('2020-10-09T04:07:00')] }
+define D725: collapse { Interval(@2020-10-09T05:01:00Z, @2020-10-09T05:01:03Z], Interval[DateTime(2020, 10, 9, 5, 1, 3), ToDateTime('2020-10-09T05:01:05')] } per 60 minutes
+define D726: collapse { Interval[@2020-10-09T14Z, @2020-10-09T16Z), Interval(@2020-10-09T11Z, @2020-10-09T13Z), Interval[@2020-10-09T14:00:00Z, @2020-10-09T14:00:01Z] }
+define D727: collapse { Interval[@2020-10-09T08:57Z, DateTime(2020, 10, 9, 5, 57)], Interval[@2020-10-09T08:57:00Z, ToDateTime('2020-10-09T05:57:02')], Interval[ToDateTime('2020-10-09T06:57:00'), @2020-10-09T09:57:00Z] } per 30 minutes
+define D728: collapse { Interval[DateTime(2020, 10, 9, 4), @2020-10-09T07Z], Interval[@2020-10-09T07Z, @2020-10-09T07Z], Interval[DateTime(2020, 10, 9, 4), @2020-10-09T08Z) } per second
+define D729: collapse { Interval[DateTime(2020, 10, 9, 9), @2020-10-09T13Z], Interval(@2020-10-09T13:00:01Z, @2020-10-09T13:00:04Z) } per 1 second
+define D730: collapse { Interval[DateTime(2020, 10, 9, 8, 0, 0), DateTime(2020, 10, 9, 8, 0, 1)], Interval[DateTime(2020, 10, 9, 4, 0), @2020-10-09T07:02Z), Interval[@2020-10-09T11Z, @2020-10-09T13Z] } per 2 hours
+define D731: collapse { Interval[DateTime(2020, 10, 9, 5, 40, 0), DateTime(2020, 10, 9, 5, 40, 0)], Interval[@2020-10-09T08:39Z, DateTime(2020, 10, 9, 5, 42)], Interval[DateTime(2020, 10, 9, 5, 34), DateTime(2020, 10, 9, 5, 36)] }
+define D732: collapse { Interval[@2020-10-09T15:00:00Z, @2020-10-09T15:00:02Z], Interval(DateTime(2020, 10, 9, 12), DateTime(2020, 10, 9, 14)], Interval[DateTime(2020, 10, 9, 8), DateTime(2020, 10, 9, 11)] }
+define D733: collapse { Interval[@2020-10-09T11:37Z, DateTime(2020, 10, 9, 8, 38)], Interval[@2020-10-09T11:39Z, DateTime(2020, 10, 9, 8, 39)] }
+define D734: collapse { Interval[DateTime(2020, 10, 9, 9), DateTime(2020, 10, 9, 10)], Interval(DateTime(2020, 10, 9, 11, 0, 0), @2020-10-09T14:00:02Z] } per 60 minutes
+define D735: collapse { Interval[@2020-10-09T11:17Z, @2020-10-09T11:17Z], Interval[@2020-10-09T11:16:02Z, ToDateTime('2020-10-09T08:16:02')], Interval[DateTime(2020, 10, 9, 8, 14, 0), DateTime(2020, 10, 9, 8, 14, 2)] } per minute
+define D736: collapse { Interval[DateTime(2020, 10, 9, 8), DateTime(2020, 10, 9, 11)], Interval[@2020-10-09T08:02:00Z, @2020-10-09T08:02:02Z], Interval[@2020-10-09T08Z, DateTime(2020, 10, 9, 6)] }
+define D737: collapse { Interval[ToDateTime('2020-10-09T06:00:00'), DateTime(2020, 10, 9, 6, 0, 2)], Interval[DateTime(2020, 10, 9, 5), @2020-10-09T10Z], Interval(@2020-10-09T08Z, DateTime(2020, 10, 9, 8)] } per 30 minutes
+define D738: collapse { Interval[DateTime(2020, 10, 9, 7, 1), DateTime(2020, 10, 9, 7, 1)], Interval[DateTime(2020, 10, 9, 2), DateTime(2020, 10, 9, 4)], Interval[@2020-10-09T07Z, DateTime(2020, 10, 9, 7)] } per 1 minute
+define D739: collapse { Interval[@2020-10-09T10:45Z, DateTime(2020, 10, 9, 7, 46)), Interval[@2020-10-09T10:45Z, @2020-10-09T10:47Z] } per second
+define D740: collapse { Interval[DateTime(2020, 10, 9, 6), @2020-10-09T10Z], Interval[DateTime(2020, 10, 9, 5, 40), DateTime(2020, 10, 9, 5, 42)], Interval(DateTime(2020, 10, 9, 7, 0, 0), ToDateTime('2020-10-09T07:00:03')] } per 60 minutes
+define D741: collapse { Interval[DateTime(2020, 10, 9, 2, 1), DateTime(2020, 10, 9, 2, 4)], Interval[@2020-10-09T05Z, DateTime(2020, 10, 9, 4)), Interval[DateTime(2020, 10, 9, 2), DateTime(2020, 10, 9, 2)] } per minute
+define D742: collapse { Interval[@2020-10-09T10:05Z, DateTime(2020, 10, 9, 7, 6)), Interval[DateTime(2020, 10, 9, 13), @2020-10-09T17Z], Interval[DateTime(2020, 10, 9, 11, 6), DateTime(2020, 10, 9, 11, 7)] } per 2 hours
+define D743: collapse { Interval[@2020-10-09T11Z, DateTime(2020, 10, 9, 8)], Interval[DateTime(2020, 10, 9, 8), @2020-10-09T11Z], Interval[DateTime(2020, 10, 9, 8, 40), DateTime(2020, 10, 9, 8, 40)] } per minute
+define D744: collapse { Interval[DateTime(2020, 10, 9, 8), @2020-10-09T12Z), Interval[@2020-10-09T20Z, DateTime(2020, 10, 9, 18)], Interval[DateTime(2020, 10, 9, 12), @2020-10-09T17Z] } per 1 hour
+define D745: collapse { Interval[DateTime(2020, 10, 9, 8, 0), DateTime(2020, 10, 9, 8, 0)], Interval[@2020-10-09T11:01Z, DateTime(2020, 10, 9, 8, 3)), Interval[DateTime(2020, 10, 9, 8, 0, 0), @2020-10-09T11:00:02Z] } per 90 seconds
+define D746: collapse { Interval(DateTime(2020, 10, 9, 3), DateTime(2020, 10, 9, 4)], Interval(@2020-10-09T05:27:00Z, ToDateTime('2020-10-09T02:27:02')] } per 30 minutes
+define D747: collapse { Interval(DateTime(2020, 10, 9, 9, 7), DateTime(2020, 10, 9, 9, 8)], Interval[DateTime(2020, 10, 9, 9, 8), DateTime(2020, 10, 9, 9, 8)], Interval[@2020-10-09T12:08Z, @2020-10-09T12:08Z] } per 1 second
+define D748: collapse { Interval(@2020-10-09T10:50Z, DateTime(2020, 10, 9, 7, 51)], Interval[@2020-10-09T10:53:00Z, ToDateTime('2020-10-09T07:53:03')], Interval[@2020-10-09T10:53Z, @2020-10-09T10:56Z] } per 90 seconds
+define D749: collapse { Interval[@2020-10-09T09:57:00Z, @2020-10-09T09:57:02Z], Interval[@2020-10-09T10:00:02Z, DateTime(2020, 10, 9, 7, 0, 3)] } per 1 minute
+define D750: collapse { Interval[@2020-10-09T05Z, DateTime(2020, 10, 9, 5)), Interval[@2020-10-09T05Z, DateTime(2020, 10, 9, 2)] } per 1 minute
+define D751: collapse { Interval[@2020-10-09T09Z, DateTime(2020, 10, 9, 6)], Interval[@2020-10-09T08Z, DateTime(2020, 10, 9, 7)), Interval[ToDateTime('2020-10-09T04:02:00'), DateTime(2020, 10, 9, 4, 2, 0)] } per 1 hour
+define D752: collapse { Interval[DateTime(2020, 10, 9, 4, 45), @2020-10-09T07:46Z], Interval(@2020-10-09T06:12:00Z, @2020-10-09T06:12:03Z], Interval[@2020-10-09T07:42Z, @2020-10-09T07:45Z] } per 30 minutes
+define D753: collapse { Interval(@2020-10-09T07:55:00Z, DateTime(2020, 10, 9, 4, 55, 1)], Interval[ToDateTime('2020-10-09T04:55:01'), @2020-10-09T07:55:01Z], Interval[@2020-10-09T11:55:01Z, @2020-10-09T11:55:02Z] } per 2 hours
+define D754: collapse { Interval[@2020-10-09T06:08Z, DateTime(2020, 10, 9, 3, 11)), Interval(DateTime(2020, 10, 9, 3, 11), @2020-10-09T06:14Z], Interval[@2020-10-09T06:44Z, DateTime(2020, 10, 9, 3, 44)] } per 30 minutes
+define D755: collapse { Interval[DateTime(2020, 10, 9, 6, 19), DateTime(2020, 10, 9, 6, 20)), Interval[DateTime(2020, 10, 9, 7, 49), @2020-10-09T10:49Z], Interval[DateTime(2020, 10, 9, 6, 49), @2020-10-09T09:49Z] } per 30 minutes
+define D756: collapse { Interval[@2020-10-09T07:02:00Z, @2020-10-09T07:02:01Z], Interval[DateTime(2020, 10, 9, 4, 0, 1), @2020-10-09T07:00:02Z], Interval[@2020-10-09T05Z, @2020-10-09T07Z) } per 1 minute
+define D757: collapse { Interval[@2020-10-09T07:24:00Z, DateTime(2020, 10, 9, 4, 24, 0)], Interval[DateTime(2020, 10, 9, 5, 59), @2020-10-09T09:01Z), Interval[DateTime(2020, 10, 9, 4), DateTime(2020, 10, 9, 6)] } per 1 minute
+define D758: collapse { Interval[DateTime(2020, 10, 9, 7, 44), @2020-10-09T10:44Z], Interval[@2020-10-09T10:43Z, DateTime(2020, 10, 9, 7, 46)], Interval[DateTime(2020, 10, 9, 7, 44), @2020-10-09T10:47Z] } per 90 seconds
+define D759: collapse { Interval[ToDateTime('2020-10-09T11:20:02'), @2020-10-09T14:20:04Z], Interval[DateTime(2020, 10, 9, 9, 20, 1), @2020-10-09T12:20:02Z], Interval(@2020-10-09T09:20:00Z, DateTime(2020, 10, 9, 6, 20, 1)] } per 60 minutes
+define D760: collapse { Interval[@2020-10-09T06Z, DateTime(2020, 10, 9, 3)], Interval[DateTime(2020, 10, 9, 4, 3), DateTime(2020, 10, 9, 4, 5)), Interval[DateTime(2020, 10, 9, 2), @2020-10-09T07Z] } per 1 minute
+define D761: collapse { Interval[DateTime(2020, 10, 9, 7), @2020-10-09T12Z), Interval[DateTime(2020, 10, 9, 8, 30), DateTime(2020, 10, 9, 8, 30)], Interval[@2020-10-09T11:00Z, @2020-10-09T11:01Z] } per 30 minutes
+define D762: collapse { Interval[@2020-10-09T09:58Z, DateTime(2020, 10, 9, 6, 58)], Interval(ToDateTime('2020-10-09T06:58:02'), DateTime(2020, 10, 9, 6, 58, 3)] } per second
+define D763: collapse { Interval[@2020-10-09T17:00Z, @2020-10-09T17:03Z), Interval[@2020-10-09T12Z, DateTime(2020, 10, 9, 11)] } per hour
+define D764: collapse { Interval[@2020-10-09T12:00Z, @2020-10-09T12:01Z], Interval[@2020-10-09T12Z, @2020-10-09T12Z], Interval[@2020-10-09T14:01Z, @2020-10-09T14:02Z) } per 60 minutes
+define D765: collapse { Interval[DateTime(2020, 10, 9, 8, 30), DateTime(2020, 10, 9, 8, 30)], Interval(@2020-10-09T09:19Z, @2020-10-09T09:22Z], Interval[@2020-10-09T10Z, @2020-10-09T12Z] } per 30 minutes
+define D766: collapse { Interval[@2020-10-09T09Z, @2020-10-09T09Z], Interval[DateTime(2020, 10, 9, 6, 43), DateTime(2020, 10, 9, 6, 45)] }
+define D767: collapse { Interval[DateTime(2020, 10, 9, 2, 50, 0), @2020-10-09T05:50:01Z], Interval[@2020-10-09T05:47:01Z, DateTime(2020, 10, 9, 2, 47, 2)) } per 90 seconds
+define D768: collapse { Interval[DateTime(2020, 10, 9, 5), @2020-10-09T09Z], Interval[@2020-10-09T09Z, @2020-10-09T10Z], Interval[@2020-10-09T13:00Z, DateTime(2020, 10, 9, 10, 3)] }
+define D769: collapse { Interval[DateTime(2020, 10, 9, 5), @2020-10-09T09Z], Interval[DateTime(2020, 10, 9, 4, 12), @2020-10-09T07:13Z], Interval[DateTime(2020, 10, 9, 5, 0, 0), DateTime(2020, 10, 9, 5, 0, 0)] } per 60 minutes
+define D770: collapse { Interval[@2020-10-09T07:23Z, @2020-10-09T07:26Z], Interval[DateTime(2020, 10, 9, 4, 27), DateTime(2020, 10, 9, 4, 27)] } per minute
+define D771: collapse { Interval[DateTime(2020, 10, 9, 8, 30), DateTime(2020, 10, 9, 8, 32)), Interval[DateTime(2020, 10, 9, 8), @2020-10-09T14Z], Interval[@2020-10-09T14:02Z, DateTime(2020, 10, 9, 11, 2)] } per 1 minute
+define D772: collapse { Interval(@2020-10-09T13:31Z, DateTime(2020, 10, 9, 10, 34)], Interval[ToDateTime('2020-10-09T12:34:00'), DateTime(2020, 10, 9, 12, 34, 1)), Interval[@2020-10-09T10:28Z, @2020-10-09T10:31Z] } per 60 minutes
+define D773: collapse { Interval[DateTime(2020, 10, 9, 5, 51), @2020-10-09T08:51Z], Interval[@2020-10-09T08:52Z, DateTime(2020, 10, 9, 5, 53)], Interval[ToDateTime('2020-10-09T05:48:00'), @2020-10-09T08:48:01Z] } per 90 seconds
+define D774: collapse { Interval(@2020-10-09T06:02:00Z, ToDateTime('2020-10-09T03:02:01')], Interval[DateTime(2020, 10, 9, 3, 2), @2020-10-09T06:03Z] }
+define D775: collapse { Interval[@2020-10-09T08:22Z, @2020-10-09T08:22Z], Interval[DateTime(2020, 10, 9, 2, 22), DateTime(2020, 10, 9, 2, 22)], Interval(DateTime(2020, 10, 9, 7, 22), @2020-10-09T10:24Z) } per 60 minutes
+define D776: collapse { Interval[DateTime(2020, 10, 9, 5, 49, 0), DateTime(2020, 10, 9, 5, 49, 1)), Interval[ToDateTime('2020-10-09T05:50:31'), @2020-10-09T08:50:31Z], Interval[DateTime(2020, 10, 9, 5, 49), @2020-10-09T08:49Z] } per 90 seconds
+define D777: collapse { Interval[@2020-10-09T09:43:01Z, ToDateTime('2020-10-09T06:43:04')), Interval(DateTime(2020, 10, 9, 6, 43, 0), DateTime(2020, 10, 9, 6, 43, 1)] } per minute
+define D778: collapse { Interval[DateTime(2020, 10, 9, 3), @2020-10-09T09Z], Interval[@2020-10-09T07:44Z, @2020-10-09T07:47Z], Interval[@2020-10-09T05:47Z, DateTime(2020, 10, 9, 2, 50)] } per 60 minutes
+define D779: collapse { Interval[DateTime(2020, 10, 9, 5, 25, 0), DateTime(2020, 10, 9, 5, 25, 0)], Interval[DateTime(2020, 10, 9, 5), @2020-10-09T08Z], Interval[@2020-10-09T08:02:00Z, @2020-10-09T08:02:01Z) } per minute
+define D780: collapse { Interval[@2020-10-09T07:06Z, @2020-10-09T07:08Z], Interval[DateTime(2020, 10, 9, 4, 6), @2020-10-09T07:07Z), Interval[DateTime(2020, 10, 9, 4, 6, 0), @2020-10-09T07:06:02Z] }
+define D781: collapse { Interval[DateTime(2020, 10, 9, 8), @2020-10-09T11Z], Interval[DateTime(2020, 10, 9, 5), @2020-10-09T09Z], Interval[DateTime(2020, 10, 9, 6, 0), @2020-10-09T09:01Z] }
+define D782: collapse { Interval[DateTime(2020, 10, 9, 3), @2020-10-09T09Z], Interval[@2020-10-09T07Z, @2020-10-09T10Z), Interval(@2020-10-09T10:00Z, DateTime(2020, 10, 9, 7, 3)] } per 1 hour
+define D783: collapse { Interval[ToDateTime('2020-10-09T08:01:00'), @2020-10-09T11:01:01Z), Interval[@2020-10-09T11:00Z, DateTime(2020, 10, 9, 8, 0)], Interval[DateTime(2020, 10, 9, 8, 1), @2020-10-09T11:01Z] } per 1 second
+define D784: collapse { Interval[@2020-10-09T10:51Z, DateTime(2020, 10, 9, 7, 54)), Interval(ToDateTime('2020-10-09T07:57:00'), DateTime(2020, 10, 9, 7, 57, 3)] } per 90 seconds
+define D785: collapse { Interval[DateTime(2020, 10, 9, 5, 51, 0), @2020-10-09T08:51:02Z], Interval[DateTime(2020, 10, 9, 5, 51), @2020-10-09T08:53Z], Interval[ToDateTime('2020-10-09T05:51:02'), DateTime(2020, 10, 9, 5, 51, 3)] }
+define D786: collapse { Interval[DateTime(2020, 10, 9, 3, 21), @2020-10-09T06:21Z], Interval[DateTime(2020, 10, 9, 3, 24), @2020-10-09T06:25Z], Interval[DateTime(2020, 10, 9, 3, 21), DateTime(2020, 10, 9, 3, 23)] }
+define D787: collapse { Interval[DateTime(2020, 10, 9, 4, 38), @2020-10-09T07:41Z], Interval[@2020-10-09T07:35Z, DateTime(2020, 10, 9, 4, 35)] }
+define D788: collapse { Interval(DateTime(2020, 10, 9, 5, 35, 0), DateTime(2020, 10, 9, 5, 35, 3)], Interval[@2020-10-09T08:37:00Z, DateTime(2020, 10, 9, 5, 37, 3)), Interval[@2020-10-09T08:37Z, @2020-10-09T08:37Z] }
+define D789: collapse { Interval[DateTime(2020, 10, 9, 3, 3), @2020-10-09T06:04Z], Interval[DateTime(2020, 10, 9, 3), DateTime(2020, 10, 9, 3)], Interval[ToDateTime('2020-10-09T03:03:00'), ToDateTime('2020-10-09T03:03:03')] } per minute
+define D790: collapse { Interval[DateTime(2020, 10, 9, 5), @2020-10-09T08Z], Interval(@2020-10-09T07Z, @2020-10-09T08Z] } per 90 seconds
+define D791: collapse { Interval[@2020-10-09T16Z, @2020-10-09T17Z], Interval[@2020-10-09T10:06:00Z, @2020-10-09T10:06:01Z) } per 2 hours
+define D792: collapse { Interval[@2020-10-09T09Z, @2020-10-09T09Z], Interval[DateTime(2020, 10, 9, 6), @2020-10-09T12Z], Interval[DateTime(2020, 10, 9, 6, 2, 0), @2020-10-09T09:02:01Z] } per 1 minute
+define D793: collapse { Interval[DateTime(2020, 10, 9, 4, 51), DateTime(2020, 10, 9, 4, 54)], Interval[@2020-10-09T07:54Z, @2020-10-09T07:55Z] } per 1 second
+define D794: collapse { Interval[@2020-10-09T10:00:00Z, @2020-10-09T10:00:03Z], Interval[DateTime(2020, 10, 9, 4), @2020-10-09T07Z] }
+define D795: collapse { Interval[DateTime(2020, 10, 9, 12, 3), DateTime(2020, 10, 9, 12, 3)], Interval[@2020-10-09T12Z, @2020-10-09T15Z], Interval[ToDateTime('2020-10-09T12:02:00'), DateTime(2020, 10, 9, 12, 2, 2)] } per minute
+define D796: collapse { Interval[@2020-10-09T05:46Z, @2020-10-09T05:49Z), Interval[@2020-10-09T05Z, @2020-10-09T05Z] }
+define D797: collapse { Interval[@2020-10-09T09:32Z, DateTime(2020, 10, 9, 6, 33)], Interval[DateTime(2020, 10, 9, 6, 33), @2020-10-09T09:33Z], Interval(@2020-10-09T09:34Z, @2020-10-09T09:35Z] }
+define D798: collapse { Interval[ToDateTime('2020-10-09T11:00:02'), @2020-10-09T14:00:03Z], Interval[@2020-10-09T11Z, @2020-10-09T14Z), Interval[DateTime(2020, 10, 9, 11, 0), @2020-10-09T14:01Z] } per 1 second
+define D799: collapse { Interval[@2020-10-09T07Z, DateTime(2020, 10, 9, 5)], Interval[DateTime(2020, 10, 9, 2), @2020-10-09T06Z], Interval(@2020-10-09T05:45Z, DateTime(2020, 10, 9, 2, 46)] }
+define D800: collapse { Interval[@2020-10-09T12:09Z, @2020-10-09T12:11Z], Interval[ToDateTime('2020-10-09T09:09:00'), ToDateTime('2020-10-09T09:09:00')], Interval[DateTime(2020, 10, 9, 8, 7), DateTime(2020, 10, 9, 8, 9)] } per 30 minutes
+define D801: collapse { Interval(DateTime(2020, 10, 9, 2, 59, 1), ToDateTime('2020-10-09T02:59:04')], Interval[@2020-10-09T06:00Z, DateTime(2020, 10, 9, 3, 0)], Interval[DateTime(2020, 10, 9, 2, 59), @2020-10-09T05:59Z] } per 1 second
+define D802: collapse { Interval[@2020-10-09T11Z, DateTime(2020, 10, 9, 8)], Interval[DateTime(2020, 10, 9, 8), @2020-10-09T14Z], Interval[@2020-10-09T11:00:00Z, @2020-10-09T11:00:00Z] } per hour
+define D803: collapse { Interval[DateTime(2020, 10, 9, 9), @2020-10-09T14Z), Interval[@2020-10-09T12:00:00Z, ToDateTime('2020-10-09T09:00:00')], Interval[@2020-10-09T11Z, @2020-10-09T12Z] } per 1 hour
+define D804: collapse { Interval[ToDateTime('2020-10-09T09:00:00'), @2020-10-09T12:00:01Z), Interval[@2020-10-09T11Z, DateTime(2020, 10, 9, 10)), Interval[DateTime(2020, 10, 9, 7), @2020-10-09T13Z] } per hour
+define D805: collapse { Interval[DateTime(2020, 10, 9, 5), DateTime(2020, 10, 9, 8)], Interval(ToDateTime('2020-10-09T05:03:00'), @2020-10-09T08:03:02Z], Interval[@2020-10-09T09Z, DateTime(2020, 10, 9, 8)] }
+define D806: collapse { Interval[DateTime(2020, 10, 9, 7, 0), @2020-10-09T10:01Z), Interval[@2020-10-09T12:00:00Z, ToDateTime('2020-10-09T09:00:02')], Interval[@2020-10-09T08Z, DateTime(2020, 10, 9, 5)] } per 2 hours
+define D807: collapse { Interval[@2020-10-09T09:44:00Z, DateTime(2020, 10, 9, 6, 44, 1)], Interval[DateTime(2020, 10, 9, 6, 41), @2020-10-09T09:44Z) } per 30 minutes
+define D808: collapse { Interval[DateTime(2020, 10, 9, 4), @2020-10-09T07Z], Interval[DateTime(2020, 10, 9, 2), @2020-10-09T06Z] } per 60 minutes
+define D809: collapse { Interval[@2020-10-09T11Z, DateTime(2020, 10, 9, 9)], Interval[ToDateTime('2020-10-09T09:01:00'), DateTime(2020, 10, 9, 9, 1, 0)], Interval[@2020-10-09T12Z, DateTime(2020, 10, 9, 9)] } per 60 minutes
+define D810: collapse { Interval[@2020-10-09T07:44:02Z, ToDateTime('2020-10-09T04:44:05')], Interval[DateTime(2020, 10, 9, 4, 41), @2020-10-09T07:44Z), Interval[@2020-10-09T07:41:00Z, @2020-10-09T07:41:01Z] } per 1 second
+define D811: collapse { Interval[ToDateTime('2020-10-09T09:12:00'), ToDateTime('2020-10-09T09:12:03')], Interval(@2020-10-09T12:12:04Z, @2020-10-09T12:12:06Z), Interval[@2020-10-09T12:09Z, @2020-10-09T12:09Z] }
+define D812: collapse { Interval[DateTime(2020, 10, 9, 5, 59, 0), @2020-10-09T08:59:00Z], Interval[DateTime(2020, 10, 9, 7), DateTime(2020, 10, 9, 8)) } per 2 hours
+define D813: collapse { Interval[DateTime(2020, 10, 9, 7, 12, 4), ToDateTime('2020-10-09T07:12:05')], Interval[@2020-10-09T10:12:00Z, ToDateTime('2020-10-09T07:12:03')] } per second
+define D814: collapse { Interval[ToDateTime('2020-10-09T05:36:00'), ToDateTime('2020-10-09T05:36:01')], Interval[DateTime(2020, 10, 9, 6, 34), DateTime(2020, 10, 9, 6, 36)] } per 1 hour
+define D815: collapse { Interval[DateTime(2020, 10, 9, 3, 12, 0), @2020-10-09T06:12:01Z], Interval[@2020-10-09T06:12:00Z, ToDateTime('2020-10-09T03:12:01')] }
+define D816: collapse { Interval[DateTime(2020, 10, 9, 4, 26), DateTime(2020, 10, 9, 4, 29)], Interval[@2020-10-09T07:21Z, @2020-10-09T07:24Z] } per 1 minute
+define D817: collapse { Interval(@2020-10-09T12:50Z, @2020-10-09T12:51Z], Interval[@2020-10-09T12:59Z, DateTime(2020, 10, 9, 9, 59)], Interval[@2020-10-09T12:54Z, DateTime(2020, 10, 9, 9, 56)] }
+define D818: collapse { Interval[@2020-10-09T10Z, DateTime(2020, 10, 9, 8)], Interval[@2020-10-09T10:56:00Z, ToDateTime('2020-10-09T07:56:03')), Interval(DateTime(2020, 10, 9, 6, 56), DateTime(2020, 10, 9, 6, 59)] } per hour
+define D819: collapse { Interval[DateTime(2020, 10, 9, 3, 8, 0), @2020-10-09T06:08:00Z], Interval[DateTime(2020, 10, 9, 3, 12), DateTime(2020, 10, 9, 3, 15)], Interval(@2020-10-09T06:07Z, @2020-10-09T06:09Z] }
+define D820: collapse { Interval(@2020-10-09T11Z, DateTime(2020, 10, 9, 10)), Interval[DateTime(2020, 10, 9, 10), DateTime(2020, 10, 9, 10)], Interval[@2020-10-09T07Z, @2020-10-09T10Z] } per 30 minutes
+define D821: collapse { Interval[@2020-10-09T11:13:00Z, ToDateTime('2020-10-09T08:13:02')), Interval[@2020-10-09T09:13:02Z, DateTime(2020, 10, 9, 6, 13, 3)] } per 60 minutes
+define D822: collapse { Interval[ToDateTime('2020-10-09T00:00:01'), @2020-10-09T03:00:01Z], Interval[@2020-10-09T05:00:00Z, DateTime(2020, 10, 9, 2, 0, 1)], Interval(@2020-10-09T05Z, DateTime(2020, 10, 9, 4)) } per 1 hour
+define D823: collapse { Interval[@2020-10-09T16:00Z, DateTime(2020, 10, 9, 13, 3)), Interval[@2020-10-09T17:03Z, DateTime(2020, 10, 9, 14, 5)], Interval(@2020-10-09T12Z, @2020-10-09T15Z] } per 60 minutes
+define D824: collapse { Interval[DateTime(2020, 10, 9, 9, 13), DateTime(2020, 10, 9, 9, 15)], Interval[@2020-10-09T16Z, DateTime(2020, 10, 9, 15)), Interval[@2020-10-09T12Z, DateTime(2020, 10, 9, 11)] }
+define D825: collapse { Interval[DateTime(2020, 10, 9, 3, 18, 30), @2020-10-09T06:18:32Z], Interval[@2020-10-09T06:15Z, @2020-10-09T06:17Z], Interval[@2020-10-09T06:12Z, @2020-10-09T06:15Z] } per 90 seconds
+define D826: collapse { Interval[DateTime(2020, 10, 9, 8, 2), @2020-10-09T11:05Z), Interval[@2020-10-09T11:02:00Z, ToDateTime('2020-10-09T08:02:02')] }
+define D827: collapse { Interval[DateTime(2020, 10, 9, 7), @2020-10-09T10Z], Interval[@2020-10-09T07Z, DateTime(2020, 10, 9, 6)] }
+define D828: collapse { Interval[DateTime(2020, 10, 9, 5), DateTime(2020, 10, 9, 7)], Interval[ToDateTime('2020-10-09T05:00:00'), DateTime(2020, 10, 9, 5, 0, 1)], Interval[@2020-10-09T08:07:00Z, ToDateTime('2020-10-09T05:07:01')] }
+define D829: collapse { Interval[DateTime(2020, 10, 9, 11, 0), DateTime(2020, 10, 9, 11, 0)], Interval[DateTime(2020, 10, 9, 13, 0), @2020-10-09T16:00Z], Interval[DateTime(2020, 10, 9, 7), DateTime(2020, 10, 9, 9)) } per 60 minutes
+define D830: collapse { Interval[DateTime(2020, 10, 9, 1, 11, 3), @2020-10-09T04:11:06Z], Interval[ToDateTime('2020-10-09T03:11:00'), ToDateTime('2020-10-09T03:11:03')] } per 60 minutes
+define D831: collapse { Interval[DateTime(2020, 10, 9, 2, 5, 59), @2020-10-09T05:05:59Z], Interval[DateTime(2020, 10, 9, 2, 6), @2020-10-09T05:06Z], Interval[@2020-10-09T05:06:02Z, @2020-10-09T05:06:04Z] } per 1 second
+define D832: collapse { Interval[@2020-10-09T07:57Z, @2020-10-09T07:59Z], Interval[@2020-10-09T07:54:00Z, ToDateTime('2020-10-09T04:54:01')], Interval[DateTime(2020, 10, 9, 4), DateTime(2020, 10, 9, 4)] } per 90 seconds
+define D833: collapse { Interval[@2020-10-09T08:33Z, DateTime(2020, 10, 9, 5, 33)], Interval[DateTime(2020, 10, 9, 5), DateTime(2020, 10, 9, 8)] } per 1 minute
+define D834: collapse { Interval[@2020-10-09T11:00Z, DateTime(2020, 10, 9, 8, 0)], Interval[DateTime(2020, 10, 9, 9), @2020-10-09T12Z] }
+define D835: collapse { Interval[@2020-10-09T09Z, @2020-10-09T09Z], Interval(@2020-10-09T12Z, @2020-10-09T14Z] }
+define D836: collapse { Interval[DateTime(2020, 10, 9, 7, 36), DateTime(2020, 10, 9, 7, 36)], Interval[@2020-10-09T10:36:00Z, @2020-10-09T10:36:02Z) } per second
+define D837: collapse { Interval[@2020-10-09T12:05Z, @2020-10-09T12:08Z], Interval[@2020-10-09T12:08:00Z, DateTime(2020, 10, 9, 9, 8, 1)], Interval[DateTime(2020, 10, 9, 9, 8, 0), @2020-10-09T12:08:01Z) }
+define D838: collapse { Interval[DateTime(2020, 10, 9, 10, 0), DateTime(2020, 10, 9, 10, 2)], Interval[DateTime(2020, 10, 9, 10, 0, 1), ToDateTime('2020-10-09T10:00:01')], Interval[DateTime(2020, 10, 9, 7), @2020-10-09T13Z] } per 1 second
+define D839: collapse { Interval[@2020-10-09T07:00Z, DateTime(2020, 10, 9, 4, 1)), Interval[DateTime(2020, 10, 9, 5), @2020-10-09T08Z], Interval[DateTime(2020, 10, 9, 5, 1), DateTime(2020, 10, 9, 5, 1)] } per 60 minutes
+define D840: collapse { Interval[@2020-10-09T05:18:00Z, @2020-10-09T05:18:00Z], Interval[@2020-10-09T05:17Z, DateTime(2020, 10, 9, 2, 20)], Interval[@2020-10-09T05:22:00Z, @2020-10-09T05:22:01Z] }
+define D841: collapse { Interval[ToDateTime('2020-10-09T04:18:00'), DateTime(2020, 10, 9, 4, 18, 1)], Interval[DateTime(2020, 10, 9, 4, 0), @2020-10-09T07:00Z], Interval[@2020-10-09T07Z, DateTime(2020, 10, 9, 4)] } per 1 minute
+define D842: collapse { Interval[@2020-10-09T09:22Z, @2020-10-09T09:24Z], Interval[DateTime(2020, 10, 9, 6, 18), DateTime(2020, 10, 9, 6, 20)], Interval[DateTime(2020, 10, 9, 6), DateTime(2020, 10, 9, 9)] }
+define D843: collapse { Interval[DateTime(2020, 10, 9, 2, 19), DateTime(2020, 10, 9, 2, 21)], Interval[DateTime(2020, 10, 9, 2, 19, 0), @2020-10-09T05:19:00Z] } per 90 seconds
+define D844: collapse { Interval[@2020-10-09T14:04:30Z, ToDateTime('2020-10-09T11:04:33')], Interval[@2020-10-09T12:05:00Z, @2020-10-09T12:05:03Z], Interval[DateTime(2020, 10, 9, 9), DateTime(2020, 10, 9, 11)] } per 90 seconds
+define D845: collapse { Interval[@2020-10-09T15:00Z, @2020-10-09T15:00Z], Interval[DateTime(2020, 10, 9, 8), DateTime(2020, 10, 9, 9)], Interval[@2020-10-09T15:00:00Z, DateTime(2020, 10, 9, 12, 0, 3)] }
+define D846: collapse { Interval[DateTime(2020, 10, 9, 2), @2020-10-09T06Z], Interval[@2020-10-09T05:20Z, DateTime(2020, 10, 9, 2, 20)], Interval[DateTime(2020, 10, 9, 2, 20), @2020-10-09T05:21Z] } per 1 second
+define D847: collapse { Interval(@2020-10-09T05:19:02Z, @2020-10-09T05:19:04Z], Interval[@2020-10-09T05:19:02Z, ToDateTime('2020-10-09T02:19:04')], Interval[@2020-10-09T05:19:00Z, @2020-10-09T05:19:03Z] }
+define D848: collapse { Interval(DateTime(2020, 10, 9, 3), DateTime(2020, 10, 9, 6)], Interval(@2020-10-09T09:00Z, @2020-10-09T09:03Z], Interval[@2020-10-09T06:25Z, @2020-10-09T06:28Z] } per 1 hour
+define D849: collapse { Interval(@2020-10-09T09Z, DateTime(2020, 10, 9, 9)], Interval(@2020-10-09T11Z, DateTime(2020, 10, 9, 11)] } per 60 minutes
+define D850: collapse { Interval[@2020-10-09T15:22Z, @2020-10-09T15:22Z], Interval[@2020-10-09T09:19Z, @2020-10-09T09:22Z] } per 2 hours
+define D851: collapse { Interval[DateTime(2020, 10, 9, 6, 31), @2020-10-09T09:34Z], Interval[@2020-10-09T08:34Z, DateTime(2020, 10, 9, 5, 34)] } per 60 minutes
+define D852: collapse { Interval(ToDateTime('2020-10-09T04:00:00'), @2020-10-09T07:00:02Z], Interval(@2020-10-09T07Z, @2020-10-09T10Z], Interval[@2020-10-09T06Z, DateTime(2020, 10, 9, 5)] }
+define D853: collapse { Interval(@2020-10-09T13:59Z, @2020-10-09T14:01Z], Interval[DateTime(2020, 10, 9, 9), DateTime(2020, 10, 9, 11)], Interval[@2020-10-09T12:55:00Z, @2020-10-09T12:55:03Z] } per 1 second
+define D854: collapse { Interval[@2020-10-09T15:00Z, DateTime(2020, 10, 9, 12, 2)), Interval[@2020-10-09T12:42:00Z, @2020-10-09T12:42:00Z], Interval[@2020-10-09T12Z, @2020-10-09T15Z] } per second
+define D855: collapse { Interval[@2020-10-09T11:29:00Z, DateTime(2020, 10, 9, 8, 29, 3)], Interval[DateTime(2020, 10, 9, 8, 31, 3), ToDateTime('2020-10-09T08:31:04')], Interval[@2020-10-09T11:29Z, DateTime(2020, 10, 9, 8, 31)] } per 1 second
+define D856: collapse { Interval[@2020-10-09T06Z, @2020-10-09T07Z], Interval(@2020-10-09T08:00:03Z, DateTime(2020, 10, 9, 5, 0, 6)), Interval[ToDateTime('2020-10-09T02:00:00'), @2020-10-09T05:00:03Z] } per 60 minutes
+define D857: collapse { Interval[DateTime(2020, 10, 9, 6, 28), @2020-10-09T09:31Z], Interval[@2020-10-09T07:26Z, DateTime(2020, 10, 9, 4, 28)] } per 1 hour
+define D858: collapse { Interval(DateTime(2020, 10, 9, 5), @2020-10-09T11Z], Interval[ToDateTime('2020-10-09T06:08:00'), @2020-10-09T09:08:02Z], Interval[@2020-10-09T13:00:00Z, @2020-10-09T13:00:03Z) } per 60 minutes
+define D859: collapse { Interval[@2020-10-09T10Z, DateTime(2020, 10, 9, 10)], Interval[@2020-10-09T08Z, DateTime(2020, 10, 9, 7)), Interval[@2020-10-09T13:00Z, DateTime(2020, 10, 9, 10, 1)] } per 2 hours
+define D860: collapse { Interval[@2020-10-09T12Z, @2020-10-09T13Z], Interval[DateTime(2020, 10, 9, 9, 0, 0), ToDateTime('2020-10-09T09:00:00')], Interval[@2020-10-09T10Z, DateTime(2020, 10, 9, 7)] } per 60 minutes
+define D861: collapse { Interval(ToDateTime('2020-10-09T06:25:00'), @2020-10-09T09:25:03Z], Interval(@2020-10-09T11Z, DateTime(2020, 10, 9, 11)], Interval(@2020-10-09T10:25:03Z, @2020-10-09T10:25:04Z] } per 1 hour
+define D862: collapse { Interval(DateTime(2020, 10, 9, 3, 7), @2020-10-09T06:10Z], Interval[@2020-10-09T05Z, @2020-10-09T06Z], Interval[@2020-10-09T07:05Z, @2020-10-09T07:07Z] } per hour
+define D863: collapse { Interval[DateTime(2020, 10, 9, 1, 32, 3), ToDateTime('2020-10-09T01:32:04')), Interval[DateTime(2020, 10, 9, 3, 32, 0), ToDateTime('2020-10-09T03:32:03')) } per 2 hours
+define D864: collapse { Interval[DateTime(2020, 10, 9, 8, 34), @2020-10-09T11:34Z], Interval[DateTime(2020, 10, 9, 8, 35), @2020-10-09T11:38Z), Interval[@2020-10-09T11:35Z, DateTime(2020, 10, 9, 8, 35)] }
+define D865: collapse { Interval[@2020-10-09T10Z, DateTime(2020, 10, 9, 10)), Interval(@2020-10-09T10Z, @2020-10-09T11Z], Interval[@2020-10-09T07:31Z, DateTime(2020, 10, 9, 4, 32)] } per 1 hour
+define D866: collapse { Interval[DateTime(2020, 10, 9, 5), DateTime(2020, 10, 9, 5)], Interval(DateTime(2020, 10, 9, 5, 52), @2020-10-09T08:55Z], Interval[DateTime(2020, 10, 9, 5, 54, 0), DateTime(2020, 10, 9, 5, 54, 2)] }
+define D867: collapse { Interval[@2020-10-09T12Z, @2020-10-09T15Z], Interval(DateTime(2020, 10, 9, 12), DateTime(2020, 10, 9, 14)], Interval[@2020-10-09T12:24:00Z, @2020-10-09T12:24:01Z] } per 90 seconds
+define D868: collapse { Interval[DateTime(2020, 10, 9, 6), DateTime(2020, 10, 9, 6)], Interval[@2020-10-09T09Z, DateTime(2020, 10, 9, 7)], Interval[@2020-10-09T07Z, @2020-10-09T10Z) }
+define D869: collapse { Interval[@2020-10-09T11Z, DateTime(2020, 10, 9, 10)], Interval[@2020-10-09T14:00:00Z, DateTime(2020, 10, 9, 11, 0, 1)), Interval[@2020-10-09T14Z, @2020-10-09T17Z] } per 30 minutes
+define D870: collapse { Interval(DateTime(2020, 10, 9, 9, 56, 0), @2020-10-09T12:56:03Z], Interval[@2020-10-09T12:56Z, DateTime(2020, 10, 9, 9, 58)), Interval[DateTime(2020, 10, 9, 9, 56, 3), @2020-10-09T12:56:06Z) }
+define D871: collapse { Interval(DateTime(2020, 10, 9, 5), @2020-10-09T10Z), Interval[@2020-10-09T10:30Z, DateTime(2020, 10, 9, 7, 30)] } per 30 minutes
+define D872: collapse { Interval[DateTime(2020, 10, 9, 3, 52), @2020-10-09T06:54Z), Interval[@2020-10-09T04:54:00Z, @2020-10-09T04:54:03Z], Interval[DateTime(2020, 10, 8, 23), @2020-10-09T05Z] } per 2 hours
+define D873: collapse { Interval[@2020-10-09T11Z, DateTime(2020, 10, 9, 8)], Interval[DateTime(2020, 10, 9, 7), DateTime(2020, 10, 9, 8)], Interval[DateTime(2020, 10, 9, 8, 0, 0), ToDateTime('2020-10-09T08:00:03')] } per 60 minutes
+define D874: collapse { Interval[@2020-10-09T11:58Z, DateTime(2020, 10, 9, 8, 58)], Interval(@2020-10-09T12:57Z, DateTime(2020, 10, 9, 9, 58)] } per hour
+define D875: collapse { Interval(@2020-10-09T05Z, DateTime(2020, 10, 9, 4)), Interval[DateTime(2020, 10, 9, 2, 0), DateTime(2020, 10, 9, 2, 3)] } per 2 hours
+define D876: collapse { Interval(DateTime(2020, 10, 9, 3, 14, 32), @2020-10-09T06:14:35Z], Interval(@2020-10-09T06:13:00Z, @2020-10-09T06:13:02Z) } per 90 seconds
+define D877: collapse { Interval[@2020-10-09T07Z, @2020-10-09T07Z], Interval[DateTime(2020, 10, 9, 3), @2020-10-09T08Z], Interval[@2020-10-09T08Z, DateTime(2020, 10, 9, 6)] } per 1 hour
+define D878: collapse { Interval[@2020-10-09T11:00:00Z, @2020-10-09T11:00:01Z), Interval[DateTime(2020, 10, 9, 8), @2020-10-09T11Z], Interval[@2020-10-09T11:00:00Z, DateTime(2020, 10, 9, 8, 0, 0)] }
+define D879: collapse { Interval(@2020-10-09T12:50Z, @2020-10-09T12:53Z], Interval[DateTime(2020, 10, 9, 9), DateTime(2020, 10, 9, 12)] } per 30 minutes
+define D880: collapse { Interval[@2020-10-09T11:11:00Z, DateTime(2020, 10, 9, 8, 11, 1)), Interval[DateTime(2020, 10, 9, 7), DateTime(2020, 10, 9, 8)], Interval[@2020-10-09T11:11Z, @2020-10-09T11:14Z) } per hour
+define D881: collapse { Interval(DateTime(2020, 10, 9, 8), @2020-10-09T12Z], Interval[DateTime(2020, 10, 9, 5), @2020-10-09T10Z), Interval[DateTime(2020, 10, 9, 5, 46), DateTime(2020, 10, 9, 5, 46)] } per 30 minutes
+define D882: collapse { Interval[@2020-10-09T12Z, DateTime(2020, 10, 9, 11)], Interval[DateTime(2020, 10, 9, 11), @2020-10-09T14Z], Interval[@2020-10-09T14:04Z, DateTime(2020, 10, 9, 11, 5)] } per 90 seconds
+define D883: collapse { Interval(DateTime(2020, 10, 9, 5), @2020-10-09T09Z], Interval[@2020-10-09T10:00Z, DateTime(2020, 10, 9, 7, 2)) }
+define D884: collapse { Interval[@2020-10-09T12:45:04Z, ToDateTime('2020-10-09T09:45:07')), Interval[@2020-10-09T12:45:00Z, DateTime(2020, 10, 9, 9, 45, 2)] }
+define D885: collapse { Interval(@2020-10-09T10:45:00Z, @2020-10-09T10:45:03Z], Interval[DateTime(2020, 10, 9, 7, 48, 3), @2020-10-09T10:48:05Z), Interval[@2020-10-09T10:49:33Z, ToDateTime('2020-10-09T07:49:33')] } per 90 seconds
+define D886: collapse { Interval(@2020-10-09T13Z, @2020-10-09T14Z], Interval[DateTime(2020, 10, 9, 9), @2020-10-09T13Z] } per 60 minutes
+define D887: collapse { Interval[DateTime(2020, 10, 9, 8, 15), DateTime(2020, 10, 9, 8, 18)], Interval(DateTime(2020, 10, 9, 8, 13), DateTime(2020, 10, 9, 8, 14)] } per 1 minute
+define D888: collapse { Interval[DateTime(2020, 10, 9, 8, 56, 0), @2020-10-09T11:56:00Z], Interval[DateTime(2020, 10, 9, 8), @2020-10-09T14Z] } per 60 minutes
+define D889: collapse { Interval[DateTime(2020, 10, 9, 4, 59), DateTime(2020, 10, 9, 5, 2)], Interval[DateTime(2020, 10, 9, 3), DateTime(2020, 10, 9, 5)] } per second
+define D890: collapse { Interval(@2020-10-09T11:22:00Z, @2020-10-09T11:22:03Z], Interval[ToDateTime('2020-10-09T09:22:00'), DateTime(2020, 10, 9, 9, 22, 0)], Interval[DateTime(2020, 10, 9, 8, 22), @2020-10-09T11:22Z] } per 30 minutes
+define D891: collapse { Interval[DateTime(2020, 10, 9, 8), DateTime(2020, 10, 9, 10)], Interval[@2020-10-09T07:14Z, @2020-10-09T07:14Z], Interval[DateTime(2020, 10, 9, 5, 14), @2020-10-09T08:16Z] } per hour
+define D892: collapse { Interval[@2020-10-09T08:18Z, DateTime(2020, 10, 9, 5, 19)], Interval[@2020-10-09T08:22Z, @2020-10-09T08:24Z], Interval[@2020-10-09T08Z, DateTime(2020, 10, 9, 8)] } per 90 seconds
+define D893: collapse { Interval[@2020-10-09T06:02:00Z, DateTime(2020, 10, 9, 3, 2, 0)], Interval(@2020-10-09T02:02Z, @2020-10-09T02:04Z) } per 2 hours
+define D894: collapse { Interval[DateTime(2020, 10, 9, 7), @2020-10-09T10Z], Interval[DateTime(2020, 10, 9, 7, 57, 0), @2020-10-09T10:57:01Z] } per 90 seconds
+define D895: collapse { Interval[DateTime(2020, 10, 9, 5, 53), DateTime(2020, 10, 9, 5, 53)], Interval[@2020-10-09T08:46Z, DateTime(2020, 10, 9, 5, 47)], Interval[DateTime(2020, 10, 9, 5, 50, 0), @2020-10-09T08:50:00Z] } per 1 minute
+define D896: collapse { Interval[DateTime(2020, 10, 9, 5, 30), @2020-10-09T08:32Z], Interval[@2020-10-09T08:34Z, @2020-10-09T08:35Z], Interval[@2020-10-09T08:36:00Z, @2020-10-09T08:36:00Z] }
+define D897: collapse { Interval[DateTime(2020, 10, 9, 8, 40), @2020-10-09T11:40Z], Interval[@2020-10-09T09Z, @2020-10-09T09Z], Interval(DateTime(2020, 10, 9, 12), @2020-10-09T16Z] } per 2 hours
+define D898: collapse { Interval[@2020-10-09T05:46Z, DateTime(2020, 10, 9, 2, 49)], Interval(@2020-10-09T05:50Z, @2020-10-09T05:51Z] } per minute
+define D899: collapse { Interval[ToDateTime('2020-10-09T03:23:00'), ToDateTime('2020-10-09T03:23:00')], Interval(DateTime(2020, 10, 9, 3, 21), @2020-10-09T06:22Z], Interval[@2020-10-09T06:21:00Z, ToDateTime('2020-10-09T03:21:00')] } per minute
+define D900: collapse { Interval[DateTime(2020, 10, 9, 2, 55), @2020-10-09T05:55Z], Interval(DateTime(2020, 10, 9, 2, 55, 0), @2020-10-09T05:55:02Z), Interval[DateTime(2020, 10, 9, 2, 57), @2020-10-09T06:00Z) }
+define D901: collapse { Interval[@2020-10-09T14:00Z, DateTime(2020, 10, 9, 11, 1)), Interval[DateTime(2020, 10, 9, 9), @2020-10-09T14Z], Interval[DateTime(2020, 10, 9, 10, 59, 58), @2020-10-09T14:00:01Z] } per second
+define D902: collapse { Interval(@2020-10-09T11Z, DateTime(2020, 10, 9, 9)], Interval[@2020-10-09T12:01Z, @2020-10-09T12:01Z], Interval[@2020-10-09T12Z, DateTime(2020, 10, 9, 10)) } per 1 minute
+define D903: collapse { Interval(@2020-10-09T11Z, DateTime(2020, 10, 9, 10)], Interval(DateTime(2020, 10, 9, 9, 13, 0), @2020-10-09T12:13:02Z] } per 30 minutes
+define D904: collapse { Interval[DateTime(2020, 10, 9, 6), DateTime(2020, 10, 9, 9)], Interval[@2020-10-09T09:24:00Z, @2020-10-09T09:24:02Z), Interval[DateTime(2020, 10, 9, 6, 24), DateTime(2020, 10, 9, 6, 27)] }
+define D905: collapse { Interval[DateTime(2020, 10, 9, 6, 54), @2020-10-09T09:55Z], Interval[@2020-10-09T09Z, @2020-10-09T11Z] } per 1 minute
+define D906: collapse { Interval(@2020-10-09T06:26:00Z, @2020-10-09T06:26:01Z], Interval[@2020-10-09T06:29Z, DateTime(2020, 10, 9, 3, 29)], Interval(@2020-10-09T06:27Z, DateTime(2020, 10, 9, 3, 29)) } per 90 seconds
+define D907: collapse { Interval[DateTime(2020, 10, 9, 12, 0), @2020-10-09T15:01Z], Interval[DateTime(2020, 10, 9, 7), DateTime(2020, 10, 9, 10)], Interval[@2020-10-09T09Z, DateTime(2020, 10, 9, 9)] } per 1 hour
+define D908: collapse { Interval(@2020-10-10T03Z, DateTime(2020, 10, 10, 2)], Interval[DateTime(2020, 10, 9, 17), DateTime(2020, 10, 9, 18)), Interval(@2020-10-09T12Z, DateTime(2020, 10, 9, 11)] } per 2 hours
+define D909: collapse { Interval[DateTime(2020, 10, 9, 8, 0, 0), @2020-10-09T11:00:01Z], Interval[DateTime(2020, 10, 9, 5), DateTime(2020, 10, 9, 5)], Interval[DateTime(2020, 10, 9, 3), @2020-10-09T07Z] }
+define D910: collapse { Interval(@2020-10-09T10Z, @2020-10-09T12Z], Interval[@2020-10-09T18:00Z, @2020-10-09T18:03Z] } per 2 hours
+define D911: collapse { Interval[DateTime(2020, 10, 9, 4), DateTime(2020, 10, 9, 5)), Interval(ToDateTime('2020-10-09T05:03:00'), @2020-10-09T08:03:03Z) } per 90 seconds
+define D912: collapse { Interval[@2020-10-09T10Z, DateTime(2020, 10, 9, 10)], Interval(DateTime(2020, 10, 9, 7, 13), @2020-10-09T10:15Z] } per 90 seconds
+define D913: collapse { Interval[@2020-10-09T09:35Z, DateTime(2020, 10, 9, 6, 37)), Interval[@2020-10-09T10:33Z, DateTime(2020, 10, 9, 7, 35)] } per 1 hour
+define D914: collapse { Interval[@2020-10-09T19Z, @2020-10-09T19Z], Interval[@2020-10-09T13Z, @2020-10-09T16Z], Interval[@2020-10-09T10Z, DateTime(2020, 10, 9, 9)] }
+define D915: collapse { Interval[DateTime(2020, 10, 9, 2), @2020-10-09T07Z], Interval[@2020-10-09T05:19:00Z, ToDateTime('2020-10-09T02:19:02')] } per minute
+define D916: collapse { Interval(@2020-10-09T11Z, DateTime(2020, 10, 9, 11)], Interval(ToDateTime('2020-10-09T08:16:00'), DateTime(2020, 10, 9, 8, 16, 2)] }
+define D917: collapse { Interval[DateTime(2020, 10, 9, 3), DateTime(2020, 10, 9, 5)], Interval[DateTime(2020, 10, 9, 5), DateTime(2020, 10, 9, 6)), Interval[@2020-10-09T08Z, @2020-10-09T08Z] } per minute
+define D918: collapse { Interval[@2020-10-09T12:53Z, @2020-10-09T12:55Z], Interval[ToDateTime('2020-10-09T09:55:01'), DateTime(2020, 10, 9, 9, 55, 2)), Interval[@2020-10-09T12:55:04Z, @2020-10-09T12:55:04Z] } per 1 second
+define D919: collapse { Interval[DateTime(2020, 10, 9, 2), DateTime(2020, 10, 9, 5)], Interval(@2020-10-09T07Z, DateTime(2020, 10, 9, 6)] } per 1 second
+define D920: collapse { Interval[DateTime(2020, 10, 9, 9), @2020-10-09T15Z), Interval[DateTime(2020, 10, 9, 16, 3), @2020-10-09T19:04Z], Interval[@2020-10-09T18:00Z, DateTime(2020, 10, 9, 15, 3)] } per 60 minutes
+define D921: collapse { Interval[@2020-10-09T10:28Z, @2020-10-09T10:28Z], Interval(@2020-10-09T10:28:00Z, ToDateTime('2020-10-09T07:28:02')] }
+define D922: collapse { Interval[@2020-10-09T06Z, DateTime(2020, 10, 9, 3)], Interval[@2020-10-09T06Z, DateTime(2020, 10, 9, 6)), Interval[DateTime(2020, 10, 9, 3, 36, 0), @2020-10-09T06:36:03Z] } per second
+define D923: collapse { Interval[@2020-10-09T13:00:00Z, @2020-10-09T13:00:01Z], Interval[@2020-10-09T11Z, @2020-10-09T12Z], Interval[DateTime(2020, 10, 9, 10, 0), DateTime(2020, 10, 9, 10, 2)) }
+define D924: collapse { Interval[DateTime(2020, 10, 9, 6, 35, 3), DateTime(2020, 10, 9, 6, 35, 3)], Interval(ToDateTime('2020-10-09T06:35:01'), @2020-10-09T09:35:03Z], Interval[@2020-10-09T09:05:00Z, ToDateTime('2020-10-09T06:05:01')] } per 30 minutes
+define D925: collapse { Interval[DateTime(2020, 10, 9, 11), @2020-10-09T17Z), Interval[@2020-10-09T12Z, DateTime(2020, 10, 9, 11)], Interval[DateTime(2020, 10, 9, 7), DateTime(2020, 10, 9, 10)) } per second
+define D926: collapse { Interval[DateTime(2020, 10, 9, 4), DateTime(2020, 10, 9, 6)], Interval(DateTime(2020, 10, 9, 3, 22), @2020-10-09T06:24Z] } per 30 minutes
+define D927: collapse { Interval(@2020-10-09T09Z, DateTime(2020, 10, 9, 7)], Interval[DateTime(2020, 10, 9, 6, 0), DateTime(2020, 10, 9, 6, 3)), Interval[@2020-10-09T10Z, DateTime(2020, 10, 9, 9)) } per 1 hour
+define D928: collapse { Interval[@2020-10-09T13:00:00Z, ToDateTime('2020-10-09T10:00:03')], Interval(DateTime(2020, 10, 9, 13), DateTime(2020, 10, 9, 15)), Interval[@2020-10-09T07Z, @2020-10-09T10Z) } per 60 minutes
+define D929: collapse { Interval(@2020-10-09T12:32Z, @2020-10-09T12:33Z], Interval(@2020-10-09T08:33:00Z, ToDateTime('2020-10-09T05:33:02')), Interval[DateTime(2020, 10, 9, 7, 33, 0), DateTime(2020, 10, 9, 7, 33, 0)] } per 1 hour
+define D930: collapse { Interval[@2020-10-09T07:39Z, @2020-10-09T07:40Z], Interval[DateTime(2020, 10, 9, 4), DateTime(2020, 10, 9, 6)) } per 60 minutes
+define D931: collapse { Interval[DateTime(2020, 10, 9, 2, 37), @2020-10-09T05:40Z], Interval(DateTime(2020, 10, 9, 0, 40), @2020-10-09T03:42Z] } per hour
+define D932: collapse { Interval[@2020-10-09T11Z, @2020-10-09T12Z], Interval[DateTime(2020, 10, 9, 9, 0, 0), @2020-10-09T12:00:01Z), Interval(@2020-10-09T12:00:00Z, @2020-10-09T12:00:02Z] }
+define D933: collapse { Interval[DateTime(2020, 10, 9, 5), @2020-10-09T08Z], Interval[@2020-10-09T08Z, DateTime(2020, 10, 9, 7)], Interval[@2020-10-09T08:13Z, DateTime(2020, 10, 9, 5, 16)] } per 90 seconds
+define D934: collapse { Interval[DateTime(2020, 10, 9, 3), @2020-10-09T09Z), Interval[DateTime(2020, 10, 9, 6, 0), @2020-10-09T09:01Z], Interval[@2020-10-09T06:44:00Z, @2020-10-09T06:44:02Z] } per 1 second
+define D935: collapse { Interval(DateTime(2020, 10, 9, 2, 8), @2020-10-09T05:09Z], Interval(ToDateTime('2020-10-09T06:09:00'), @2020-10-09T09:09:02Z] } per 2 hours
+define D936: collapse { Interval[@2020-10-09T06:59Z, DateTime(2020, 10, 9, 4, 0)], Interval[@2020-10-09T07:00:00Z, ToDateTime('2020-10-09T04:00:00')] } per 1 hour
+define D937: collapse { Interval[DateTime(2020, 10, 9, 6, 0), DateTime(2020, 10, 9, 6, 2)), Interval[@2020-10-09T06Z, @2020-10-09T07Z] }
+define D938: collapse { Interval[DateTime(2020, 10, 9, 1, 28), @2020-10-09T04:31Z), Interval[@2020-10-09T02:31:00Z, @2020-10-09T02:31:00Z], Interval[@2020-10-09T06:25Z, @2020-10-09T06:28Z) } per hour
+define D939: collapse { Interval[@2020-10-09T08Z, @2020-10-09T11Z], Interval[@2020-10-09T09:57Z, DateTime(2020, 10, 9, 6, 59)], Interval[@2020-10-09T07Z, @2020-10-09T08Z] } per 60 minutes
+define D940: collapse { Interval[DateTime(2020, 10, 9, 4, 31), DateTime(2020, 10, 9, 4, 32)], Interval[DateTime(2020, 10, 9, 4, 31), @2020-10-09T07:31Z] } per minute
+define D941: collapse { Interval(@2020-10-09T05:43Z, @2020-10-09T05:44Z], Interval[@2020-10-09T05:44:00Z, ToDateTime('2020-10-09T02:44:00')], Interval(DateTime(2020, 10, 9, 3, 40), @2020-10-09T06:43Z] } per 30 minutes
+define D942: collapse { Interval[@2020-10-09T12:51:00Z, @2020-10-09T12:51:00Z], Interval(DateTime(2020, 10, 9, 9), DateTime(2020, 10, 9, 11)), Interval[DateTime(2020, 10, 9, 10), DateTime(2020, 10, 9, 12)] }
+define D943: collapse { Interval[@2020-10-09T05:58Z, DateTime(2020, 10, 9, 2, 59)], Interval[DateTime(2020, 10, 9, 3), DateTime(2020, 10, 9, 3)] } per 90 seconds
+define D944: collapse { Interval[@2020-10-09T05:51Z, @2020-10-09T05:51Z], Interval[DateTime(2020, 10, 9, 2), DateTime(2020, 10, 9, 4)] } per minute
+define D945: collapse { Interval[DateTime(2020, 10, 9, 2), @2020-10-09T07Z], Interval[@2020-10-09T08Z, @2020-10-09T09Z] } per 30 minutes
+define D946: collapse { Interval(@2020-10-09T11:21:00Z, DateTime(2020, 10, 9, 8, 21, 1)], Interval(DateTime(2020, 10, 9, 8), DateTime(2020, 10, 9, 9)] } per 90 seconds
+define D947: collapse { Interval[DateTime(2020, 10, 9, 2, 28), DateTime(2020, 10, 9, 2, 28)], Interval[@2020-10-09T05:28Z, DateTime(2020, 10, 9, 2, 28)], Interval(@2020-10-09T05:29:00Z, ToDateTime('2020-10-09T02:29:03')] }
+define D948: collapse { Interval[@2020-10-09T07:44Z, @2020-10-09T07:45Z), Interval[@2020-10-09T07Z, DateTime(2020, 10, 9, 4)], Interval(DateTime(2020, 10, 9, 3, 59), DateTime(2020, 10, 9, 4, 2)) } per second
+define D949: collapse { Interval(DateTime(2020, 10, 9, 2), @2020-10-09T07Z], Interval[DateTime(2020, 10, 9, 3, 58), @2020-10-09T06:59Z], Interval[DateTime(2020, 10, 9, 4, 1), @2020-10-09T07:01Z] } per 1 minute
+define D950: collapse { Interval[DateTime(2020, 10, 9, 4, 56, 0), DateTime(2020, 10, 9, 4, 56, 1)], Interval[DateTime(2020, 10, 9, 3, 56, 1), ToDateTime('2020-10-09T03:56:02')] } per 30 minutes
+define D951: collapse { Interval[DateTime(2020, 10, 9, 6, 30), @2020-10-09T09:30Z], Interval[DateTime(2020, 10, 9, 4), DateTime(2020, 10, 9, 6)], Interval[DateTime(2020, 10, 9, 4, 30), @2020-10-09T07:31Z] } per 2 hours
+define D952: collapse { Interval[@2020-10-09T07Z, DateTime(2020, 10, 9, 7)], Interval[@2020-10-09T07:11:00Z, @2020-10-09T07:11:02Z], Interval[@2020-10-09T07Z, DateTime(2020, 10, 9, 4)] } per 30 minutes
+define D953: collapse { Interval[DateTime(2020, 10, 9, 5, 55), @2020-10-09T08:58Z], Interval[@2020-10-09T07:58:00Z, @2020-10-09T07:58:00Z], Interval[@2020-10-09T07Z, DateTime(2020, 10, 9, 6)] } per 60 minutes
+define D954: collapse { Interval(DateTime(2020, 10, 9, 6, 35), @2020-10-09T09:38Z], Interval[@2020-10-09T09:37Z, @2020-10-09T09:37Z], Interval(@2020-10-09T09:37:03Z, @2020-10-09T09:37:05Z] } per second
+define D955: collapse { Interval[DateTime(2020, 10, 9, 8, 18, 0), DateTime(2020, 10, 9, 8, 18, 2)], Interval[@2020-10-09T11Z, DateTime(2020, 10, 9, 9)], Interval[ToDateTime('2020-10-09T09:00:00'), DateTime(2020, 10, 9, 9, 0, 3)] } per 1 second
+define D956: collapse { Interval(DateTime(2020, 10, 9, 8, 3), @2020-10-09T11:05Z], Interval[DateTime(2020, 10, 9, 8), @2020-10-09T11Z], Interval[@2020-10-09T11:09:30Z, DateTime(2020, 10, 9, 8, 9, 31)] } per 90 seconds
+define D957: collapse { Interval[DateTime(2020, 10, 9, 3, 44), @2020-10-09T06:44Z], Interval[DateTime(2020, 10, 9, 2, 44, 0), @2020-10-09T05:44:01Z] } per 60 minutes
+define D958: collapse { Interval(@2020-10-09T08:59:00Z, DateTime(2020, 10, 9, 5, 59, 2)], Interval[DateTime(2020, 10, 9, 5, 57), @2020-10-09T08:59Z], Interval[ToDateTime('2020-10-09T05:57:00'), ToDateTime('2020-10-09T05:57:03')] } per 1 minute
+define D959: collapse { Interval(@2020-10-09T05:05:02Z, DateTime(2020, 10, 9, 2, 5, 5)], Interval[@2020-10-09T05:05:00Z, @2020-10-09T05:05:01Z) }
+define D960: collapse { Interval(DateTime(2020, 10, 9, 2, 40, 0), @2020-10-09T05:40:03Z], Interval[DateTime(2020, 10, 9, 2, 40), @2020-10-09T05:40Z] }
+define D961: collapse { Interval[DateTime(2020, 10, 9, 2, 8, 58), DateTime(2020, 10, 9, 2, 8, 59)), Interval[ToDateTime('2020-10-09T02:09:00'), ToDateTime('2020-10-09T02:09:00')] }

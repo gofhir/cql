@@ -96,6 +96,16 @@ func TestCollapseDoesNotDependOnTheOrderOfTheList(t *testing.T) {
 		expectCollapse(t, "collapse { "+list+" } per day", "{Interval[2021-02-10, 2021-02]}")
 		expectCollapse(t, "collapse { "+list+" }", "{Interval[2021-02-10, 2021-02]}")
 	}
+	// Still on a tie of the start: the ends 2021-02 and 2021-02-15 cannot be
+	// ordered as written, and the union takes the one that may reach further, the
+	// month (plan 029, code review round 1). Where the union reaches is the same
+	// whichever end is read first, so a later interval 2021-02-16 to 2021-02-17,
+	// undecided against the month at the day (D3), stays apart in both orders.
+	h1, h2, h3 := "Interval[@2021-02-10, @2021-02]", "Interval[@2021-02-10, @2021-02-15]", "Interval[@2021-02-16, @2021-02-17]"
+	for _, list := range [][3]string{{h1, h2, h3}, {h2, h1, h3}, {h3, h1, h2}, {h3, h2, h1}} {
+		expectCollapse(t, "collapse { "+list[0]+", "+list[1]+", "+list[2]+" } per day",
+			"{Interval[2021-02-10, 2021-02], Interval[2021-02-16, 2021-02-17]}")
+	}
 	// Equal first instants: the less precise first.
 	expectCollapse(t, "collapse { Interval[@2021-02-01, @2021-02-02], Interval[@2021-02, @2021-02] } per day",
 		"{Interval[2021-02, 2021-02], Interval[2021-02-01, 2021-02-02]}")
