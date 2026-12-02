@@ -267,8 +267,9 @@ func IntervalCollapse(intervals []cqltypes.Interval, perVal fptypes.Value) ([]cq
 
 	sorted := make([]cqltypes.Interval, len(intervals))
 	copy(sorted, intervals)
+	order := newCollapseOrder(intervals)
 	sort.SliceStable(sorted, func(i, j int) bool {
-		return collapseLowLess(sorted[i], sorted[j])
+		return order.lowLess(sorted[i], sorted[j])
 	})
 
 	result := []cqltypes.Interval{sorted[0]}
@@ -296,7 +297,7 @@ func IntervalCollapse(intervals []cqltypes.Interval, perVal fptypes.Value) ([]cq
 			unionStart = startOfLow(iv)
 			continue
 		}
-		if greaterHigh(iv, *last) {
+		if order.greaterHigh(iv, *last) {
 			last.High, last.HighClosed = iv.High, iv.HighClosed
 		}
 		switch end := step.end(iv); {
@@ -311,18 +312,34 @@ func IntervalCollapse(intervals []cqltypes.Interval, perVal fptypes.Value) ([]cq
 	return result, nil
 }
 
-// collapseLowLess is a total order on the intervals by where they start: a null
+// collapseOrder is how a list is ordered and its highs compared. It is decided
+// once per call, over the whole list.
+//
+// A DateTime coarser than the hour that writes no offset (and was given none for
+// the evaluation) has no instant: its span reaches across the offsets, and every
+// rule that placed it next to values that have an instant (the order by instant,
+// the high that reaches further) broke a list that main covered right (plan 029,
+// review rounds 1 and 2). So a list with one such bound is a legacy list: it
+// behaves exactly as on main, ordered with the boundaries completed without an
+// offset (lowboundaryOf, highboundaryOf), and keeping the first's high when two
+// highs cannot be ordered. Any other list has an instant per bound, completed at
+// the offset the evaluation gave, and the 029 rules apply.
+type collapseOrder struct {
+	legacy bool
+}
+
+// lowLess is a total order on the intervals by where they start: a null
 // low first, then by the first instant of the start (a temporal completed with its
 // minimum values), then a closed low before an open one, then the less precise low
 // first. The start of an open low is its successor, at the low's own precision: so
 // Interval(@2021-01, @2021-02] starts in 2021-02 and sorts after [@2021-01-10, ...].
 // Comparing the written values would call two lows of different precision that
 // cannot be told apart a tie, which is not transitive.
-func collapseLowLess(a, b cqltypes.Interval) bool {
+func (o collapseOrder) lowLess(a, b cqltypes.Interval) bool {
 	if a.Low == nil || b.Low == nil {
 		return a.Low == nil && b.Low != nil
 	}
-	if cmp, _ := compareVals(earliestOf(startOfLow(a)), earliestOf(startOfLow(b))); cmp != 0 { //nolint:errcheck // best-effort order
+	if cmp := o.compare(startOfLow(a), startOfLow(b), LowBoundary, lowboundaryOf); cmp != 0 {
 		return cmp < 0
 	}
 	if a.LowClosed != b.LowClosed {
@@ -331,17 +348,17 @@ func collapseLowLess(a, b cqltypes.Interval) bool {
 	if r := temporalRank(a.Low) - temporalRank(b.Low); r != 0 {
 		return r < 0
 	}
-	return collapseHighLess(a, b)
+	return o.highLess(a, b)
 }
 
-// collapseHighLess breaks a tie of the starts so that the order is total over
+// highLess breaks a tie of the starts so that the order is total over
 // whole intervals: a null high first, then the end that may reach further, then a
 // closed high before an open one, then the less precise high first.
-func collapseHighLess(a, b cqltypes.Interval) bool {
+func (o collapseOrder) highLess(a, b cqltypes.Interval) bool {
 	if a.High == nil || b.High == nil {
 		return a.High == nil && b.High != nil
 	}
-	if cmp, _ := compareVals(latestOf(endOfHigh(a)), latestOf(endOfHigh(b))); cmp != 0 { //nolint:errcheck // best-effort order
+	if cmp := o.compare(endOfHigh(a), endOfHigh(b), HighBoundary, highboundaryOf); cmp != 0 {
 		return cmp > 0
 	}
 	if a.HighClosed != b.HighClosed {
@@ -359,18 +376,6 @@ func endOfHigh(iv cqltypes.Interval) fptypes.Value {
 		}
 	}
 	return iv.High
-}
-
-// latestOf is the last instant a bound (or an end) may be: a temporal completed
-// with its maximum values, and anything else as it is.
-func latestOf(v fptypes.Value) fptypes.Value {
-	if !isTemporalValue(v) {
-		return v
-	}
-	if high, err := highboundaryOf(v, fptypes.NewInteger(17)); err == nil && high != nil {
-		return high
-	}
-	return v
 }
 
 // sameStart reports whether two starts are the same value at the same precision.
@@ -393,22 +398,14 @@ func startOfLow(iv cqltypes.Interval) fptypes.Value {
 	return iv.Low
 }
 
-// earliestOf is the first instant a bound (or a start) may be: a temporal completed with its
-// minimum values, and anything else as it is.
-func earliestOf(v fptypes.Value) fptypes.Value {
-	if !isTemporalValue(v) {
-		return v
-	}
-	if low, err := lowboundaryOf(v, fptypes.NewInteger(17)); err == nil && low != nil {
-		return low
-	}
-	return v
-}
-
 // greaterHigh reports whether the high bound of a is the one the union takes over
 // that of b: the greater, the closed one on a tie in value, and a null one over
-// any value.
-func greaterHigh(a, b cqltypes.Interval) bool {
+// any value. When the two highs cannot be ordered as written (a day against an
+// hour with an offset, a DateTime that writes no offset against one that does),
+// the one that may reach further wins: the one whose last possible instant is
+// the later, so no interval it reaches is left outside the union. On a legacy
+// list (see collapseOrder) the first's high is kept instead.
+func (o collapseOrder) greaterHigh(a, b cqltypes.Interval) bool {
 	switch {
 	case b.High == nil && a.High == nil:
 		return a.HighClosed && !b.HighClosed
@@ -419,7 +416,7 @@ func greaterHigh(a, b cqltypes.Interval) bool {
 	}
 	cmp, err := compareVals(a.High, b.High)
 	if err != nil {
-		return false
+		return !o.legacy && o.compare(endOfHigh(a), endOfHigh(b), HighBoundary, highboundaryOf) > 0
 	}
 	return cmp > 0 || cmp == 0 && a.HighClosed && !b.HighClosed
 }
@@ -430,4 +427,55 @@ func isTemporalValue(v fptypes.Value) bool {
 		return true
 	}
 	return false
+}
+
+// newCollapseOrder decides how the intervals are ordered: legacy when any bound
+// is an unplaced coarse DateTime (see collapseOrder).
+func newCollapseOrder(intervals []cqltypes.Interval) collapseOrder {
+	for _, iv := range intervals {
+		if isUnplacedCoarse(iv.Low) || isUnplacedCoarse(iv.High) {
+			return collapseOrder{legacy: true}
+		}
+	}
+	return collapseOrder{}
+}
+
+// isUnplacedCoarse reports whether v is a DateTime specified to less than the
+// hour that has no offset, written or by default.
+func isUnplacedCoarse(v fptypes.Value) bool {
+	dt, ok := v.(fptypes.DateTime)
+	if !ok || dt.Precision() >= fptypes.DTHourPrecision {
+		return false
+	}
+	_, placed := dt.EffectiveOffset()
+	return !placed
+}
+
+// boundaryFn completes a temporal to its boundary at the given precision.
+type boundaryFn func(v, precision fptypes.Value) (fptypes.Value, error)
+
+// compare orders two bounds by the instant each completes to with placed
+// (LowBoundary or HighBoundary, which keep the offset of the evaluation). When
+// that cannot be ordered, or on a legacy list, they are completed with bare
+// (lowboundaryOf or highboundaryOf, which add no offset) and compared as on main.
+func (o collapseOrder) compare(a, b fptypes.Value, placed, bare boundaryFn) int {
+	if !o.legacy {
+		if cmp, err := compareVals(complete(a, placed), complete(b, placed)); err == nil {
+			return cmp
+		}
+	}
+	cmp, _ := compareVals(complete(a, bare), complete(b, bare)) //nolint:errcheck // best-effort order
+	return cmp
+}
+
+// complete is a temporal completed to its boundary at the greatest precision,
+// and anything else as it is.
+func complete(v fptypes.Value, boundary boundaryFn) fptypes.Value {
+	if !isTemporalValue(v) {
+		return v
+	}
+	if out, err := boundary(v, fptypes.NewInteger(17)); err == nil && out != nil {
+		return out
+	}
+	return v
 }

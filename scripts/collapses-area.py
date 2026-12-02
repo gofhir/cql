@@ -21,8 +21,18 @@
 # - sorted by the low bound, two intervals merge when low' <= high' + per (D1,
 #   D2): with per of one unit, when they overlap or meet at that precision;
 # - the answer is the union, with the original bounds: the low of the first,
-#   the greatest high (a null high is the greatest), a closed bound winning a
-#   tie of values.
+#   the greatest high (a null high is the greatest; two highs that cannot be
+#   ordered as written: the one whose last possible instant is later), a closed
+#   bound winning a tie of values;
+# - a list that holds a DateTime coarser than the hour with no offset has no instant
+#   for that bound, and is read as before plan 029 (decision of 01-12-2026): the
+#   highs that cannot be ordered keep the first's, and the oracle declines such a
+#   list when it also holds a bound that writes no offset at the hour or finer,
+#   whose order against it is not the oracle's to model (the area has none);
+# - a DateTime at the hour or finer that writes no offset (ToDateTime, DateTime(...))
+#   is at the offset of the evaluation, -03:00 in this area (plan 029): the oracle
+#   takes the instant and works on it as it works on a value written in Z, and
+#   writes the bound as it was written.
 import os
 import random
 import sys
@@ -32,6 +42,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cqlcalendar import DT_UNITS, EPS, TIME_UNITS, T, dec_text, dim, unit_index  # noqa: E402
 
 PLAN = "docs/plans/027-collapse-per-precision.md"
+PLAN_029 = "docs/plans/029-collapse-keeps-every-interval.md"
+DEFAULT_OFFSET = -180  # minutes east of UTC: the offset the area is evaluated at
 
 # ---------------------------------------------------------------------------
 # Bounds as ranges of ordinals at a precision
@@ -67,6 +79,32 @@ def temporal_range(v, p):
         o = v.ordinal(p)
         return o, o
     return extend(v, p, False).ordinal(p), extend(v, p, True).ordinal(p)
+
+
+class Defaulted(T):
+    """A DateTime at the hour or finer that writes no offset: it is at the offset
+    of the evaluation (CQL 1.5.3, ToDateTime: «If no timezone offset is supplied,
+    the timezone offset of the evaluation request timestamp is assumed»). It
+    computes as the instant, in Z, and is written as it was written: how is
+    "ToDateTime" (only at the second) or "DateTime" (the constructor)."""
+
+    def __init__(self, local, how, offset=None):
+        # offset: the one the value is placed at; the evaluation's unless a reference
+        # that reads it otherwise is being modelled (--verdicts).
+        offset = DEFAULT_OFFSET if offset is None else offset
+        base = extend(T("DateTime", list(local), ""), 6, False).ordinal(6)
+        utc = T("DateTime", [1, 1, 1, 0, 0, 0, 0], "Z").at(6, base - offset * 60000)
+        super().__init__("DateTime", utc.f[:len(local)], "Z")
+        self.local, self.how = tuple(local), how
+
+    def cql(self):
+        f = self.local
+        if self.how == "ToDateTime":
+            return "ToDateTime('%04d-%02d-%02dT%02d:%02d:%02d')" % tuple(f[:6])
+        return "DateTime(" + ", ".join(str(x) for x in f) + ")"
+
+    def text(self):
+        return T("DateTime", self.local, "").text()
 
 
 class Iv:
@@ -241,6 +279,12 @@ def collapse(kind, ivs, per=None, unit="", qunit="", m=RULE):
     for iv in ivs:
         if iv.lo is None:
             return None  # the oracle declines a null low
+    # A DateTime coarser than the hour that writes no offset has no instant: the list
+    # is read as before plan 029 (decision of 01-12-2026).
+    legacy = temporal and kind == "DateTime" and any(
+        b is not None and b.prec < 3 and not b.off for iv in ivs for b in (iv.lo, iv.hi))
+    if legacy and any(isinstance(b, Defaulted) for iv in ivs for b in (iv.lo, iv.hi)):
+        return None
     # A total order: the first instant the start may be (an open low is its
     # successor), then a closed low before an open one, then the less precise
     # first (review 027, round 1, finding 3; round 2, finding 1).
@@ -323,12 +367,22 @@ def collapse(kind, ivs, per=None, unit="", qunit="", m=RULE):
             rb = (rb[0], extend(iv.hi, 6 if kind != "Time" else 3, True).ordinal(6 if kind != "Time" else 3))
             if rb[0] > ra[1]:
                 cur.hi, cur.hc = iv.hi, iv.hc
-            # Otherwise the first stays: greater, or undecided (clarification of
-            # 17-11-2026).
+            elif not ra[0] > rb[1] and m.get("high") != "first" and not legacy:
+                # Undecided: the high that may reach further wins, by the last
+                # instant of each end (the predecessor of an open high); a tie keeps
+                # the first (plan 029, code review round 1, which replaces the
+                # clarification of 17-11-2026 of keeping the first; a legacy list
+                # keeps the first's, as before).
+                f = 6 if kind != "Time" else 3
+                end_a = cur.hi if cur.hc else (step_in(cur.hi, -1) or cur.hi)
+                end_b = iv.hi if iv.hc else (step_in(iv.hi, -1) or iv.hi)
+                if extend(end_b, f, True).ordinal(f) > extend(end_a, f, True).ordinal(f):
+                    cur.hi, cur.hc = iv.hi, iv.hc
             continue
         if b > a or (b == a and iv.hc and not cur.hc):
             cur.hi, cur.hc = iv.hi, iv.hc
     out.append(cur)
+    collapse.last = out
     if m["close_high"]:
         for iv in out:
             if getattr(iv, "merged", False) and iv.hi is not None:
@@ -341,6 +395,7 @@ def collapse(kind, ivs, per=None, unit="", qunit="", m=RULE):
 
 rows = []
 models = []  # per row, its answer under a reading of the references (--verdicts)
+lists = []  # per row, its kind, intervals and per, to read again (--verdicts)
 
 
 def add(expr, ans):
@@ -407,6 +462,7 @@ def row(kind, ivs, per=None, unit="", per_unit=None):
         p = per_cql(per, kind, unit)
     add("collapse " + lst + p, collapse(kind, ivs, per, unit))
     models.append(lambda m, kind=kind, ivs=ivs, per=per, unit=unit: collapse(kind, ivs, per, unit, m=m))
+    lists.append((kind, ivs, per, unit))
 
 
 rnd = random.Random(27)
@@ -638,6 +694,48 @@ def build():
             rnd.shuffle(ivs)
             row(kind, ivs, rnd.choice(pers[kind] + [None]))
 
+    # Plan 029: a DateTime that writes no offset (ToDateTime, DateTime(...)) next to
+    # bounds that write one. The area is evaluated at -03:00, so a bound written at
+    # 10:00 with none is 13:00Z. Bounds at the hour, minute or second, each in Z or
+    # with none; lists of two or three intervals chained around the step of per, in
+    # any order; per omitted, hour, minute, seconds and multiples of them (a per in
+    # days would cut at the day, which drops the offset and is another rule, #180).
+    r29 = random.Random(29)
+    granule = {3: 3600000, 4: 60000, 5: 1000}
+    unit_ms = {"hour": 3600000, "minute": 60000, "second": 1000}
+    pers29 = [None, None, (1, "hour"), (1, "minute"), (30, "minute"), (2, "hour"), (60, "minute"), (1, "second"),
+              (90, "second")]
+    origin = extend(T("DateTime", [2020, 10, 9, 5], "Z"), 6, False).ordinal(6)
+
+    def instant(ms, p):
+        return T("DateTime", [1, 1, 1, 0, 0, 0, 0], "Z").at(6, ms).f[:p + 1]
+
+    for _ in range(260):
+        per = r29.choice(pers29)
+        step = unit_ms[per[1]] * per[0] if per else None
+        cursor = origin + r29.randrange(0, 8 * 60) * 60000
+        ivs = []
+        for _ in range(r29.choice([2, 3, 3])):
+            p = r29.choice([3, 4, 5])
+            g = granule[p]
+            start = cursor - cursor % g
+            end = start + r29.randrange(0, 4) * g
+            bounds = []
+            for ms in (start, end):
+                if r29.random() < 0.5:
+                    how = "ToDateTime" if p == 5 and r29.random() < 0.5 else "DateTime"
+                    bounds.append(Defaulted(instant(ms + DEFAULT_OFFSET * 60000, p), how))
+                else:
+                    bounds.append(T("DateTime", instant(ms, p), "Z"))
+            lo, hi = bounds
+            closed = (r29.random() < 0.75, r29.random() < 0.75)
+            if start == end:
+                closed = (True, True)
+            ivs.append(Iv(lo, hi, closed[0], closed[1]))
+            cursor = end + r29.randint(-2, 3) * (step or g)
+        r29.shuffle(ivs)
+        row("DateTime", ivs, per)
+
 
 build()
 
@@ -691,16 +789,320 @@ def deviations(m):
     return [k for k in RULE if m[k] != RULE[k]]
 
 
+def has_defaulted(i):
+    """Whether row i has a bound that writes no offset (ToDateTime, DateTime(...))."""
+    return any(isinstance(b, Defaulted) for iv in lists[i][1] if iv is not None for b in (iv.lo, iv.hi))
+
+
+def utc_ivs(i):
+    """The intervals of row i with the ToDateTime bounds placed at UTC."""
+    def utc(b):
+        return Defaulted(b.local, b.how, offset=0) if isinstance(b, Defaulted) and b.how == "ToDateTime" else b
+    return [Iv(utc(iv.lo), utc(iv.hi), iv.lc, iv.hc) for iv in lists[i][1]]
+
+
+def read_as_utc(i, m=RULE):
+    """The answer of row i when a DateTime that writes no offset is placed at UTC,
+    which is how cql-execution reads ToDateTime of a String (D590 of intervalbounds,
+    D1672 of durationrange; its answers write those bounds at +00:00 and the
+    DateTime(...) ones at -03:00): the same list with the ToDateTime bounds rebuilt
+    at offset 0."""
+    kind, _, per, unit = lists[i]
+    return collapse(kind, utc_ivs(i), per, unit, m=m)
+
+
+def valid_intervals(i):
+    """Whether every interval of row i has its low no later than its high at the
+    precision the two share, so that an error about it is the reference's."""
+    for iv in lists[i][1]:
+        c = min(iv.lo.prec, iv.hi.prec)
+        if iv.lo.ordinal(c) > iv.hi.ordinal(c):
+            return False
+    return True
+
+
+def written_bounds(i):
+    """The bounds row i writes, as the answers write them (offset and type removed)."""
+    out = set()
+    for iv in lists[i][1]:
+        for b in (iv.lo, iv.hi):
+            out.add(norm(b.text(), None, "lo", True).lstrip("~"))
+    return out
+
+
+JS_BOUND = re.compile(r"DateTime (\d{4})-(\d\d)-(\d\d)T(\d\d)(?::(\d\d))?(?::(\d\d))?(?:\.(\d+))?([+-]\d\d:\d\d)")
+JS_IV = re.compile(r"Interval([\[(])(DateTime [^,]*), (DateTime [^\])]*)([\])])")
+
+
+def js_instant(text):
+    """The range of milliseconds a bound that cql-execution writes with its offset
+    may be, in UTC: (earliest, latest); None when it writes none (a day)."""
+    m = JS_BOUND.fullmatch(text.strip())
+    if not m:
+        return None
+    y, mo, d, h, mi, sec, ms, off = m.groups()
+    fields = [int(y), int(mo), int(d), int(h)] + [int(x) for x in (mi, sec) if x is not None]
+    prec = len(fields) - 1 if ms is None else 6
+    first = T("DateTime", fields + [0] * (6 - len(fields) + 1), "")
+    base = extend(T("DateTime", fields, ""), 6, False).ordinal(6)
+    last = extend(T("DateTime", fields, ""), 6, True).ordinal(6)
+    sign = -1 if off[0] == "-" else 1
+    shift = sign * (int(off[1:3]) * 60 + int(off[4:6])) * 60000
+    return base - shift, last - shift
+
+
+def instants(b):
+    """The same range for a bound of the list."""
+    return extend(b, 6, False).ordinal(6), extend(b, 6, True).ordinal(6)
+
+
+def js_answer_lacks(i, refans, utc):
+    """Reads the answer of cql-execution by the offsets it writes, and says what
+    it does that no reading of the specification does: leaves apart two intervals
+    of its answer that overlap, or leaves out a point of an interval of the list.
+    None when it does neither or a bound writes no offset."""
+    got = []
+    for g in JS_IV.finditer(refans):
+        lo, hi = js_instant(g.group(2)), js_instant(g.group(3))
+        if lo is None or hi is None:
+            return None
+        got.append((lo, hi))
+    if not got:
+        return None
+    ordered = sorted(got)
+    for (l1, h1), (l2, h2) in zip(ordered, ordered[1:]):
+        if l2[1] <= h1[0]:
+            return "overlap"
+    for iv in utc:
+        if iv is None:
+            continue
+        lo, hi = instants(iv.lo), instants(iv.hi)
+        if lo[1] > hi[0]:
+            continue  # empty at the precision they share
+        point = lo[1] if iv.lc else lo[1] + 1
+        if not any(l[0] <= point <= h[1] for l, h in got):
+            return "lost"
+    return None
+
+
+# ---------------------------------------------------------------------------
+# The rows with a bound that writes no offset, read by instants: the references
+# write each bound with its offset and instant in their raw answers
+# (testdata/snapshots/collapses.{java,js}.json), so the text is not needed.
+
+import datetime  # noqa: E402
+import json  # noqa: E402
+
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+RAW = {}
+PRECISION_MS = {"hour": 3600000, "minute": 60000, "second": 1000, "millisecond": 1}
+EPOCH = extend(T("DateTime", [1970, 1, 1, 0, 0, 0, 0], "Z"), 6, False).ordinal(6)
+
+
+def raw_answer(name, ref):
+    if ref not in RAW:
+        path = os.path.join(REPO, "testdata", "snapshots", "collapses." + ref + ".json")
+        RAW[ref] = json.load(open(path, encoding="utf-8"))["results"]
+    return RAW[ref].get(name)
+
+
+def ref_range(b):
+    """The milliseconds, since the epoch, a bound a reference wrote may be."""
+    at = datetime.datetime.fromisoformat(b["instant"].replace("Z", "+00:00"))
+    first = int(at.timestamp() * 1000) if False else int((at - datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc)).total_seconds()) * 1000
+    return first, first + PRECISION_MS[b["precision"]] - 1
+
+
+def list_range(b):
+    lo, hi = instants(b)
+    return lo - EPOCH, hi - EPOCH
+
+
+def span(rng_low, rng_high, lc, hc):
+    """The first and last millisecond an interval holds, taking each bound at the
+    range of values it may be (a closed low at its first, an open one after its
+    last; a closed high at its last, an open one before its first)."""
+    return (rng_low[0] if lc else rng_low[1] + 1), (rng_high[1] if hc else rng_high[0] - 1)
+
+
+def narrow(rng_low, rng_high, lc, hc):
+    """The milliseconds an interval certainly holds, whatever its bounds are within
+    the range they may be."""
+    return (rng_low[1] if lc else rng_low[1] + 1), (rng_high[0] if hc else rng_high[0] - 1)
+
+
+def union(spans):
+    out = []
+    for lo, hi in sorted(x for x in spans if x[0] <= x[1]):
+        if out and lo <= out[-1][1] + 1:
+            out[-1][1] = max(out[-1][1], hi)
+        else:
+            out.append([lo, hi])
+    return [tuple(x) for x in out]
+
+
+def inside(small, big):
+    return all(any(b[0] <= a[0] and a[1] <= b[1] for b in big) for a in small)
+
+
+def read_reference(name, ref):
+    """The intervals of a reference's answer as spans, or None when it is not a
+    list of intervals."""
+    ans = raw_answer(name, ref)
+    if not ans or ans.get("type") != "List":
+        return None
+    out = []
+    for e in ans["elements"]:
+        if e.get("type") != "Interval" or e["low"] is None or e["high"] is None or "instant" not in e["low"] \
+                or "instant" not in e["high"]:
+            return None
+        out.append(span(ref_range(e["low"]), ref_range(e["high"]), e["lowClosed"], e["highClosed"]))
+    return out
+
+
+def by_instants(i, name, ref, who):
+    """The verdict of a row with a bound that writes no offset, from the instants:
+    what the reference's answer covers against what the list holds and against what
+    this oracle's answer covers."""
+    kind, ivs, per, unit = lists[i]
+    got = read_reference(name, ref)
+    if got is None:
+        return None
+    written = {list_range(b) for iv in ivs for b in (iv.lo, iv.hi)}
+    if ref == "js":  # its ToDateTime of a String is at UTC
+        written |= {list_range(b) for iv in utc_ivs(i) for b in (iv.lo, iv.hi)}
+    # A bound next to one of the list at its own precision is an open bound written
+    # as the closed one beside it, not a bound no interval has.
+    written |= {(lo + k * (hi - lo + 1), hi + k * (hi - lo + 1)) for lo, hi in list(written) for k in (-1, 1)}
+    for e in raw_answer(name, ref)["elements"]:
+        lo, hi = ref_range(e["low"]), ref_range(e["high"])
+        if lo[0] > hi[1]:
+            note = ("; it places the ToDateTime of a String that writes no offset at UTC, not at the evaluation's "
+                    "offset, the defect of D590 of intervalbounds and D1672 of durationrange" if ref == "js" else "")
+            return ("reference defect", f"reference defect: {who} writes an interval whose low, {e['low']['instant']}, "
+                    f"is after its high, {e['high']['instant']}, which is not an interval of the list{note}; "
+                    f"{SPEC}: {COVERS}")
+    for e in raw_answer(name, ref)["elements"]:
+        for b in (e["low"], e["high"]):
+            if ref_range(b) not in written:
+                return ("reference defect", f"reference defect: {who} writes a bound of the union, {b['instant']}, that "
+                        f"no interval of the list has, so the union covers values no interval holds, where {SPEC}: "
+                        f"{COVERS}")
+    # What the list certainly holds: a low as late, a high as early, as the bound may be.
+    held = union(narrow(list_range(iv.lo), list_range(iv.hi), iv.lc, iv.hc) for iv in ivs)
+    collapse(kind, ivs, per, unit)
+    ours = [span(list_range(iv.lo), list_range(iv.hi), iv.lc, iv.hc) for iv in collapse.last]
+    answer = union(got)
+    # Two intervals of the answer that overlap are one (CQL 1.5.3, Collapse).
+    ordered = sorted(x for x in got if x[0] <= x[1])
+    for a, b in zip(ordered, ordered[1:]):
+        if b[0] <= a[1]:
+            return ("reference defect", f"reference defect: {who} leaves apart two intervals of its answer that overlap "
+                    f"(read by the instants it writes), where {SPEC}: \"adjacent intervals within a sorted list are "
+                    "merged if they either overlap or meet\"")
+    if not inside(held, answer):
+        return ("reference defect", f"reference defect: {who} writes a union that leaves out a point of an interval of "
+                f"the list (read by the instants it writes), where {SPEC}: {COVERS}")
+    # The ends, by instant (plan 029, code review round 1, finding 2): a bound the
+    # list closes at an instant that the answer opens, with no other interval of the
+    # answer holding it, leaves out a point of the list; one the answer closes where
+    # the list holds the instant in no interval includes a point the list excludes.
+    # (for cql-execution also the list read with its ToDateTime of a String at UTC,
+    # which it does: that defect is classified by its own branch)
+    held_ivs = list(ivs) + (list(utc_ivs(i)) if ref == "js" else [])
+    list_spans = [span(list_range(iv.lo), list_range(iv.hi), iv.lc, iv.hc) for iv in held_ivs]
+    rows_ = raw_answer(name, ref)["elements"]
+    for k, e in enumerate(rows_):
+        for side, closed_key in (("low", "lowClosed"), ("high", "highClosed")):
+            b = e[side]
+            rng = ref_range(b)
+            if e[closed_key]:
+                if not any(s_[0] <= rng[0] <= s_[1] for s_ in list_spans):
+                    return ("reference defect", f"reference defect: {who} closes the {side} of an interval of its "
+                            f"answer at {b['instant']}, an instant no interval of the list holds, so the union "
+                            f"includes a point the list excludes, where {SPEC}: {COVERS}")
+            else:
+                closed_in_list = any(
+                    (list_range(x.lo) == rng and x.lc) if side == "low" else (list_range(x.hi) == rng and x.hc)
+                    for x in held_ivs if x.lo is not None and x.hi is not None)
+                held_by_answer = any(g[0] <= rng[0] <= g[1] for j, g in enumerate(got) if j != k)
+                if closed_in_list and not held_by_answer:
+                    return ("reference defect", f"reference defect: {who} opens the {side} of an interval of its "
+                            f"answer at {b['instant']}, an instant that an interval of the list closes there and "
+                            f"no other interval of its answer holds, so the union leaves out a point of the list, "
+                            f"where {SPEC}: {COVERS}")
+    mine = union(ours)
+    if answer == mine and len(got) == len(ours) and sorted(got) == sorted(ours):
+        return ("deliberate", f"deliberate: the same intervals, written otherwise: {who} writes the offset of a DateTime, "
+                f"or an open bound, another way, and its instants are this engine's; decided in {PLAN_029}, which "
+                "names this row")
+    if answer == mine:
+        return ("deliberate", f"deliberate: {who} asks whether two intervals are within per another way, and joins them "
+                f"otherwise, with the same points covered; this engine merges them when low' <= high' + per, the "
+                f"temporal bounds truncated to the precision of per, {PRECISION} (D1 and D2); decided in {PLAN_029}, "
+                "which names this row")
+    if answer != mine:
+        more = len(got) < len(ours)
+        return ("deliberate", f"deliberate: {who} asks whether two intervals are within per another way, and merges "
+                f"{'more' if more else 'less'} (its answer has {len(got)} intervals, this engine's {len(ours)}; it covers "
+                "every point the list certainly holds, overlaps none of its intervals and writes only bounds of the "
+                f"list, so what differs is which intervals it joins); this engine merges them when low' <= high' + per, the temporal bounds "
+                f"truncated to the precision of per, {PRECISION} (D1 and D2); decided in {PLAN_029}, which names this row")
+    return None
+
+
 def verdict(name, ref, refans, eng):
     i = int(name[1:]) - 1
     expr, oracle = rows[i]
     model = models[i]
     who = "the Java engine" if ref == "java" else "cql-execution"
-    integer = None if "@" in expr else not re.search(r"\.|'", expr)  # None: temporal bounds
+    integer = None if "@" in expr or "DateTime(" in expr else not re.search(r"\.|'", expr)  # None: temporal bounds
+    if not refans.startswith("{") and has_defaulted(i) and not valid_intervals(i):
+        return None
     if not refans.startswith("{"):
         return ("reference defect", f"reference defect: {who} answers {refans[:60].strip()} where {SPEC} gives a list: "
                 f"{COVERS}")
     want = coverage(refans, integer)
+    if has_defaulted(i):
+        who_ = "the Java engine" if ref == "java" else "cql-execution"
+        found = None
+        if ref == "js":
+            # cql-execution places the ToDateTime of a String at UTC (D590 of
+            # intervalbounds, D1672 of durationrange): where this oracle with those
+            # bounds read there gives its answer, that is the cause.
+            for m in VARIANTS:
+                if "per " in expr and m["infer"] != "list":
+                    continue
+                if m["infer"] == "none" and m["reach"] == "ours":
+                    continue
+                got = read_as_utc(i, m)
+                if got is not None and coverage(got, integer) == want and any(
+                        isinstance(b, Defaulted) and b.how == "ToDateTime" for iv in lists[i][1] for b in (iv.lo, iv.hi)):
+                    d = deviations(m)
+                    if found is None or len(d) < len(found):
+                        found = d
+        if found is not None and not found:
+            return ("reference defect", "reference defect: CQL 1.5.3 (https://cql.hl7.org/N1A/), ToDateTime: \"If no "
+                    "timezone offset is supplied, the timezone offset of the evaluation request timestamp is "
+                    "assumed\"; cql-execution places the ToDateTime of a String that writes no offset at UTC, not at "
+                    "the evaluation's offset (-03:00), as its answer writes it (+00:00), the defect of D590 of "
+                    "intervalbounds and D1672 of durationrange; its answer is this area's oracle with those bounds "
+                    "read as UTC")
+        if ref == "js" and any(isinstance(b, Defaulted) and b.how == "ToDateTime" for iv in lists[i][1]
+                               for b in (iv.lo, iv.hi)):
+            # The same, but for which of two highs it cannot order the union keeps:
+            # the first (the rule of 027), where this engine takes the one that may
+            # reach further (plan 029, code review round 1).
+            got = read_as_utc(i, {**RULE, "high": "first"})
+            if got is not None and coverage(got, integer) == want:
+                return ("reference defect", "reference defect: CQL 1.5.3 (https://cql.hl7.org/N1A/), ToDateTime: \"If no "
+                        "timezone offset is supplied, the timezone offset of the evaluation request timestamp is "
+                        "assumed\"; cql-execution places the ToDateTime of a String that writes no offset at UTC, not at "
+                        "the evaluation's offset (-03:00), the defect of D590 of intervalbounds and D1672 of "
+                        "durationrange; its answer is this area's oracle with those bounds read as UTC, except that it "
+                        "keeps the first of two highs it cannot order where this engine takes the one that may reach "
+                        f"further (decision of 01-12-2026, {PLAN_029})")
+        return by_instants(i, name, ref, who_)
     if oracle is None:
         # The oracle declines a per in days on a bound at the month or coarser:
         # how many months a day is, the specification does not say.
@@ -760,6 +1162,8 @@ def verdict(name, ref, refans, eng):
             s = re.sub(r"(Z|[+-]\d\d:\d\d)$", "", s)
             return re.sub(r"T$", "", s)
         written = {raw(x) for x in re.findall(r"[\[(,]\s*(@?[^,\[\]()]+?)\s*(?=[,\])])", expr)}
+        if has_defaulted(i):
+            written = written_bounds(i)
         made = [raw(x) for g in IV.finditer(refans[1:-1]) for x in g.groups()[1:3]]
         if any(x != "null" and x not in written for x in made):
             return ("reference defect", f"reference defect: {who} writes a bound of the union that no interval of "
@@ -862,6 +1266,21 @@ def verdict(name, ref, refans, eng):
     return ("deliberate", "deliberate: " + "; ".join(deliberate) + f"; decided in {PLAN}, which names this row")
 
 
+# Rows decided by hand, with their evidence, where the classifier cannot read the
+# answer (a Time bound it does not parse).
+HAND = {
+    # collapse { [@T13:58:16.978, @T14:58:16.978], [@T14, @T14] } per hour: the two
+    # highs, 14:58:16.978 and 14 (hour), cannot be ordered as written. Java answers
+    # [13:58:16.978, 14:58:16.978], the bound of the first interval (its own bound,
+    # and a bound the list has), keeping the first of the two; this engine takes the
+    # one that may reach further, 14, whose last instant is 14:59:59.999.
+    ("D459", "java"): ("deliberate", "deliberate: of two highs that cannot be ordered as written, 14:58:16.978 and 14 "
+                       "(hour), the Java engine keeps the first, a bound of the list, and this engine takes the one "
+                       "that may reach further, whose last instant is the later; decided on 01-12-2026 "
+                       f"({PLAN_029}, code review round 1), which names this row"),
+}
+
+
 def verdicts(path):
     out, counts, unexplained = [], {}, []
     for line in open(path, encoding="utf-8").read().split("\n"):
@@ -870,12 +1289,14 @@ def verdicts(path):
             out.append(line)
             continue
         name, ref, refans, eng = f[0], f[1], f[5], f[6]
-        v = verdict(name, ref, refans, eng)
+        v = HAND.get((name, ref)) or verdict(name, ref, refans, eng)
         if v is None:
             unexplained.append(name + " " + ref)
             out.append(line)
             continue
         cls, ev = v
+        if int(name[1:]) >= 715:  # the rows of plan 029 are decided there
+            ev = ev.replace(PLAN, PLAN_029)
         counts[(ref, cls)] = counts.get((ref, cls), 0) + 1
         out.append("\t".join([name, ref, cls, eng, ev, refans, eng]))
     open(path, "w", encoding="utf-8").write("\n".join(out))
