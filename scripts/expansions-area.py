@@ -506,7 +506,267 @@ def build():
     add("expand (null as List<Interval<Integer>>) per 1", None)
 
 
-build()
+# ---------------------------------------------------------------------------
+# Plan 030: expand over DateTimes at the hour or finer, ordered and cut by instant
+#
+# A DateTime at the hour or finer is an instant, at the offset it writes or at the
+# evaluation's when it writes none (ToDateTime of a String). The oracle of this
+# block works on instants in seconds and on no calendar of the engine: each
+# interval's first and last instant (the successor of an open low and the
+# predecessor of an open high, at the precision of the bound), each cut down to the
+# unit of per in the clock of the offset it is written in; an interval written
+# coarser than per contributes nothing; the cut bounds make spans [low, high + unit);
+# the spans that overlap or touch make a run; the anchor is the earliest cut low (the
+# first of the list on a tie, whose offset the partitions are written in); and
+# every p = anchor + k * per whose partition lies in a run is an answer.
+# The area `expansionsoffset` holds the same rows evaluated at +05:30.
+
+PLAN_030 = "docs/plans/030-expand-orders-by-instant.md"
+AREA = sys.argv[sys.argv.index("--area") + 1] if "--area" in sys.argv else "expansions"
+DEFAULT_OFFSET = {"expansions": -180, "expansionsoffset": 330}[AREA]  # minutes east: the offset the area is evaluated at
+UNIT_SECONDS = {"hour": 3600, "minute": 60, "second": 1}
+PREC_SECONDS = {2: 3600, 5: 60, 8: 1}  # digits of «T10», «T10:00», «T10:00:00»
+
+import calendar  # noqa: E402
+import datetime  # noqa: E402
+
+
+class Bd:
+    """A DateTime at the hour or finer: its local clock «2020-10-09T10:00:00» at
+    the precision written, and the offset it writes ("Z", "+05:30"), or None when
+    it writes none, which is the evaluation's."""
+
+    def __init__(self, local, off):
+        self.local, self.off = local, off
+        self.prec = PREC_SECONDS[len(local.split("T")[1])]
+
+    def minutes(self, dflt):
+        if self.off is None:
+            return dflt
+        if self.off == "Z":
+            return 0
+        return (-1 if self.off[0] == "-" else 1) * (int(self.off[1:3]) * 60 + int(self.off[4:6]))
+
+    def inst(self, dflt):
+        clock = self.local + ":00" * ((8 - len(self.local.split("T")[1])) // 3)
+        return calendar.timegm(datetime.datetime.strptime(clock, "%Y-%m-%dT%H:%M:%S").timetuple()) - self.minutes(dflt) * 60
+
+    def cql(self):
+        return "ToDateTime('%s')" % self.local if self.off is None else "@" + self.local + self.off
+
+    def suffix(self):
+        return "" if self.off is None else self.off
+
+
+class Ivx:
+    def __init__(self, lo, hi, lc=True, hc=True):
+        self.lo, self.hi, self.lc, self.hc = lo, hi, lc, hc
+        assert lo.prec == hi.prec
+
+    @property
+    def prec(self):
+        return self.lo.prec
+
+    def first(self, dflt):
+        return self.lo.inst(dflt) + (0 if self.lc else self.prec)
+
+    def last(self, dflt):
+        return self.hi.inst(dflt) - (0 if self.hc else self.prec)
+
+    def cql(self):
+        return "Interval%s%s, %s%s" % ("[" if self.lc else "(", self.lo.cql(), self.hi.cql(), "]" if self.hc else ")")
+
+
+def cut_instant(x, offset_seconds, unit):
+    """x cut down to a multiple of unit in the clock of the offset."""
+    return x - (x + offset_seconds) % unit
+
+
+READ_RULE = {"low": "trunc", "anchor": "first", "reach": "unit"}
+READ_JAVA = {"low": "ceil", "anchor": "each", "reach": "unit"}  # the Java engine, as the 026 verdicts read it
+READ_JS = {"low": "trunc", "anchor": "each", "reach": "step"}  # cql-execution
+
+
+def expand_pieces(ivs, unit, amount, dflt, m=READ_RULE):
+    """The partitions of the list as (start instant, anchor bound) in order, or
+    None when no interval contributes. m is the reading: the rule of the plan, or
+    one of the references' (--verdicts)."""
+    step = amount * unit
+    ranges = []
+    for iv in ivs:
+        if iv.prec > unit:
+            continue  # less precise than per: contributes nothing
+        first = iv.first(dflt)
+        lo = cut_instant(first, iv.lo.minutes(dflt) * 60, unit)
+        if m["low"] == "ceil" and lo != first:
+            lo += unit
+        hi = cut_instant(iv.last(dflt), iv.hi.minutes(dflt) * 60, unit)
+        if lo > hi:
+            assert dflt != DEFAULT_OFFSET or m is not READ_RULE  # only another reading makes an interval empty
+            continue
+        ranges.append((lo, hi + unit, iv.lo, first))
+    if not ranges:
+        return None
+    pick = min(ranges, key=lambda r: r[3] if m["anchor"] == "exact" else r[0])
+    anchor, anchor_bound = pick[0], pick[2]
+    reach = unit if m["reach"] == "unit" else step
+    runs = []
+    for lo, hi, _, _ in sorted(ranges, key=lambda r: r[:2]):
+        if runs and lo <= runs[-1][1] - unit + reach:
+            runs[-1][1] = max(runs[-1][1], hi)
+        else:
+            runs.append([lo, hi])
+    pieces = []
+    for lo, hi in runs:
+        if m["anchor"] == "each":
+            anchor = lo
+        p = anchor + -(-(lo - anchor) // step) * step
+        while p + step <= hi:
+            pieces.append(p)
+            p += step
+    return pieces, anchor_bound
+
+
+def snapshot_text(p, bound, unit, dflt):
+    """The instant p written the way the snapshot writes a DateTime of the unit's
+    precision, in the clock and the offset of the bound."""
+    clock = datetime.datetime(1970, 1, 1) + datetime.timedelta(seconds=p + bound.minutes(dflt) * 60)
+    fmt = {3600: "%Y-%m-%dT%H", 60: "%Y-%m-%dT%H:%M", 1: "%Y-%m-%dT%H:%M:%S"}[unit]
+    return "DateTime " + clock.strftime(fmt) + bound.suffix()
+
+
+def expand_instants_answer(ivs, unit, amount, points, dflt):
+    got = expand_pieces(ivs, unit, amount, dflt)
+    if got is None:
+        return "List[]"
+    pieces, anchor_bound = got
+    step = amount * unit
+    out = []
+    for p in pieces:
+        a = snapshot_text(p, anchor_bound, unit, dflt)
+        out.append(a if points else "Interval[%s, %s]" % (a, snapshot_text(p + step - unit, anchor_bound, unit, dflt)))
+    return "List[" + ", ".join(out) + "]"
+
+
+inst_rows = {}  # row index (0-based) -> what the verdicts need to read it again
+
+
+def inst_row(ivs, per, points=False):
+    """Adds the row of an expand over the list; per is (amount, unit) or None.
+    Returns its index, or None when the row was left out as too long."""
+    if per is None:
+        unit, amount, text = max(iv.prec for iv in ivs), 1, ""
+    else:
+        amount, name = per
+        unit = UNIT_SECONDS[name]
+        text = " per %s" % name if amount == 1 else " per %d %ss" % (amount, name)
+    if points:
+        expr = "expand " + ivs[0].cql() + text
+    else:
+        expr = "expand { " + ", ".join(iv.cql() for iv in ivs) + " }" + text
+    before = len(rows)
+    add(expr, expand_instants_answer(ivs, unit, amount, points, DEFAULT_OFFSET))
+    if len(rows) == before:
+        return None
+    inst_rows[before] = {"ivs": ivs, "unit": unit, "amount": amount, "points": points, "partner": None}
+    return before
+
+
+def build_instants():
+    # 1. The probe of the plan (scratchpad r030): ten pairs of intervals, a
+    #    DateTime that writes no offset or one that writes +05:30, +05:45 or
+    #    -09:30 next to one in Z, each in both orders, at several per.
+    N = lambda s: Bd(s, None)
+    Z = lambda s: Bd(s, "Z")
+    pairs = [
+        (Ivx(N("2020-10-09T10:00:00"), N("2020-10-09T12:00:00")), Ivx(Z("2020-10-09T05:00:00"), Z("2020-10-09T13:00:00"))),
+        (Ivx(N("2020-10-09T10:00:00"), N("2020-10-09T12:00:00")), Ivx(Z("2020-10-09T05:00:00"), Z("2020-10-09T09:00:00"))),
+        (Ivx(N("2020-10-09T10:20:00"), N("2020-10-09T12:10:00")), Ivx(Z("2020-10-09T05:00:00"), Z("2020-10-09T06:00:00"))),
+        (Ivx(Bd("2020-10-09T10:00:00", "+05:30"), Bd("2020-10-09T12:00:00", "+05:30")), Ivx(Z("2020-10-09T05:00:00"), Z("2020-10-09T13:00:00"))),
+        (Ivx(Bd("2020-10-09T10:00:00", "+05:45"), Bd("2020-10-09T12:00:00", "+05:45")), Ivx(Z("2020-10-09T05:00:00"), Z("2020-10-09T09:00:00"))),
+        (Ivx(Bd("2020-10-09T10:00:00", "-09:30"), Bd("2020-10-09T12:00:00", "-09:30")), Ivx(Z("2020-10-09T19:00:00"), Z("2020-10-09T23:00:00"))),
+        (Ivx(N("2020-10-09T10:00"), N("2020-10-09T12:00")), Ivx(Z("2020-10-09T05:00"), Z("2020-10-09T09:00"))),
+        (Ivx(N("2020-10-09T10"), N("2020-10-09T12")), Ivx(Z("2020-10-09T05"), Z("2020-10-09T09"))),
+        (Ivx(Bd("2020-10-09T10", "+05:30"), Bd("2020-10-09T12", "+05:30")), Ivx(Z("2020-10-09T05"), Z("2020-10-09T09"))),
+        (Ivx(N("2020-10-09T10:00:00"), N("2020-10-11T12:00:00")), Ivx(Z("2020-10-08T05:00:00"), Z("2020-10-08T09:00:00"))),
+    ]
+    for a, b in pairs:
+        for per in [(1, "hour"), (2, "hour"), (30, "minute"), (1, "minute"), None]:
+            i = inst_row([a, b], per)
+            j = inst_row([b, a], per)
+            if i is not None and j is not None:
+                inst_rows[i]["partner"], inst_rows[j]["partner"] = j, i
+        for iv in (a, b):
+            for per in [(1, "hour"), (30, "minute")]:
+                inst_row([iv], per)
+    # 2. The single intervals of the review (plan 030, round 1, finding 1): the
+    #    two bounds in different offsets, both overloads.
+    for lo, hi, hc in [
+        (Z("2020-10-09T05"), Bd("2020-10-09T12", "+05:30"), True),
+        (Z("2020-10-09T05"), Bd("2020-10-09T12", "+05:30"), False),
+        (Bd("2020-10-09T10", "+05:30"), Z("2020-10-09T13"), True),
+        (Bd("2020-10-09T10", "+05:45"), Z("2020-10-09T13"), True),
+        (Bd("2020-10-09T10", "-09:30"), Z("2020-10-09T22"), True),
+        (N("2020-10-09T10:00:00"), Z("2020-10-09T13:00:00"), True),
+        (Bd("2020-10-09T10:00", "+14:00"), Z("2020-10-09T05:00"), True),
+    ]:
+        if lo.inst(DEFAULT_OFFSET) > hi.inst(DEFAULT_OFFSET):
+            continue
+        iv = Ivx(lo, hi, True, hc)
+        for per in [(1, "hour"), (2, "hour")]:
+            inst_row([iv], per)
+            inst_row([iv], per, points=True)
+
+    # 3. Generated: lists of one to three intervals, each bound in Z, +05:30,
+    #    +05:45, -09:30, +14:00 or none, at the hour, the minute or the second, open
+    #    or closed, in any order, at per of a few units.
+    r30 = random.Random(30)
+    zones = ["Z", "+05:30", "+05:45", "-09:30", "+14:00", "-03:00", None]
+    pers = [(1, "hour"), (2, "hour"), (3, "hour"), (1, "minute"), (15, "minute"), (30, "minute"), (1, "second"), (30, "second")]
+    base = calendar.timegm((2020, 10, 9, 12, 0, 0))
+    made = 0
+    while made < 150:
+        amount, name = r30.choice(pers)
+        unit = UNIT_SECONDS[name]
+        step = unit * amount
+        n = r30.choice([1, 2, 2, 3])
+        ivs = []
+        tries = 0
+        while len(ivs) < n and tries < 200:
+            tries += 1
+            prec = r30.choice([3600, 60, 1])
+            if prec > unit and r30.randrange(6):
+                prec = unit
+            a = base + r30.randrange(0, 6) * step + r30.randrange(0, max(unit // prec, 1)) * prec
+            b = a + r30.randrange(0, 4) * step + r30.randrange(0, max(unit // prec, 1)) * prec
+            bounds = []
+            for t in (a, b):
+                zone = r30.choice(zones)
+                m = DEFAULT_OFFSET if zone is None else Bd("2020-10-09T00", zone).minutes(0)
+                local = t - (t + m * 60) % prec  # a whole precision in the clock of the zone
+                fmt = {3600: "%Y-%m-%dT%H", 60: "%Y-%m-%dT%H:%M", 1: "%Y-%m-%dT%H:%M:%S"}[prec]
+                bounds.append(Bd((datetime.datetime(1970, 1, 1) + datetime.timedelta(seconds=local + m * 60)).strftime(fmt), zone))
+            iv = Ivx(bounds[0], bounds[1], r30.random() < 0.75, r30.random() < 0.75)
+            d = DEFAULT_OFFSET
+            if iv.first(d) > iv.last(d) or iv.lo.inst(d) > iv.hi.inst(d):
+                continue
+            if cut_instant(iv.first(d), iv.lo.minutes(d) * 60, unit) > cut_instant(iv.last(d), iv.hi.minutes(d) * 60, unit) \
+                    and prec <= unit:
+                continue
+            ivs.append(iv)
+        if len(ivs) < n or all(iv.prec > unit for iv in ivs):
+            continue
+        points = n == 1 and r30.random() < 0.3
+        orders = [ivs, list(reversed(ivs))] if n > 1 else [ivs]
+        idx = [inst_row(o, (amount, name), points) for o in orders]
+        if n > 1 and None not in idx:
+            inst_rows[idx[0]]["partner"], inst_rows[idx[1]]["partner"] = idx[1], idx[0]
+        made += any(i is not None for i in idx)
+
+
+if AREA == "expansions":
+    build()
+build_instants()
 
 # ---------------------------------------------------------------------------
 # The verdicts of the divergences with the references
@@ -570,11 +830,222 @@ BY_HAND = {
 }
 
 
+# ---------------------------------------------------------------------------
+# The rows of plan 030, read by instants: the references write each bound with its
+# instant and its precision in their raw answers (testdata/snapshots/<area>.{java,js}.json),
+# so the text, which writes an offset as +00:00 or leaves it out, is not needed.
+
+import json  # noqa: E402
+import os  # noqa: E402
+
+RAW = {}
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+TODATETIME = ('CQL 1.5.3, ToDateTime (https://cql.hl7.org/N1A/09-b-cqlreference.html#todatetime): "If no timezone '
+              'offset is supplied, the timezone offset of the evaluation request timestamp is assumed"')
+ORDERED = ('"the \'per\' partitions start from the starting boundary of the first input interval, ordered"')
+
+
+def raw_answer(name, ref, area=None):
+    key = (area or AREA, ref)
+    if key not in RAW:
+        path = os.path.join(REPO, "testdata", "snapshots", "%s.%s.json" % key)
+        RAW[key] = json.load(open(path, encoding="utf-8"))["results"]
+    return RAW[key].get(name)
+
+
+def epoch(text):
+    return int(datetime.datetime.fromisoformat(text.replace("Z", "+00:00")).timestamp())
+
+
+def read_pieces(ans):
+    """The partitions of a reference's raw answer as (low instant, high instant or
+    None, precision) in order; None when it is not a list of DateTimes."""
+    if not ans or ans.get("type") != "List":
+        return None
+    out = []
+    for e in ans["elements"]:
+        if e.get("type") == "Interval":
+            lo, hi = e["low"], e["high"]
+            if not lo or not hi or "instant" not in lo or "instant" not in hi:
+                return None
+            out.append((epoch(lo["instant"]), epoch(hi["instant"]), lo["precision"], hi["precision"]))
+        elif e.get("type") == "DateTime" and "instant" in e:
+            out.append((epoch(e["instant"]), None, e["precision"], None))
+        else:
+            return None
+    return out
+
+
+def oracle_pieces(info, dflt, m=READ_RULE):
+    got = expand_pieces(info["ivs"], info["unit"], info["amount"], dflt, m)
+    if got is None:
+        return []
+    unit = {3600: "hour", 60: "minute", 1: "second"}[info["unit"]]
+    step = info["amount"] * info["unit"]
+    return [(p, None if info["points"] else p + step - info["unit"], unit, None if info["points"] else unit)
+            for p in got[0]]
+
+
+def instants_text(pieces):
+    fmt = lambda x: datetime.datetime.fromtimestamp(x, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return "{" + ", ".join(fmt(p[0]) if p[1] is None else "[%s, %s]" % (fmt(p[0]), fmt(p[1])) for p in pieces) + "}"
+
+
+def instant_verdict(i, name, ref, refans, eng):
+    info = inst_rows[i]
+    who = "the Java engine" if ref == "java" else "cql-execution"
+    if refans.startswith("error"):
+        return ("reference defect", f"reference defect: {who} fails ({refans[:80].strip()}) where {SPEC} gives the whole "
+                f"partitions of size per inside the bounds, {WHOLE}")
+    got = read_pieces(raw_answer(name, ref))
+    if got is None:
+        return None
+    want = oracle_pieces(info, DEFAULT_OFFSET)
+    as_list = info["points"] and got and got[0][1] is not None  # intervals where the interval overload gives points
+    if as_list:
+        got = [(g[0], None, g[2], None) for g in got]
+    if got == want and not as_list:
+        return ("deliberate", f"deliberate: the same instants, printed otherwise: {who} writes the offset of a DateTime "
+                f"another way (+00:00 for Z, the evaluation's for none) and this engine writes the partitions in the offset "
+                f"of the bound they are counted from, as that bound is written; decided in {PLAN_030}, which names this row")
+    parts = []
+    if as_list:
+        parts.append(f"{who} answers intervals for the interval overload, where {POINTS}")
+        if got == want:
+            return ("reference defect", "reference defect: " + parts[0])
+    if ref == "js" and any(b.off is None for iv in info["ivs"] for b in (iv.lo, iv.hi)) \
+            and got == oracle_pieces(info, 0):
+        parts.append(f"cql-execution places the ToDateTime of a String that writes no offset at UTC, not at the "
+                     f"evaluation's offset ({TODATETIME}); read at UTC the oracle gives its instants, {instants_text(got)} "
+                     f"(the defect of D590 of intervalbounds and D1672 of durationrange)")
+    partner = info["partner"]
+    if not parts and partner is not None:
+        other = read_pieces(raw_answer("D%d" % (partner + 1), ref))
+        if other is not None and other != got:
+            parts.append(f"{who} answers {instants_text(got)} for this list and {instants_text(other)} for the same list in "
+                         f"the other order (D{partner + 1}), where {SPEC}: {ORDERED}; the answer of a list does not depend on "
+                         f"the order it is written in")
+    if not parts and ref == "js" and any(b.off is None for iv in info["ivs"] for b in (iv.lo, iv.hi)):
+        utc = {iv_b.inst(0) for iv in info["ivs"] for iv_b in (iv.lo, iv.hi) if iv_b.off is None}
+        if got and any(p[0] in utc for p in got):
+            parts.append(f"cql-execution places the ToDateTime of a String that writes no offset at UTC, not at the "
+                         f"evaluation's offset ({TODATETIME}): its answer starts at the written clock read as UTC, "
+                         f"{instants_text(got[:1])}")
+    if not parts:
+        has_none = any(b.off is None for iv in info["ivs"] for b in (iv.lo, iv.hi))
+        found = None
+        for deviations in range(1, 4):
+            for d in ([DEFAULT_OFFSET, 0] if ref == "js" and has_none else [DEFAULT_OFFSET]):
+                for low in ("trunc", "ceil"):
+                    for anchor in ("first", "exact", "each"):
+                        for reach in ("unit", "step"):
+                            m = {"low": low, "anchor": anchor, "reach": reach}
+                            if sum(m[k] != READ_RULE[k] for k in m) != deviations or found:
+                                continue
+                            if got == oracle_pieces(info, d, m):
+                                found = (m, d)
+        if found:
+            m, d = found
+            feats = []
+            if m["low"] == "ceil":
+                feats.append(f"rounds the low bound up to the next unit of per, where {TRUNCATED}")
+            if m["anchor"] == "each":
+                feats.append(f"counts the pieces of each merged interval from its own start, where {ANCHORED}")
+            if m["anchor"] == "exact":
+                feats.append("orders the list by the start of each interval as written, not truncated to the unit of per, so it "
+                             "counts from another interval than the one whose truncated start is the earliest")
+            if m["reach"] == "step":
+                feats.append(f"merges the intervals less than a whole per apart, so its pieces cover values that are in no "
+                             f"interval of the input, where {WHOLE}")
+            if d != DEFAULT_OFFSET:
+                feats.append(f"places the ToDateTime of a String that writes no offset at UTC, where {TODATETIME}")
+            if feats == [feats[0]] and m["anchor"] == "exact" and m["low"] == "trunc" and m["reach"] == "unit" and d == DEFAULT_OFFSET:
+                return ("deliberate", f"deliberate: {who} {feats[0]}; the order is that of the starts truncated to the unit of "
+                        f"per (D2 of plan 026), the partitions are counted from the first one; decided in {PLAN_030}, which names this row")
+            parts.append(f"{who} " + "; ".join(feats) + "; read that way, by instants, its answer is the one it gives here")
+    # Pieces on more than one grid first: a piece missing from the grid of the first one
+    # would only be a consequence of it (D299 of expansionsoffset).
+    if not parts and got and any((q[0] - got[0][0]) % (info["amount"] * info["unit"]) for q in got):
+        parts.append(f"{who} counts its pieces from more than one start, {instants_text(got)}, where {ANCHORED}; the pieces "
+                     f"of one answer are on one grid")
+    if not parts or as_list:
+        outside = outside_input(info, got, ref, as_list)
+        if outside:
+            parts.append(outside)
+    if not parts or as_list:
+        omitted = omits_inside(info, got)
+        if omitted:
+            parts.append(omitted)
+    if not parts and got != want:
+        # The list holds the instants the oracle does not: what each reference does differently is by hand.
+        return HAND_INSTANTS.get((name, ref)) and ("reference defect", HAND_INSTANTS[(name, ref)].format(who=who, got=instants_text(got), want=instants_text(want)))
+    if not parts:
+        return None
+    return ("reference defect", "reference defect: " + "; ".join(parts))
+
+
+def outside_input(info, got, ref, as_list):
+    """What a partition of the reference's answer holds that no interval of the input
+    holds, said by instants (not truncated: the intervals as the list writes them), or
+    None when every partition lies in the input."""
+    unit, step = info["unit"], info["amount"] * info["unit"]
+    for dflt in ([DEFAULT_OFFSET, 0] if ref == "js" else [DEFAULT_OFFSET]):
+        # An interval may be cut down by less than a unit at each end, so a partition may
+        # start up to a unit before its first instant and end a unit after its last one.
+        covered = sorted((iv.first(dflt) - unit + 1, iv.last(dflt) + unit) for iv in info["ivs"] if iv.first(dflt) <= iv.last(dflt))
+        union = []
+        for lo, hi in covered:
+            if union and lo <= union[-1][1]:
+                union[-1][1] = max(union[-1][1], hi)
+            else:
+                union.append([lo, hi])
+        bad = [p for p in got if not any(lo <= p[0] and p[0] + step <= hi for lo, hi in union)]
+        if not bad:
+            return None
+    p = bad[0]
+    at = lambda x: datetime.datetime.fromtimestamp(x, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return (f"it answers a partition from {at(p[0])} to {at(p[0] + step - unit)} that is in no interval of the list, so its "
+            f"pieces cover values no interval holds, where {WHOLE}")
+
+
+def omits_inside(info, got):
+    """A partition on the grid of the reference's own answer (from its first piece, by per)
+    that lies whole inside an interval of the input, as written (no truncation), and that the
+    answer leaves out; None when there is none."""
+    unit, step = info["unit"], info["amount"] * info["unit"]
+    if not got:
+        for iv in info["ivs"]:
+            if iv.prec <= unit and iv.last(DEFAULT_OFFSET) + iv.prec - iv.first(DEFAULT_OFFSET) >= 2 * step:
+                return (f"it answers an empty list, where {iv.cql()} holds at least two whole partitions of per, {WHOLE}")
+        return None
+    starts = {p[0] for p in got}
+    anchor = got[0][0]
+    for iv in info["ivs"]:
+        lo, hi = iv.first(DEFAULT_OFFSET), iv.last(DEFAULT_OFFSET) + iv.prec
+        if lo > hi - 1 or iv.prec > unit:
+            continue
+        p = anchor + -(-(lo - anchor) // step) * step
+        while p + step <= hi:
+            if p not in starts:
+                at = lambda x: datetime.datetime.fromtimestamp(x, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                return (f"it leaves out the partition from {at(p)} to {at(p + step - unit)}, on the grid of its own pieces, "
+                        f"which lies whole inside {iv.cql()}, where {WHOLE}")
+            p += step
+    return None
+
+
+HAND_INSTANTS = {}
+
+
 def verdict(name, ref, refans, eng):
     i = int(name[1:]) - 1
     expr, oracle = rows[i]
     model = models[i]
     who = "the Java engine" if ref == "java" else "cql-execution"
+    if i in inst_rows:
+        if oracle is None or tokens(oracle) != tokens(eng):
+            return None
+        return instant_verdict(i, name, ref, refans, eng)
     if ref == "java" and expr == "expand { Interval[8.0, 13.5], Interval[3.0, 7.1] } per 2":
         return ("reference defect", "reference defect: the Java engine merges the intervals of a list before it "
                 "truncates them here, so [3.0, 7.1] and [8.0, 13.5], which truncate to [3, 7] and [8, 13] and meet "

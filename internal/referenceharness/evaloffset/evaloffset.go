@@ -16,6 +16,7 @@ const Default = -3 * 3600
 // fractional is the offset of the areas that do not use the default, in seconds.
 var fractional = map[string]int{
 	"fractionaloffset": 5*3600 + 30*60, // +05:30
+	"expansionsoffset": 5*3600 + 30*60, // +05:30 (plan 030)
 }
 
 // Seconds is the offset an area is evaluated at, east of UTC.

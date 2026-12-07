@@ -519,14 +519,14 @@ func expandTemporal(all, live []cqltypes.Interval, perAmount decimal.Decimal, pe
 		}
 	}
 	sort.SliceStable(ranges, func(i, j int) bool {
-		c, err := compareVals(ranges[i].lo, ranges[j].lo)
+		c, err := compareStarts(ranges[i].lo, ranges[j].lo)
 		return err == nil && c < 0
 	})
 	merged := ranges[:1]
 	for _, r := range ranges[1:] {
 		last := &merged[len(merged)-1]
-		if c, err := compareVals(r.lo, oneUnit(last.hi)); err == nil && c <= 0 {
-			if c, err := compareVals(r.hi, last.hi); err == nil && c > 0 {
+		if c, err := compareStarts(r.lo, oneUnit(last.hi)); err == nil && c <= 0 {
+			if c, err := compareStarts(r.hi, last.hi); err == nil && c > 0 {
 				last.hi = r.hi
 			}
 			continue
@@ -594,7 +594,7 @@ func expandTemporal(all, live []cqltypes.Interval, perAmount decimal.Decimal, pe
 			if !ok {
 				return true
 			}
-			c, err := compareVals(v, r.lo)
+			c, err := compareStarts(v, r.lo)
 			return err != nil || c >= 0
 		}
 		k := 0
@@ -624,7 +624,7 @@ func expandTemporal(all, live []cqltypes.Interval, perAmount decimal.Decimal, pe
 			if err != nil || end == nil {
 				break
 			}
-			if c, err := compareVals(end, r.hi); err != nil || c > 0 {
+			if c, err := compareStarts(end, r.hi); err != nil || c > 0 {
 				break
 			}
 			if err := emit(start, end); err != nil {
@@ -633,6 +633,27 @@ func expandTemporal(all, live []cqltypes.Interval, perAmount decimal.Decimal, pe
 		}
 	}
 	return result, nil
+}
+
+// compareStarts orders two truncated bounds by the instant each starts at. A
+// DateTime at the hour or finer is an instant, at the offset it writes or the
+// evaluation's, so 10:00+05:30 is before 05:00Z; as written, two hours at offsets
+// half an hour apart overlap and cannot be ordered. A bound coarser than the hour
+// (per of a day or more) has no instant, and a pair that cannot be ordered by
+// instant is compared as written, so the order stays transitive.
+func compareStarts(a, b fptypes.Value) (int, error) {
+	if hourOrFiner(a) && hourOrFiner(b) {
+		if c, err := compareVals(complete(a, LowBoundary), complete(b, LowBoundary)); err == nil {
+			return c, nil
+		}
+	}
+	return compareVals(a, b)
+}
+
+// hourOrFiner reports whether v is a DateTime with an hour at least.
+func hourOrFiner(v fptypes.Value) bool {
+	dt, ok := v.(fptypes.DateTime)
+	return ok && dt.Precision() >= fptypes.DTHourPrecision
 }
 
 // timeAt is the Time of a millisecond of the day, written to the precision of
