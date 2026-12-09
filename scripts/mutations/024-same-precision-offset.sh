@@ -128,7 +128,7 @@ mutations = [
      ("testdata/snapshots/fractionaloffset.js.json", '"evaluationDateTime": "2026-01-01T00:00:00.000+05:30"', '"evaluationDateTime": "2026-01-01T00:00:00.000-03:00"'), AT_OFFSET,
      "fractionaloffset.js.json was evaluated at"),
     ("references.sh does not tell the harness the offset",
-     ("scripts/references.sh", 'offsets="fractionaloffset=+05:30"', 'offsets=""'), SCRIPT,
+     ("scripts/references.sh", 'offsets="fractionaloffset=+05:30 expansionsoffset=+05:30"', 'offsets=""'), SCRIPT,
      "tells the harness"),
     ("the Java harness ignores the variable",
      ("internal/referenceharness/src/Evaluate.java", 'System.getenv("CQL_EVALUATION_OFFSET") != null', "false"), HARNESS,

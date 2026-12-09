@@ -25,13 +25,13 @@ trap 'rm -rf "$work"' EXIT
 java_image=maven:3.10.0-eclipse-temurin-25
 node_image=node:24.22.3
 
-areas="arithmetic integer scope types fhir codes codesets membership fhirmembership division units temporal crossmodel decimalstrings quantitystrings decimalliterals suitegaps limits limitsexp conversions durations uncertainty ages differences durationrange intervalbounds mixeddates fractionaloffset expansions collapses"
+areas="arithmetic integer scope types fhir codes codesets membership fhirmembership division units temporal crossmodel decimalstrings quantitystrings decimalliterals suitegaps limits limitsexp conversions durations uncertainty ages differences durationrange intervalbounds mixeddates fractionaloffset expansions expansionsoffset collapses"
 
 # The areas evaluated at an offset other than -03:00, each with the offset the
 # harness is told through CQL_EVALUATION_OFFSET, and only for that area: one
 # exported for the rest would move every other reference. The same table as
 # internal/referenceharness/evaloffset, which a test holds this line to (plan 024).
-offsets="fractionaloffset=+05:30"
+offsets="fractionaloffset=+05:30 expansionsoffset=+05:30"
 
 # The harness, built from what it pins.
 docker run --rm -v "$harness":/w -w /w "$java_image" sh -c \

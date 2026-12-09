@@ -78,10 +78,10 @@ mutations = [
      AREA, MOVED),
     # Merging, after the cut.
     ("temporal intervals are not merged",
-     (X, "if c, err := compareVals(r.lo, oneUnit(last.hi)); err == nil && c <= 0 {", "if c, err := compareVals(r.lo, oneUnit(last.hi)); err == nil && c < -99 {"),
+     (X, "if c, err := compareStarts(r.lo, oneUnit(last.hi)); err == nil && c <= 0 {", "if c, err := compareStarts(r.lo, oneUnit(last.hi)); err == nil && c < -99 {"),
      ORDER, "want"),
     ("temporal intervals that only meet are not merged",
-     (X, "if c, err := compareVals(r.lo, oneUnit(last.hi)); err == nil && c <= 0 {", "if c, err := compareVals(r.lo, last.hi); err == nil && c <= 0 && oneUnit != nil {"),
+     (X, "if c, err := compareStarts(r.lo, oneUnit(last.hi)); err == nil && c <= 0 {", "if c, err := compareStarts(r.lo, last.hi); err == nil && c <= 0 && oneUnit != nil {"),
      ORDER, "want"),
     ("Integer intervals that only meet are not merged",
      (X, "r.lo <= last.hi+1 {", "r.lo <= last.hi {"), AREA, MOVED),
