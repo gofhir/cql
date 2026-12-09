@@ -1,0 +1,2223 @@
+D1	Boolean true
+D10	Boolean false
+D100	Boolean true
+D1000	null
+D1001	Boolean false
+D1002	Boolean false
+D1003	Boolean false
+D1004	Boolean false
+D1005	Boolean false
+D1006	Boolean true
+D1007	Boolean false
+D1008	Boolean false
+D1009	Boolean false
+D101	Boolean false
+D1010	Boolean false
+D1011	Boolean false
+D1012	Boolean false
+D1013	Boolean false
+D1014	Boolean false
+D1015	Boolean true
+D1016	Boolean false
+D1017	Boolean true
+D1018	Boolean true
+D1019	Boolean false
+D102	null
+D1020	Boolean false
+D1021	Boolean false
+D1022	Boolean false
+D1023	Boolean false
+D1024	Boolean true
+D1025	Boolean true
+D1026	Boolean false
+D1027	Boolean false
+D1028	Boolean false
+D1029	Boolean false
+D103	Boolean false
+D1030	Boolean true
+D1031	Boolean false
+D1032	Boolean true
+D1033	Boolean true
+D1034	Boolean false
+D1035	Boolean true
+D1036	Boolean true
+D1037	Boolean true
+D1038	Boolean true
+D1039	Boolean false
+D104	Boolean true
+D1040	Boolean false
+D1041	Boolean false
+D1042	Boolean false
+D1043	Boolean false
+D1044	Boolean false
+D1045	Boolean false
+D1046	Boolean false
+D1047	Boolean true
+D1048	Boolean false
+D1049	Boolean false
+D105	Boolean false
+D1050	Boolean false
+D1051	Boolean false
+D1052	Boolean false
+D1053	Boolean false
+D1054	Boolean false
+D1055	Boolean false
+D1056	Boolean false
+D1057	Boolean false
+D1058	Boolean false
+D1059	Boolean false
+D106	Boolean true
+D1060	null
+D1061	Boolean false
+D1062	Boolean false
+D1063	Boolean false
+D1064	Boolean false
+D1065	Boolean false
+D1066	Boolean false
+D1067	Boolean false
+D1068	Boolean false
+D1069	null
+D107	Boolean false
+D1070	null
+D1071	null
+D1072	null
+D1073	Boolean false
+D1074	Boolean false
+D1075	Boolean false
+D1076	Boolean false
+D1077	Boolean false
+D1078	Boolean false
+D1079	Boolean false
+D108	Boolean false
+D1080	Boolean false
+D1081	Boolean false
+D1082	Boolean false
+D1083	Boolean false
+D1084	Boolean false
+D1085	Boolean false
+D1086	Boolean false
+D1087	Boolean false
+D1088	Boolean false
+D1089	Boolean false
+D109	Interval[Integer 10, Integer 10]
+D1090	Boolean true
+D1091	Boolean true
+D1092	Boolean false
+D1093	Boolean true
+D1094	Boolean false
+D1095	Boolean true
+D1096	Boolean false
+D1097	Boolean true
+D1098	Boolean false
+D1099	Boolean false
+D11	Boolean true
+D110	Boolean false
+D1100	Boolean true
+D1101	Boolean false
+D1102	Boolean true
+D1103	Boolean true
+D1104	Boolean false
+D1105	Boolean false
+D1106	Boolean false
+D1107	Boolean false
+D1108	Boolean false
+D1109	Boolean false
+D111	Boolean false
+D1110	Boolean false
+D1111	Boolean true
+D1112	Boolean true
+D1113	Boolean true
+D1114	Boolean false
+D1115	Boolean false
+D1116	Boolean false
+D1117	Boolean false
+D1118	Boolean false
+D1119	Boolean true
+D112	Boolean false
+D1120	Boolean false
+D1121	Boolean false
+D1122	Boolean false
+D1123	Boolean false
+D1124	Boolean true
+D1125	Boolean false
+D1126	Boolean true
+D1127	Boolean false
+D1128	Boolean false
+D1129	Boolean false
+D113	Boolean false
+D1130	Boolean false
+D1131	Boolean false
+D1132	Boolean false
+D1133	Boolean false
+D1134	Boolean false
+D1135	Boolean false
+D1136	Boolean false
+D1137	Boolean false
+D1138	Boolean true
+D1139	Boolean false
+D114	Boolean false
+D1140	Boolean false
+D1141	Boolean true
+D1142	Boolean false
+D1143	Boolean false
+D1144	Boolean true
+D1145	Boolean true
+D1146	Boolean true
+D1147	Boolean false
+D1148	null
+D1149	null
+D115	Boolean true
+D1150	null
+D1151	Boolean false
+D1152	Boolean true
+D1153	Boolean true
+D1154	Boolean true
+D1155	Boolean false
+D1156	Boolean false
+D1157	Boolean false
+D1158	Boolean false
+D1159	Boolean false
+D116	Boolean true
+D1160	Boolean false
+D1161	Boolean true
+D1162	Boolean false
+D1163	Boolean false
+D1164	Boolean true
+D1165	Boolean false
+D1166	null
+D1167	Boolean false
+D1168	null
+D1169	Boolean false
+D117	Boolean false
+D1170	Boolean false
+D1171	Boolean false
+D1172	Boolean true
+D1173	Boolean true
+D1174	Boolean false
+D1175	Boolean false
+D1176	Boolean false
+D1177	Boolean false
+D1178	Boolean false
+D1179	Boolean false
+D118	Boolean false
+D1180	Boolean false
+D1181	Boolean false
+D1182	Boolean false
+D1183	Boolean false
+D1184	Boolean false
+D1185	Boolean false
+D1186	Boolean false
+D1187	Boolean false
+D1188	Boolean false
+D1189	Boolean false
+D119	Boolean false
+D1190	Boolean false
+D1191	Boolean false
+D1192	Boolean false
+D1193	Boolean false
+D1194	Boolean true
+D1195	Boolean false
+D1196	Boolean true
+D1197	Boolean true
+D1198	Boolean false
+D1199	Boolean true
+D12	Boolean false
+D120	Boolean false
+D1200	Boolean false
+D1201	Boolean false
+D1202	Boolean false
+D1203	null
+D1204	Boolean false
+D1205	Boolean false
+D1206	Boolean false
+D1207	Boolean false
+D1208	null
+D1209	Boolean false
+D121	Boolean false
+D1210	Boolean false
+D1211	Boolean false
+D1212	Boolean false
+D1213	Boolean true
+D1214	Boolean false
+D1215	Boolean false
+D1216	Boolean false
+D1217	Boolean false
+D1218	Boolean false
+D1219	Boolean true
+D122	Boolean false
+D1220	Boolean true
+D1221	Boolean false
+D1222	Boolean true
+D1223	Boolean true
+D1224	Boolean false
+D1225	Boolean true
+D1226	Boolean true
+D1227	Boolean false
+D1228	Boolean false
+D1229	Boolean true
+D123	Boolean false
+D1230	Boolean false
+D1231	Boolean false
+D1232	Boolean false
+D1233	null
+D1234	Boolean false
+D1235	Boolean false
+D1236	Boolean false
+D1237	Boolean true
+D1238	Boolean false
+D1239	Boolean true
+D124	Boolean false
+D1240	Boolean false
+D1241	Boolean true
+D1242	Boolean false
+D1243	Boolean true
+D1244	Boolean false
+D1245	Boolean false
+D1246	Boolean false
+D1247	Boolean true
+D1248	Boolean true
+D1249	Boolean true
+D125	Boolean true
+D1250	Boolean false
+D1251	Boolean true
+D1252	null
+D1253	Boolean false
+D1254	Boolean false
+D1255	Boolean false
+D1256	Boolean true
+D1257	Boolean true
+D1258	Boolean false
+D1259	Boolean false
+D126	null
+D1260	Boolean false
+D1261	Boolean false
+D1262	Boolean false
+D1263	Boolean false
+D1264	Boolean false
+D1265	Boolean false
+D1266	Boolean false
+D1267	Boolean false
+D1268	Boolean false
+D1269	Boolean false
+D127	Boolean false
+D1270	Interval[DateTime 2020-10-11T02:59:59+14:00, DateTime 2020-10-11T03:00:00+14:00)
+D1271	Boolean true
+D1272	Boolean false
+D1273	Boolean true
+D1274	Boolean false
+D1275	Boolean false
+D1276	Boolean false
+D1277	Boolean false
+D1278	Boolean true
+D1279	Boolean false
+D128	null
+D1280	Boolean false
+D1281	Boolean true
+D1282	Boolean false
+D1283	Boolean true
+D1284	Boolean false
+D1285	null
+D1286	Boolean false
+D1287	Boolean false
+D1288	Boolean false
+D1289	Boolean false
+D129	Boolean true
+D1290	Boolean false
+D1291	Boolean false
+D1292	Boolean false
+D1293	Boolean false
+D1294	Boolean true
+D1295	Boolean false
+D1296	Boolean false
+D1297	Boolean false
+D1298	Boolean false
+D1299	Boolean false
+D13	Boolean true
+D130	Boolean true
+D1300	Boolean false
+D1301	Boolean false
+D1302	Boolean true
+D1303	Boolean false
+D1304	Boolean true
+D1305	Boolean false
+D1306	null
+D1307	null
+D1308	null
+D1309	Boolean false
+D131	Boolean true
+D1310	Boolean false
+D1311	Boolean false
+D1312	Boolean false
+D1313	Boolean false
+D1314	Boolean false
+D1315	Boolean true
+D1316	Boolean false
+D1317	Boolean false
+D1318	Boolean true
+D1319	Boolean false
+D132	Boolean false
+D1320	Boolean true
+D1321	Boolean true
+D1322	Boolean false
+D1323	Boolean false
+D1324	Boolean true
+D1325	Boolean false
+D1326	Boolean false
+D1327	Boolean false
+D1328	Boolean true
+D1329	Boolean true
+D133	Boolean true
+D1330	Boolean false
+D1331	null
+D1332	null
+D1333	Boolean false
+D1334	Boolean false
+D1335	Boolean false
+D1336	Boolean false
+D1337	Boolean true
+D1338	Boolean false
+D1339	Boolean false
+D134	Boolean false
+D1340	Boolean false
+D1341	null
+D1342	null
+D1343	Boolean false
+D1344	Boolean false
+D1345	Boolean true
+D1346	Boolean false
+D1347	Boolean false
+D1348	Boolean false
+D1349	Boolean false
+D135	Boolean false
+D1350	Boolean false
+D1351	Boolean false
+D1352	Boolean true
+D1353	Boolean false
+D1354	Boolean false
+D1355	Boolean true
+D1356	null
+D1357	Boolean false
+D1358	null
+D1359	null
+D136	Boolean false
+D1360	Boolean true
+D1361	Boolean false
+D1362	Boolean false
+D1363	Boolean false
+D1364	Boolean false
+D1365	Boolean false
+D1366	Boolean false
+D1367	Boolean false
+D1368	Boolean true
+D1369	Boolean false
+D137	Boolean false
+D1370	Boolean false
+D1371	Boolean false
+D1372	Boolean false
+D1373	Boolean false
+D1374	Boolean true
+D1375	Boolean false
+D1376	Boolean false
+D1377	Boolean true
+D1378	Boolean false
+D1379	Boolean false
+D138	Boolean true
+D1380	Boolean false
+D1381	Boolean false
+D1382	Boolean false
+D1383	Boolean false
+D1384	Boolean false
+D1385	Boolean false
+D1386	Boolean false
+D1387	Boolean false
+D1388	Boolean false
+D1389	Boolean false
+D139	Boolean false
+D1390	Boolean true
+D1391	Boolean true
+D1392	Boolean false
+D1393	Boolean false
+D1394	null
+D1395	Boolean false
+D1396	Boolean false
+D1397	Boolean false
+D1398	Boolean false
+D1399	Boolean false
+D14	Boolean false
+D140	Boolean false
+D1400	Boolean false
+D1401	Boolean false
+D1402	Boolean false
+D1403	Boolean false
+D1404	Boolean true
+D1405	Boolean true
+D1406	null
+D1407	Boolean false
+D1408	null
+D1409	Boolean false
+D141	Boolean true
+D1410	Boolean false
+D1411	Boolean false
+D1412	null
+D1413	Boolean false
+D1414	Boolean true
+D1415	Boolean false
+D1416	Boolean false
+D1417	Boolean false
+D1418	Boolean false
+D1419	Boolean true
+D142	Boolean true
+D1420	null
+D1421	null
+D1422	Boolean false
+D1423	Boolean false
+D1424	Boolean true
+D1425	Boolean true
+D1426	Boolean false
+D1427	null
+D1428	Boolean false
+D1429	Boolean false
+D143	Boolean true
+D1430	Boolean false
+D1431	Boolean false
+D1432	Boolean false
+D1433	null
+D1434	Boolean false
+D1435	Boolean false
+D1436	Boolean true
+D1437	Boolean false
+D1438	Boolean true
+D1439	Boolean false
+D144	Boolean false
+D1440	Boolean false
+D1441	Boolean false
+D1442	Boolean false
+D1443	Boolean false
+D1444	Boolean false
+D1445	Boolean false
+D1446	Boolean true
+D1447	Boolean false
+D1448	Boolean false
+D1449	Boolean true
+D145	Boolean false
+D1450	null
+D1451	Boolean false
+D1452	Boolean false
+D1453	Boolean false
+D1454	Boolean false
+D1455	Boolean true
+D1456	Boolean true
+D1457	null
+D1458	null
+D1459	null
+D146	Boolean false
+D1460	Boolean false
+D1461	Boolean false
+D1462	null
+D1463	Boolean true
+D1464	Boolean true
+D1465	Boolean true
+D1466	Boolean false
+D1467	Boolean false
+D1468	Boolean false
+D1469	Boolean false
+D147	Boolean false
+D1470	Boolean false
+D1471	Boolean false
+D1472	Boolean true
+D1473	Boolean false
+D1474	Boolean true
+D1475	Boolean false
+D1476	Boolean true
+D1477	Boolean false
+D1478	Boolean false
+D1479	Boolean true
+D148	Boolean false
+D1480	Boolean false
+D1481	null
+D1482	null
+D1483	null
+D1484	Boolean false
+D1485	Boolean false
+D1486	Boolean false
+D1487	Boolean false
+D1488	Boolean false
+D1489	Boolean false
+D149	Boolean false
+D1490	null
+D1491	Boolean false
+D1492	Boolean false
+D1493	Boolean false
+D1494	null
+D1495	Boolean false
+D1496	null
+D1497	null
+D1498	null
+D1499	null
+D15	Boolean false
+D150	Interval[Integer 20, Integer 21]
+D1500	Boolean false
+D1501	null
+D1502	null
+D1503	Boolean false
+D1504	Boolean false
+D1505	Boolean false
+D1506	Boolean false
+D1507	Boolean false
+D1508	Boolean false
+D1509	Boolean false
+D151	Boolean false
+D1510	Boolean true
+D1511	Boolean false
+D1512	Boolean true
+D1513	Boolean false
+D1514	Boolean true
+D1515	Boolean false
+D1516	Boolean false
+D1517	Boolean true
+D1518	Boolean false
+D1519	Boolean false
+D152	Interval[Integer 2147483646, Integer 2147483646]
+D1520	Boolean false
+D1521	Boolean true
+D1522	Boolean false
+D1523	null
+D1524	null
+D1525	null
+D1526	null
+D1527	Boolean false
+D1528	Boolean false
+D1529	Boolean true
+D153	Boolean false
+D1530	Boolean false
+D1531	Boolean false
+D1532	Boolean false
+D1533	Boolean false
+D1534	null
+D1535	null
+D1536	null
+D1537	null
+D1538	null
+D1539	Boolean false
+D154	Boolean false
+D1540	null
+D1541	Boolean false
+D1542	Boolean false
+D1543	Boolean true
+D1544	Boolean true
+D1545	Boolean false
+D1546	Boolean false
+D1547	Boolean false
+D1548	Boolean false
+D1549	null
+D155	Boolean false
+D1550	Boolean true
+D1551	Boolean false
+D1552	Boolean false
+D1553	Boolean false
+D1554	Interval[DateTime 2020-10-10T08:59Z, DateTime 2020-10-10T09:00Z]
+D1555	Boolean false
+D1556	Boolean false
+D1557	Boolean false
+D1558	Boolean false
+D1559	Boolean true
+D156	Boolean false
+D1560	Boolean true
+D1561	Boolean true
+D1562	null
+D1563	Boolean false
+D1564	Boolean false
+D1565	Boolean true
+D1566	null
+D1567	Boolean true
+D1568	Boolean false
+D1569	null
+D157	Boolean false
+D1570	Boolean false
+D1571	Boolean false
+D1572	Boolean false
+D1573	Boolean false
+D1574	Boolean false
+D1575	Boolean false
+D1576	Boolean false
+D1577	Boolean false
+D1578	Boolean false
+D1579	Boolean false
+D158	Boolean false
+D1580	Boolean true
+D1581	Boolean true
+D1582	Boolean false
+D1583	Interval[Date 2021-01-04, Date 2021-01-04]
+D1584	Interval(Date 2020-12-29, Date 2020-12-30]
+D1585	null
+D1586	null
+D1587	Interval[Date 2022, Date 2023]
+D1588	Interval(Date 2019, Date 2020]
+D1589	null
+D159	Boolean false
+D1590	null
+D1591	null
+D1592	null
+D1593	null
+D1594	null
+D1595	null
+D1596	Interval[Date 2021-01, Date 2021-01]
+D1597	null
+D1598	Interval[Date 2021-01, Date 2021-01]
+D1599	Interval(Date 2020-12-28, Date 2021-01-01]
+D16	Boolean false
+D160	Boolean false
+D1600	Interval[Date 2021-01-04, Date 2021-01-05]
+D1601	null
+D1602	null
+D1603	Interval(Date 2020-12-28, Date 2020-12-29]
+D1604	Interval[Date 2021-01-01, Date 2021-01-05)
+D1605	Interval(Date 2018, Date 2019]
+D1606	Interval(Date 2019, Date 2021)
+D1607	null
+D1608	Interval[Date 2020-12-28, Date 2020-12-28]
+D1609	null
+D161	Boolean false
+D1610	Interval[Date 2021, Date 2021]
+D1611	Interval[Date 2020-12, Date 2021]
+D1612	Interval(Date 2020-10, Date 2020-11]
+D1613	Interval[Date 2018, Date 2019]
+D1614	Interval[Date 2020, Date 2021)
+D1615	null
+D1616	null
+D1617	null
+D1618	null
+D1619	null
+D162	Boolean true
+D1620	Interval[Date 2021, Date 2022)
+D1621	Interval(Date 2020-12-28, Date 2020-12-29]
+D1622	null
+D1623	Interval[Date 2021-01-02, Date 2021-01-02]
+D1624	Interval(Date 2020-12-31, Date 2021-01-01]
+D1625	null
+D1626	Interval[Date 2022, Date 2023]
+D1627	Interval[Date 2021-02, Date 2021-03]
+D1628	Interval[Date 2020-11, Date 2021-01)
+D1629	null
+D163	Boolean false
+D1630	null
+D1631	Interval[Date 2021-01-02, Date 2021-01-04)
+D1632	Interval[Date 2018, Date 2020-12-28]
+D1633	null
+D1634	null
+D1635	null
+D1636	null
+D1637	null
+D1638	null
+D1639	null
+D164	Boolean true
+D1640	null
+D1641	null
+D1642	null
+D1643	null
+D1644	null
+D1645	Interval[Date 2020-12-30, Date 2020-12-30]
+D1646	Interval[Date 2021-01-02, Date 2021-01-03)
+D1647	null
+D1648	Interval[Date 2021-01, Date 2021-03)
+D1649	Interval[Date 2021-01, Date 2021-02]
+D165	Boolean false
+D1650	Interval(Date 2020-10, Date 2020-11]
+D1651	Interval[Date 2018, Date 2019]
+D1652	Interval(Date 2019, Date 2021)
+D1653	null
+D1654	null
+D1655	null
+D1656	Interval[Date 2021-01-03, Date 2021-01-05)
+D1657	null
+D1658	null
+D1659	Interval[Date 2021-01-03, Date 2021-01-03]
+D166	Boolean true
+D1660	Interval[Date 2020-12-30, Date 2020-12-30]
+D1661	Interval[Date 2020-12-29, Date 2020-12-30]
+D1662	null
+D1663	null
+D1664	null
+D1665	null
+D1666	Interval[Date 2020-03-19, Date 2020-03-20]
+D1667	Interval[Date 2020-02, Date 2020-03)
+D1668	Interval[Date 2020-03, Date 2020-04)
+D1669	Interval[Date 2020-01, Date 2020-02)
+D167	Boolean false
+D1670	Interval(Date 2020-03-08, Date 2020-05]
+D1671	Interval[Date 2020-04, Date 2020-05)
+D1672	null
+D1673	Interval[Date 2020-04, Date 2020-04]
+D1674	null
+D1675	null
+D1676	null
+D1677	null
+D1678	Interval[Date 2020-03-18, Date 2020-03-19)
+D1679	null
+D168	Boolean false
+D1680	null
+D1681	Interval[Date 2020-01, Date 2020-02]
+D1682	Interval(Date 2020-03, Date 2020-05]
+D1683	Interval[Date 2020-03-21, Date 2020-05]
+D1684	Interval(Date 2020-03-10, Date 2020-03-11]
+D1685	null
+D1686	null
+D1687	Interval[Date 2020-03-20, Date 2020-03-20]
+D1688	Interval[Date 2020-03-09, Date 2020-03-09]
+D1689	Interval[Date 2020-03-21, Date 2020-03-21]
+D169	Boolean true
+D1690	Interval(Date 2020-03-08, Date 2020-03-11]
+D1691	null
+D1692	null
+D1693	null
+D1694	null
+D1695	null
+D1696	null
+D1697	null
+D1698	null
+D1699	Interval[Date 2020-03-20, Date 2020-03-21)
+D17	Boolean false
+D170	Boolean false
+D1700	null
+D1701	null
+D1702	null
+D1703	Interval(Date 2020-03-10, Date 2020-03-11]
+D1704	Interval[Date 2020-03-21, Date 2020-03-22]
+D1705	Interval[Date 2020-03-20, Date 2020-03-22)
+D1706	Interval[Date 2020-03-09, Date 2020-03-09]
+D1707	null
+D1708	null
+D1709	null
+D171	Interval[Integer 2147483639, Integer 2147483639]
+D1710	null
+D1711	Interval(Date 2018, Date 2019-12]
+D1712	Interval[Date 2020-03-18, Date 2020-03-19]
+D1713	null
+D1714	null
+D1715	Interval[Date 2019, Date 2020-03-08]
+D1716	Interval[Date 2020-03-19, Date 2022)
+D1717	null
+D1718	Interval[Date 2020-03-21, Date 2020-03-22]
+D1719	Interval[Date 2020, Date 2020]
+D172	Boolean true
+D1720	Interval(Date 2018, Date 2019]
+D1721	null
+D1722	null
+D1723	null
+D1724	null
+D1725	Interval[Date 2020-03-20, Date 2020-03-20]
+D1726	null
+D1727	Interval[Date 2020-03-20, Date 2020-03-21)
+D1728	Interval[Date 2020-03-09, Date 2020-03-10]
+D1729	Interval[Date 2020-01, Date 2020-03-10]
+D173	Boolean false
+D1730	Interval[Date 2020-03-20, Date 2021]
+D1731	null
+D1732	null
+D1733	Interval[Date 2020-03-09, Date 2020-03-09]
+D1734	Interval[Date 2020-03-19, Date 2020-03-20)
+D1735	null
+D1736	Interval[Date 2020-03-19, Date 2020-03-20)
+D1737	null
+D1738	null
+D1739	null
+D174	Boolean true
+D1740	null
+D1741	Interval(Date 2020-03-09, Date 2020-03-10]
+D1742	Interval[Date 2020-03-19, Date 2020-03-20)
+D1743	null
+D1744	null
+D1745	null
+D1746	Interval[DateTime 2021-01-02, DateTime 2021-01-03]
+D1747	null
+D1748	Interval(DateTime 2020-12-30, DateTime 2020-12-31]
+D1749	null
+D175	Boolean false
+D1750	Interval[DateTime 2021-01, DateTime 2021-02]
+D1751	Interval(DateTime 2020-12-29, DateTime 2020-12-30]
+D1752	Interval[DateTime 2021-01-02, DateTime 2021-01-03]
+D1753	null
+D1754	null
+D1755	null
+D1756	null
+D1757	Interval[DateTime 2021-02, DateTime 2022]
+D1758	null
+D1759	Interval[DateTime 2020-12-30, DateTime 2020-12-31]
+D176	Boolean true
+D1760	Interval[DateTime 2021-01-01, DateTime 2021-01-03]
+D1761	null
+D1762	null
+D1763	null
+D1764	null
+D1765	null
+D1766	Interval(DateTime 2020-12-29, DateTime 2020-12-30]
+D1767	Interval[DateTime 2021-01-03, DateTime 2021-01-04)
+D1768	Interval[DateTime 2021, DateTime 2021]
+D1769	Interval[DateTime 2019, DateTime 2019]
+D177	Boolean false
+D1770	null
+D1771	Interval[DateTime 2020-11, DateTime 2020-11]
+D1772	Interval(DateTime 2020-11, DateTime 2020-12]
+D1773	Interval[DateTime 2021-02, DateTime 2021-02]
+D1774	null
+D1775	null
+D1776	Interval[DateTime 2020-12-29, DateTime 2020-12-30]
+D1777	Interval[DateTime 2021-01-04, DateTime 2021-01-04]
+D1778	null
+D1779	null
+D178	Boolean false
+D1780	null
+D1781	null
+D1782	null
+D1783	null
+D1784	null
+D1785	null
+D1786	null
+D1787	null
+D1788	Interval[DateTime 2020-12-30, DateTime 2021-01-01]
+D1789	Interval[DateTime 2021-01-02, DateTime 2021-01-02]
+D179	Boolean false
+D1790	null
+D1791	Interval[DateTime 2021-01-03, DateTime 2021-01-04)
+D1792	null
+D1793	null
+D1794	null
+D1795	Interval[DateTime 2020-12-31, DateTime 2020-12-31]
+D1796	Interval(DateTime 2019, DateTime 2020]
+D1797	null
+D1798	Interval[DateTime 2020-12-29, DateTime 2020-12-29]
+D1799	null
+D18	Boolean false
+D180	Boolean false
+D1800	null
+D1801	Interval[DateTime 2021, DateTime 2021]
+D1802	Interval[DateTime 2022, DateTime 2022]
+D1803	Interval[DateTime 2021-01-02, DateTime 2021-01-03]
+D1804	null
+D1805	Interval[DateTime 2021, DateTime 2021]
+D1806	Interval[DateTime 2020, DateTime 2020]
+D1807	null
+D1808	null
+D1809	null
+D181	null
+D1810	null
+D1811	null
+D1812	null
+D1813	null
+D1814	Interval[DateTime 2021-01, DateTime 2021-02)
+D1815	Interval[DateTime 2020-11, DateTime 2020-11]
+D1816	Interval[DateTime 2021-01, DateTime 2021-02)
+D1817	null
+D1818	Interval[DateTime 2021-01, DateTime 2021-02)
+D1819	Interval(DateTime 2019, DateTime 2021]
+D182	Boolean true
+D1820	null
+D1821	null
+D1822	Boolean false
+D1823	Boolean true
+D1824	Boolean false
+D1825	Boolean false
+D1826	Boolean false
+D1827	Interval[Date 2020-02-28, Date 2020-02-28]
+D1828	Boolean false
+D1829	Boolean false
+D183	Boolean false
+D1830	Boolean false
+D1831	null
+D1832	Boolean true
+D1833	Boolean true
+D1834	null
+D1835	Boolean false
+D1836	Boolean false
+D1837	Boolean true
+D1838	null
+D1839	Boolean false
+D184	Boolean true
+D1840	Boolean false
+D1841	Interval[Date 2020-02-27, Date 2020-02-27]
+D1842	Boolean true
+D1843	Boolean false
+D1844	Boolean false
+D1845	null
+D1846	Boolean false
+D1847	null
+D1848	Boolean true
+D1849	Boolean false
+D185	Boolean true
+D1850	Boolean true
+D1851	Boolean false
+D1852	null
+D1853	Boolean true
+D1854	null
+D1855	Boolean false
+D1856	Boolean false
+D1857	Boolean false
+D1858	Interval[Date 2020-03-01, Date 2020-03-02]
+D1859	Boolean false
+D186	Boolean false
+D1860	Boolean false
+D1861	Boolean false
+D1862	Interval[Date 2020-03-02, Date 2020-03-02]
+D1863	Boolean false
+D1864	Boolean false
+D1865	Boolean false
+D1866	null
+D1867	Boolean false
+D1868	Boolean false
+D1869	Boolean false
+D187	Boolean false
+D1870	Interval[Date 2020-02-27, Date 2020-02-27]
+D1871	Boolean false
+D1872	Interval(Date 2000-02-27, Date 2000-02-28]
+D1873	Boolean false
+D1874	Boolean false
+D1875	Boolean true
+D1876	Boolean true
+D1877	null
+D1878	Boolean false
+D1879	Boolean false
+D188	Boolean true
+D1880	Interval(Date 2000-03-01, Date 2000-03-02]
+D1881	Boolean false
+D1882	Boolean false
+D1883	Boolean false
+D1884	Interval[Date 2000-03-01, Date 2000-03-02]
+D1885	Boolean true
+D1886	Boolean false
+D1887	Boolean false
+D1888	Interval[Date 2000-03-02, Date 2000-03-02]
+D1889	Boolean false
+D189	Boolean true
+D1890	Boolean false
+D1891	Interval[Date 2000-03-01, Date 2000-03-02)
+D1892	Boolean false
+D1893	Boolean false
+D1894	Boolean false
+D1895	Interval(Date 2000-02-27, Date 2000-02-28]
+D1896	Boolean true
+D1897	Boolean true
+D1898	Boolean false
+D1899	null
+D19	Boolean false
+D190	Boolean false
+D1900	Boolean false
+D1901	Boolean false
+D1902	Boolean false
+D1903	Interval[Date 2000-03-01, Date 2000-03-02)
+D1904	Boolean false
+D1905	Interval(Date 2000-02-27, Date 2000-02-29]
+D1906	Boolean false
+D1907	Boolean false
+D1908	Boolean false
+D1909	Boolean false
+D191	Boolean true
+D1910	Interval[Date 2000-02-27, Date 2000-02-28]
+D1911	Boolean false
+D1912	Boolean false
+D1913	Boolean true
+D1914	null
+D1915	Boolean true
+D1916	Boolean true
+D1917	Boolean false
+D1918	null
+D1919	Boolean false
+D192	Boolean false
+D1920	Boolean false
+D1921	Boolean true
+D1922	null
+D1923	Boolean false
+D1924	null
+D1925	Boolean true
+D1926	Boolean false
+D1927	Boolean false
+D1928	Interval[Date 2019-02-28, Date 2019-03-02)
+D1929	Boolean false
+D193	Boolean false
+D1930	Interval[Date 2019-03-01, Date 2019-03-01]
+D1931	Boolean false
+D1932	Boolean false
+D1933	Boolean true
+D1934	Interval[Date 2019-03-01, Date 2019-03-02)
+D1935	Boolean false
+D1936	Boolean false
+D1937	Interval(Date 2019-02-27, Date 2019-02-28]
+D1938	Boolean false
+D1939	Boolean false
+D194	Boolean false
+D1940	Boolean false
+D1941	Interval[Date 2019-03-02, Date 2019-03-02]
+D1942	Boolean false
+D1943	Boolean false
+D1944	Boolean false
+D1945	Interval[Date 2019-03-02, Date 2019-03-02]
+D1946	Boolean false
+D1947	Boolean true
+D1948	Boolean false
+D1949	Interval[Date 2019-02-27, Date 2019-02-27]
+D195	Boolean true
+D1950	Interval[Date 2019-02-27, Date 2019-02-27]
+D1951	Boolean false
+D1952	Boolean false
+D1953	Boolean true
+D1954	Boolean false
+D1955	Interval[Date 2019-02-27, Date 2019-02-27]
+D1956	Interval[Date 2019-02-27, Date 2019-03-01]
+D1957	Boolean false
+D1958	Boolean false
+D1959	Boolean true
+D196	null
+D1960	Boolean true
+D1961	Boolean false
+D1962	null
+D1963	Boolean false
+D1964	Boolean false
+D1965	Boolean false
+D1966	Interval[Date 2019-02-28, Date 2019-02-28]
+D1967	Boolean false
+D1968	Boolean false
+D1969	Boolean true
+D197	Boolean true
+D1970	null
+D1971	Boolean false
+D1972	Boolean false
+D1973	Interval[Date 1900-03-02, Date 1900-03-02]
+D1974	Boolean false
+D1975	Boolean false
+D1976	Interval[Date 1900-03-01, Date 1900-03-02)
+D1977	Boolean false
+D1978	Boolean false
+D1979	Boolean false
+D198	Boolean false
+D1980	Interval[Date 1900-03-01, Date 1900-03-02]
+D1981	Boolean false
+D1982	Boolean false
+D1983	Boolean false
+D1984	Interval[Date 1900-03-02, Date 1900-03-02]
+D1985	Boolean true
+D1986	Boolean false
+D1987	null
+D1988	Boolean false
+D1989	Boolean false
+D199	Boolean false
+D1990	Interval[Date 1900-02-27, Date 1900-02-27]
+D1991	Boolean false
+D1992	Boolean false
+D1993	Boolean true
+D1994	Interval[Date 1900-02-28, Date 1900-02-28]
+D1995	Boolean false
+D1996	Boolean false
+D1997	null
+D1998	Boolean true
+D1999	Boolean true
+D2	Boolean true
+D20	Boolean true
+D200	Boolean false
+D2000	Boolean true
+D2001	null
+D2002	Boolean false
+D2003	Boolean false
+D2004	Boolean true
+D2005	null
+D2006	Boolean true
+D2007	Boolean true
+D2008	Boolean true
+D2009	null
+D201	Boolean false
+D2010	Boolean false
+D2011	Interval[Date 1900-03-02, Date 1900-03-02]
+D2012	Boolean false
+D2013	Boolean false
+D2014	Boolean false
+D2015	Boolean false
+D2016	Interval(Date 1900-02-27, Date 1900-02-28]
+D2017	Boolean false
+D2018	Boolean false
+D2019	Boolean false
+D202	Boolean false
+D2020	Interval(Date 1900-02-27, Date 1900-02-28]
+D2021	Boolean true
+D2022	Boolean false
+D2023	null
+D2024	Interval[DateTime 2020-03-01T00Z, DateTime 2020-03-01T23Z]
+D2025	Boolean false
+D2026	Boolean false
+D2027	Boolean true
+D2028	Boolean true
+D2029	null
+D203	Boolean false
+D2030	Boolean false
+D2031	Boolean false
+D2032	Boolean false
+D2033	Interval[DateTime 2020-02-28T23Z, DateTime 2020-02-29T23Z]
+D2034	Boolean false
+D2035	Boolean false
+D2036	Boolean false
+D2037	null
+D2038	Boolean false
+D2039	Boolean false
+D204	Boolean false
+D2040	Boolean false
+D2041	Interval[DateTime 2020-02-28T23Z, DateTime 2020-02-28T23Z]
+D2042	Boolean false
+D2043	Interval[DateTime 2020-03-01T01Z, DateTime 2020-03-01T23Z]
+D2044	Boolean false
+D2045	Boolean false
+D2046	Boolean false
+D2047	Boolean false
+D2048	Interval(DateTime 2020-02-28T23Z, DateTime 2020-02-29T23Z)
+D2049	Interval[DateTime 2020-03-01T01Z, DateTime 2020-03-01T23Z)
+D205	Boolean false
+D2050	Boolean false
+D2051	Boolean false
+D2052	Boolean false
+D2053	Boolean false
+D2054	Boolean false
+D2055	Interval[DateTime 2020-02-29T23Z, DateTime 2020-03-01T00Z]
+D2056	Boolean false
+D2057	Boolean false
+D2058	Boolean false
+D2059	Interval[DateTime 2020-02-28T23Z, DateTime 2020-02-29T23Z)
+D206	null
+D2060	Boolean false
+D2061	Boolean false
+D2062	Interval[DateTime 2020-02-29T23Z, DateTime 2020-02-29T23Z]
+D2063	Boolean false
+D2064	Boolean false
+D2065	Boolean false
+D2066	Interval(DateTime 2020-02-28T23Z, DateTime 2020-02-29T23Z)
+D2067	null
+D2068	Boolean false
+D2069	Boolean false
+D207	Boolean true
+D2070	Boolean false
+D2071	null
+D2072	Boolean false
+D2073	Boolean false
+D2074	Boolean false
+D2075	Boolean false
+D2076	Interval[DateTime 2000-02-28T23Z, DateTime 2000-02-29T23Z)
+D2077	Boolean false
+D2078	Boolean false
+D2079	Boolean false
+D208	Boolean true
+D2080	Interval[DateTime 2000-03-01T00Z, DateTime 2000-03-01T23Z)
+D2081	Boolean false
+D2082	Boolean true
+D2083	Boolean true
+D2084	null
+D2085	Boolean false
+D2086	Boolean false
+D2087	Boolean false
+D2088	Interval(DateTime 2000-02-29T23Z, DateTime 2000-03-01T00Z]
+D2089	Boolean false
+D209	Boolean false
+D2090	Boolean false
+D2091	Boolean false
+D2092	Interval[DateTime 2000-02-28T23Z, DateTime 2000-02-29T23Z)
+D2093	Boolean false
+D2094	Interval(DateTime 2000-02-28T23Z, DateTime 2000-02-29T23Z]
+D2095	Boolean false
+D2096	Boolean true
+D2097	Boolean false
+D2098	Interval[DateTime 2000-02-28T23Z, DateTime 2000-02-28T23Z]
+D2099	Boolean false
+D21	Boolean false
+D210	Boolean true
+D2100	Boolean false
+D2101	Boolean false
+D2102	Interval(DateTime 2000-02-28T23Z, DateTime 2000-02-29T23Z]
+D2103	Boolean true
+D2104	null
+D2105	Boolean false
+D2106	Boolean true
+D2107	Boolean true
+D2108	Boolean true
+D2109	null
+D211	Boolean false
+D2110	Boolean false
+D2111	Boolean false
+D2112	null
+D2113	Interval(DateTime 2000-03-01T00Z, DateTime 2000-03-01T23Z]
+D2114	Boolean false
+D2115	Boolean false
+D2116	Boolean false
+D2117	Boolean false
+D2118	Boolean false
+D2119	null
+D212	Boolean true
+D2120	Boolean true
+D2121	Boolean true
+D2122	Boolean false
+D2123	null
+D2124	Boolean false
+D2125	Boolean false
+D2126	Boolean false
+D2127	Interval[DateTime 2019-02-28T23Z, DateTime 2019-02-28T23Z]
+D2128	Boolean false
+D2129	Boolean false
+D213	Interval[Integer 20, Integer 22)
+D2130	Boolean false
+D2131	Interval[DateTime 2019-02-28T23Z, DateTime 2019-02-28T23Z]
+D2132	Boolean false
+D2133	Boolean false
+D2134	Boolean false
+D2135	Interval[DateTime 2019-02-28T23Z, DateTime 2019-03-01T00Z]
+D2136	Boolean false
+D2137	Boolean true
+D2138	Boolean true
+D2139	null
+D214	Boolean false
+D2140	Boolean false
+D2141	Boolean true
+D2142	Boolean true
+D2143	null
+D2144	Boolean false
+D2145	Boolean true
+D2146	null
+D2147	Boolean false
+D2148	Boolean false
+D2149	Boolean false
+D215	Boolean false
+D2150	Interval[DateTime 2019-03-01T01Z, DateTime 2019-03-01T23Z)
+D2151	Boolean false
+D2152	Boolean false
+D2153	Boolean false
+D2154	Interval[DateTime 2019-03-01T00Z, DateTime 2019-03-01T23Z]
+D2155	Boolean false
+D2156	Boolean true
+D2157	Boolean false
+D2158	null
+D2159	Boolean false
+D216	Boolean true
+D2160	Boolean false
+D2161	Boolean false
+D2162	Interval[DateTime 2019-02-28T23Z, DateTime 2019-03-01T00Z]
+D2163	Boolean false
+D2164	Boolean false
+D2165	Boolean false
+D2166	Interval[DateTime 2019-02-28T23Z, DateTime 2019-02-28T23Z]
+D2167	Boolean false
+D2168	Boolean true
+D2169	Boolean true
+D217	Boolean false
+D2170	null
+D2171	Boolean false
+D2172	Boolean true
+D2173	Boolean true
+D2174	Interval(DateTime 2019-02-28T23Z, DateTime 2019-03-01T00Z]
+D2175	Boolean false
+D2176	Boolean false
+D2177	Boolean false
+D2178	Interval[DateTime 1900-02-28T23Z, DateTime 1900-02-28T23Z]
+D2179	Boolean false
+D218	Boolean true
+D2180	Boolean false
+D2181	Boolean false
+D2182	Interval[DateTime 1900-02-28T23Z, DateTime 1900-03-01T00Z]
+D2183	null
+D2184	Boolean true
+D2185	Boolean true
+D2186	Boolean false
+D2187	Boolean true
+D2188	Boolean false
+D2189	null
+D219	Boolean false
+D2190	null
+D2191	Boolean false
+D2192	Boolean false
+D2193	Boolean true
+D2194	Boolean true
+D2195	Boolean false
+D2196	null
+D2197	Boolean false
+D2198	Boolean false
+D2199	Interval[DateTime 1900-02-28T23Z, DateTime 1900-02-28T23Z]
+D22	Boolean false
+D220	Boolean true
+D2200	null
+D2201	Boolean true
+D2202	Boolean false
+D2203	Boolean true
+D2204	Boolean false
+D2205	Boolean false
+D2206	null
+D2207	Boolean true
+D2208	Boolean true
+D2209	null
+D221	null
+D2210	Boolean false
+D2211	Boolean false
+D2212	Boolean false
+D2213	Interval[DateTime 1900-03-01T23Z, DateTime 1900-03-01T23Z]
+D2214	Boolean false
+D2215	Boolean false
+D2216	Boolean false
+D2217	Interval[DateTime 1900-03-01T01Z, DateTime 1900-03-01T23Z]
+D2218	null
+D2219	Boolean true
+D222	Boolean true
+D2220	Boolean true
+D2221	Boolean false
+D2222	Interval(DateTime 1900-02-28T23Z, DateTime 1900-03-01T00Z]
+D2223	Boolean false
+D223	Boolean false
+D224	Boolean false
+D225	Boolean false
+D226	Boolean true
+D227	Boolean true
+D228	Boolean false
+D229	Boolean false
+D23	Boolean false
+D230	Boolean false
+D231	Boolean false
+D232	Boolean false
+D233	Boolean false
+D234	Boolean true
+D235	Boolean true
+D236	Boolean true
+D237	null
+D238	Boolean false
+D239	Boolean false
+D24	Boolean true
+D240	Boolean false
+D241	Boolean false
+D242	Boolean false
+D243	Boolean false
+D244	Boolean false
+D245	Boolean true
+D246	Interval[Integer 9, Integer 10]
+D247	Boolean true
+D248	Boolean false
+D249	Boolean true
+D25	Boolean true
+D250	Boolean false
+D251	Boolean false
+D252	Boolean false
+D253	Boolean false
+D254	Boolean true
+D255	Boolean true
+D256	Boolean true
+D257	Boolean false
+D258	Boolean false
+D259	null
+D26	Boolean true
+D260	Boolean false
+D261	Interval[Integer 21, Integer 21]
+D262	Boolean false
+D263	Boolean false
+D264	Interval[Integer 20, Integer 22]
+D265	Boolean false
+D266	Boolean false
+D267	Boolean false
+D268	null
+D269	Boolean false
+D27	Boolean true
+D270	Boolean false
+D271	Boolean false
+D272	Boolean false
+D273	Boolean false
+D274	Boolean false
+D275	Boolean true
+D276	Boolean false
+D277	Boolean false
+D278	Boolean false
+D279	Interval[Integer 9223372036854775789, Integer 9223372036854775789]
+D28	Boolean true
+D280	Boolean false
+D281	Interval[Integer 9223372036854775800, Integer 9223372036854775801)
+D282	Boolean false
+D283	Boolean false
+D284	Boolean false
+D285	Boolean true
+D286	Boolean true
+D287	Boolean false
+D288	Boolean true
+D289	Boolean false
+D29	Boolean true
+D290	Boolean true
+D291	Boolean false
+D292	Boolean true
+D293	Boolean true
+D294	Boolean true
+D295	Interval[Integer -9223372036854775790, Integer -9223372036854775789]
+D296	Boolean true
+D297	Boolean true
+D298	Boolean false
+D299	Boolean false
+D3	Boolean true
+D30	Boolean true
+D300	null
+D301	Boolean false
+D302	Boolean true
+D303	Boolean false
+D304	Boolean true
+D305	Boolean false
+D306	Boolean false
+D307	Boolean false
+D308	Boolean false
+D309	Boolean true
+D31	Boolean false
+D310	Boolean true
+D311	Boolean true
+D312	Boolean false
+D313	Boolean false
+D314	Boolean false
+D315	Boolean false
+D316	Boolean false
+D317	Interval[Decimal 20.0, Decimal 22.0)
+D318	Boolean false
+D319	Boolean false
+D32	Boolean true
+D320	Boolean false
+D321	Boolean false
+D322	Boolean false
+D323	Boolean false
+D324	Boolean false
+D325	Boolean false
+D326	Boolean false
+D327	Boolean false
+D328	Boolean false
+D329	Boolean false
+D33	null
+D330	Interval[Decimal 9.99999998, Decimal 10.0]
+D331	Boolean false
+D332	Boolean false
+D333	Boolean true
+D334	Boolean false
+D335	Boolean false
+D336	Boolean false
+D337	Boolean true
+D338	Boolean true
+D339	Boolean true
+D34	Boolean false
+D340	Boolean false
+D341	Boolean false
+D342	Boolean true
+D343	Boolean true
+D344	Boolean false
+D345	Boolean true
+D346	Boolean true
+D347	Boolean true
+D348	Boolean true
+D349	Interval(Decimal 8.0, Decimal 10.0]
+D35	Interval[Integer 20, Integer 22]
+D350	Boolean false
+D351	Boolean false
+D352	Boolean false
+D353	Boolean true
+D354	Boolean false
+D355	null
+D356	Boolean true
+D357	Boolean true
+D358	Boolean false
+D359	Boolean true
+D36	Boolean false
+D360	Boolean false
+D361	Boolean false
+D362	Boolean false
+D363	Boolean false
+D364	Boolean false
+D365	Boolean false
+D366	Boolean false
+D367	Boolean false
+D368	Boolean false
+D369	Boolean false
+D37	Boolean false
+D370	Interval[Decimal 20.0, Decimal 20.00000002)
+D371	Boolean false
+D372	Boolean false
+D373	null
+D374	Boolean true
+D375	Boolean true
+D376	Boolean false
+D377	Boolean false
+D378	Boolean false
+D379	Boolean false
+D38	Boolean true
+D380	Boolean true
+D381	Boolean false
+D382	Interval[Decimal 20.00000001, Decimal 22.0)
+D383	Boolean false
+D384	Boolean false
+D385	Boolean false
+D386	Boolean true
+D387	Boolean true
+D388	Boolean false
+D389	Boolean false
+D39	Boolean false
+D390	Boolean false
+D391	Boolean false
+D392	Boolean false
+D393	Boolean false
+D394	Boolean false
+D395	Boolean false
+D396	Interval(Decimal 8.0, Decimal 10.0]
+D397	Boolean false
+D398	Boolean false
+D399	Boolean true
+D4	Boolean true
+D40	Boolean true
+D400	Boolean true
+D401	Boolean false
+D402	Boolean false
+D403	Boolean false
+D404	Boolean false
+D405	Boolean false
+D406	Boolean false
+D407	Boolean true
+D408	Boolean false
+D409	Boolean false
+D41	Boolean true
+D410	Boolean false
+D411	Boolean true
+D412	Boolean false
+D413	Boolean false
+D414	Boolean false
+D415	Interval(Decimal 9.99999998, Decimal 9.99999999]
+D416	Boolean false
+D417	Boolean false
+D418	Boolean false
+D419	Boolean true
+D42	null
+D420	Boolean true
+D421	null
+D422	Boolean true
+D423	Boolean false
+D424	Boolean false
+D425	Boolean false
+D426	Boolean false
+D427	Boolean false
+D428	Boolean false
+D429	Boolean false
+D43	Boolean false
+D430	Boolean false
+D431	Boolean false
+D432	Boolean true
+D433	Boolean false
+D434	Boolean false
+D435	Boolean false
+D436	Boolean false
+D437	Boolean false
+D438	Boolean true
+D439	Boolean true
+D44	Boolean true
+D440	Boolean false
+D441	Boolean false
+D442	Boolean false
+D443	Boolean false
+D444	Boolean false
+D445	Boolean false
+D446	Boolean false
+D447	Boolean false
+D448	Boolean false
+D449	Boolean true
+D45	Boolean false
+D450	Boolean false
+D451	null
+D452	Boolean true
+D453	Boolean false
+D454	Boolean false
+D455	Boolean false
+D456	Boolean false
+D457	Boolean false
+D458	Boolean false
+D459	Boolean false
+D46	Boolean true
+D460	Boolean true
+D461	Boolean false
+D462	Boolean false
+D463	Boolean false
+D464	Boolean true
+D465	Boolean false
+D466	Boolean true
+D467	Boolean false
+D468	Boolean false
+D469	Boolean false
+D47	Interval[Integer 20, Integer 22)
+D470	Boolean true
+D471	Boolean true
+D472	Boolean false
+D473	Boolean false
+D474	Boolean false
+D475	Boolean false
+D476	Boolean false
+D477	Boolean false
+D478	Boolean false
+D479	Boolean false
+D48	Boolean false
+D480	Boolean false
+D481	null
+D482	Boolean true
+D483	Boolean false
+D484	Boolean false
+D485	Boolean false
+D486	Boolean false
+D487	Boolean true
+D488	Boolean false
+D489	Boolean false
+D49	Boolean false
+D490	Boolean false
+D491	Boolean true
+D492	Interval[Quantity 20 'mg', Quantity 20.2 'mg']
+D493	Boolean false
+D494	Boolean false
+D495	null
+D496	Boolean false
+D497	Boolean false
+D498	Boolean true
+D499	Boolean true
+D5	Boolean false
+D50	Boolean true
+D500	null
+D501	Boolean false
+D502	Boolean true
+D503	Boolean false
+D504	Boolean false
+D505	Boolean false
+D506	Boolean false
+D507	Boolean false
+D508	Boolean false
+D509	Boolean false
+D51	Boolean false
+D510	Boolean false
+D511	Boolean false
+D512	Boolean false
+D513	Boolean false
+D514	Boolean false
+D515	Interval[Quantity -1 'g', Quantity 0 'g']
+D516	Boolean true
+D517	null
+D518	Boolean false
+D519	Boolean true
+D52	Boolean true
+D520	Boolean false
+D521	Boolean false
+D522	Boolean false
+D523	Boolean true
+D524	null
+D525	Boolean false
+D526	Boolean true
+D527	Boolean false
+D528	Boolean false
+D529	Boolean false
+D53	Boolean true
+D530	Boolean false
+D531	Boolean false
+D532	Boolean false
+D533	Boolean false
+D534	Boolean false
+D535	Boolean true
+D536	null
+D537	Boolean false
+D538	Boolean true
+D539	Boolean false
+D54	Boolean true
+D540	null
+D541	Boolean true
+D542	Boolean false
+D543	null
+D544	Boolean false
+D545	Boolean false
+D546	Boolean false
+D547	Boolean false
+D548	Boolean false
+D549	Boolean false
+D55	Boolean false
+D550	Boolean true
+D551	Boolean true
+D552	Boolean true
+D553	null
+D554	Boolean true
+D555	Boolean true
+D556	Boolean false
+D557	null
+D558	Boolean false
+D559	Boolean false
+D56	Boolean false
+D560	Boolean false
+D561	Interval(Date 2020-03-10, Date 2020-03-11]
+D562	Boolean false
+D563	Boolean false
+D564	Boolean true
+D565	Boolean true
+D566	null
+D567	Boolean true
+D568	Boolean false
+D569	Boolean true
+D57	Boolean false
+D570	null
+D571	Boolean false
+D572	Boolean false
+D573	Boolean false
+D574	Interval[Date 2020-03-09, Date 2020-03-10]
+D575	Boolean false
+D576	Boolean false
+D577	Boolean false
+D578	Interval(Date 2020-03-10, Date 2020-03-12]
+D579	Boolean false
+D58	Boolean false
+D580	Boolean true
+D581	Boolean false
+D582	null
+D583	Boolean false
+D584	Boolean false
+D585	Boolean false
+D586	Interval(Date 2018, Date 2020]
+D587	Boolean true
+D588	Boolean true
+D589	Boolean true
+D59	Boolean false
+D590	null
+D591	Boolean false
+D592	Boolean false
+D593	Interval(Date 2020-03-09, Date 2020-03-11]
+D594	Boolean false
+D595	Boolean false
+D596	Boolean false
+D597	Interval(Date 2020-01, Date 2020-05]
+D598	Boolean false
+D599	Boolean false
+D6	Boolean true
+D60	Boolean false
+D600	Boolean false
+D601	Boolean false
+D602	null
+D603	Boolean false
+D604	Boolean true
+D605	Boolean false
+D606	Boolean true
+D607	null
+D608	Boolean false
+D609	Boolean false
+D61	Boolean true
+D610	Boolean false
+D611	Boolean false
+D612	Boolean false
+D613	Boolean false
+D614	Boolean true
+D615	Boolean false
+D616	Boolean true
+D617	Interval[Date 2020-03-18, Date 2020-03-20)
+D618	Boolean false
+D619	Boolean false
+D62	Boolean true
+D620	Boolean false
+D621	Interval[Date 2020-03-08, Date 2020-03-10]
+D622	Boolean false
+D623	Boolean false
+D624	Boolean false
+D625	Boolean true
+D626	null
+D627	Boolean false
+D628	null
+D629	Boolean false
+D63	Boolean false
+D630	Boolean true
+D631	Boolean true
+D632	Boolean false
+D633	Boolean true
+D634	Boolean false
+D635	Boolean false
+D636	Boolean false
+D637	Interval[Date 2020-03-19, Date 2020-03-20)
+D638	Boolean false
+D639	Boolean false
+D64	Boolean false
+D640	Boolean false
+D641	Boolean true
+D642	null
+D643	Boolean true
+D644	Boolean false
+D645	Boolean true
+D646	null
+D647	Boolean false
+D648	Boolean false
+D649	Boolean false
+D65	Boolean true
+D650	Boolean false
+D651	Interval[Date 2020-03-08, Date 2020-03-09]
+D652	Boolean false
+D653	Boolean false
+D654	Boolean true
+D655	Boolean true
+D656	null
+D657	Boolean false
+D658	Boolean true
+D659	Boolean true
+D66	Boolean false
+D660	null
+D661	Boolean false
+D662	Boolean false
+D663	Boolean false
+D664	Boolean false
+D665	Interval[Date 2020-03-09, Date 2020-03-09]
+D666	Boolean true
+D667	Boolean true
+D668	Boolean true
+D669	null
+D67	Boolean true
+D670	Boolean false
+D671	Boolean false
+D672	Interval(Date 2020-01, Date 2020-03)
+D673	Boolean false
+D674	Boolean false
+D675	Boolean false
+D676	Interval(Date 2020, Date 2022]
+D677	Boolean false
+D678	Boolean false
+D679	Boolean false
+D68	Boolean false
+D680	Boolean false
+D681	Boolean false
+D682	Boolean false
+D683	Boolean false
+D684	null
+D685	Boolean false
+D686	Boolean true
+D687	Boolean true
+D688	null
+D689	Boolean false
+D69	Boolean true
+D690	Boolean false
+D691	Boolean false
+D692	Interval[Date 2020-03-20, Date 2020-03-21]
+D693	Boolean false
+D694	Boolean true
+D695	Boolean false
+D696	null
+D697	Boolean false
+D698	Boolean true
+D699	Boolean true
+D7	Boolean false
+D70	Boolean true
+D700	null
+D701	Boolean false
+D702	Boolean false
+D703	Boolean true
+D704	null
+D705	Boolean true
+D706	Boolean false
+D707	Boolean true
+D708	null
+D709	Boolean false
+D71	Boolean true
+D710	Boolean false
+D711	Boolean false
+D712	Boolean false
+D713	Interval[Date 2020-01, Date 2020-02]
+D714	Boolean false
+D715	Boolean false
+D716	Boolean true
+D717	null
+D718	Boolean false
+D719	Boolean false
+D72	Boolean true
+D720	Boolean false
+D721	Interval[Date 2020-03-20, Date 2020-03-22]
+D722	Boolean true
+D723	Boolean false
+D724	Boolean false
+D725	null
+D726	Boolean false
+D727	Boolean false
+D728	Boolean false
+D729	Boolean false
+D73	Interval[Integer 20, Integer 20]
+D730	Boolean false
+D731	Boolean false
+D732	Boolean false
+D733	Boolean true
+D734	null
+D735	Boolean false
+D736	Boolean false
+D737	Boolean false
+D738	Boolean true
+D739	null
+D74	Boolean false
+D740	Boolean true
+D741	Boolean true
+D742	null
+D743	Boolean false
+D744	Boolean false
+D745	Interval[Date 2020-03-20, Date 2020-03-20]
+D746	Boolean true
+D747	Boolean true
+D748	Boolean false
+D749	null
+D75	Boolean false
+D750	Boolean false
+D751	Boolean false
+D752	Boolean false
+D753	null
+D754	Boolean false
+D755	Boolean true
+D756	null
+D757	Boolean false
+D758	Boolean false
+D759	Boolean false
+D76	Boolean false
+D760	Interval(Date 2020, Date 2022)
+D761	Boolean false
+D762	Boolean false
+D763	Boolean false
+D764	null
+D765	Boolean true
+D766	Boolean true
+D767	Boolean false
+D768	Boolean false
+D769	Interval[Date 2020-03-18, Date 2020-03-20]
+D77	Boolean true
+D770	Boolean false
+D771	Boolean false
+D772	Boolean true
+D773	null
+D774	Boolean false
+D775	Boolean false
+D776	Boolean false
+D777	Boolean false
+D778	Boolean false
+D779	Interval[Time 05:00, Time 05:00]
+D78	Boolean true
+D780	Boolean false
+D781	Boolean false
+D782	Boolean true
+D783	null
+D784	Boolean false
+D785	null
+D786	Boolean false
+D787	Boolean false
+D788	Boolean false
+D789	Boolean true
+D79	Boolean true
+D790	Boolean true
+D791	null
+D792	Boolean false
+D793	Boolean true
+D794	null
+D795	Boolean false
+D796	Boolean false
+D797	Boolean true
+D798	Interval[Time 03, Time 06]
+D799	Boolean false
+D8	Boolean true
+D80	null
+D800	Boolean true
+D801	Boolean false
+D802	Boolean false
+D803	null
+D804	Boolean false
+D805	Boolean false
+D806	Boolean false
+D807	Interval[Time 06, Time 07]
+D808	Boolean false
+D809	Boolean false
+D81	Boolean false
+D810	Boolean false
+D811	Interval[Time 05:00:00, Time 05:00:01]
+D812	Boolean false
+D813	Boolean true
+D814	Boolean false
+D815	Interval[Time 10, Time 10]
+D816	Boolean false
+D817	Boolean false
+D818	Boolean false
+D819	Interval[Time 09:00:00.000, Time 09:00:00.000]
+D82	Boolean false
+D820	Boolean false
+D821	Boolean false
+D822	Boolean true
+D823	Interval[Time 04:59:59.999, Time 05:00:00.000]
+D824	Boolean false
+D825	null
+D826	Boolean false
+D827	null
+D828	Boolean false
+D829	Boolean false
+D83	Boolean false
+D830	Boolean false
+D831	Interval[Time 08:59:59.998, Time 09:00:00.000]
+D832	Boolean false
+D833	Boolean false
+D834	Boolean true
+D835	null
+D836	null
+D837	Boolean false
+D838	Boolean false
+D839	Boolean false
+D84	Boolean true
+D840	Boolean true
+D841	Boolean false
+D842	null
+D843	Boolean false
+D844	Boolean false
+D845	null
+D846	Boolean false
+D847	Boolean false
+D848	Boolean false
+D849	Boolean false
+D85	Boolean false
+D850	Interval[Time 09, Time 09]
+D851	Boolean true
+D852	Boolean true
+D853	null
+D854	Boolean true
+D855	Boolean false
+D856	Boolean false
+D857	Interval[Time 05:00, Time 05:02]
+D858	Boolean true
+D859	Boolean true
+D86	Boolean false
+D860	Boolean false
+D861	Boolean true
+D862	Boolean true
+D863	Boolean true
+D864	null
+D865	Boolean false
+D866	Boolean false
+D867	Boolean false
+D868	Boolean false
+D869	Interval(Time 04:59:58, Time 05:00:00]
+D87	Boolean true
+D870	Boolean false
+D871	Boolean true
+D872	Boolean false
+D873	Interval[Time 04:59:59.999, Time 04:59:59.999]
+D874	Boolean false
+D875	Boolean false
+D876	Boolean true
+D877	null
+D878	Boolean false
+D879	Boolean false
+D88	Boolean true
+D880	Boolean true
+D881	Interval[Time 03, Time 04]
+D882	Boolean false
+D883	null
+D884	null
+D885	null
+D886	Boolean false
+D887	Boolean true
+D888	Boolean true
+D889	Boolean true
+D89	Boolean false
+D890	Boolean false
+D891	Boolean false
+D892	Boolean false
+D893	Interval[Time 04, Time 05]
+D894	Boolean false
+D895	Boolean true
+D896	Boolean false
+D897	null
+D898	Boolean false
+D899	Boolean false
+D9	Boolean false
+D90	Boolean false
+D900	Boolean false
+D901	Boolean false
+D902	Boolean false
+D903	Interval[Time 04:59:59, Time 05:00:01]
+D904	Boolean true
+D905	Boolean false
+D906	Boolean true
+D907	Boolean true
+D908	null
+D909	Boolean false
+D91	Interval[Integer 20, Integer 20]
+D910	Boolean true
+D911	Boolean false
+D912	Boolean false
+D913	Boolean true
+D914	Boolean true
+D915	Boolean false
+D916	null
+D917	Boolean false
+D918	Boolean false
+D919	Boolean false
+D92	Boolean false
+D920	Interval[Time 09:00:00.000, Time 09:00:00.001]
+D921	Boolean false
+D922	Boolean true
+D923	Boolean false
+D924	Boolean false
+D925	null
+D926	Boolean true
+D927	Boolean false
+D928	Boolean true
+D929	Boolean true
+D93	Boolean false
+D930	Boolean false
+D931	Boolean false
+D932	Boolean false
+D933	Boolean false
+D934	Boolean true
+D935	Boolean false
+D936	Boolean false
+D937	Boolean false
+D938	Boolean false
+D939	Boolean true
+D94	Boolean false
+D940	Boolean false
+D941	Boolean true
+D942	Boolean true
+D943	Boolean true
+D944	Boolean false
+D945	Boolean false
+D946	Boolean false
+D947	Boolean false
+D948	Boolean false
+D949	Boolean false
+D95	Boolean false
+D950	Boolean false
+D951	Boolean false
+D952	Boolean false
+D953	Boolean false
+D954	Boolean true
+D955	Boolean false
+D956	Boolean true
+D957	Boolean true
+D958	Boolean true
+D959	Boolean false
+D96	Boolean false
+D960	Boolean false
+D961	Boolean false
+D962	Boolean false
+D963	Boolean false
+D964	Boolean false
+D965	Boolean true
+D966	Boolean false
+D967	Boolean true
+D968	null
+D969	Boolean true
+D97	Boolean true
+D970	Boolean true
+D971	Boolean false
+D972	Boolean true
+D973	Boolean false
+D974	null
+D975	Boolean false
+D976	Boolean false
+D977	Boolean false
+D978	Boolean false
+D979	Boolean true
+D98	Boolean false
+D980	Boolean false
+D981	Boolean false
+D982	Boolean false
+D983	Boolean false
+D984	Boolean true
+D985	Boolean false
+D986	Boolean false
+D987	Boolean false
+D988	Boolean false
+D989	Boolean false
+D99	Boolean false
+D990	Boolean false
+D991	Boolean true
+D992	Boolean true
+D993	Boolean true
+D994	Boolean false
+D995	Boolean false
+D996	Boolean false
+D997	Boolean false
+D998	Boolean false
+D999	Boolean false
