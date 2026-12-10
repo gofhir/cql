@@ -139,9 +139,9 @@ D1120	null
 D1121	null
 D1122	error: CQL semantic error: error: in D1122: System.DateTime is not something a value can be in
 D1123	null
-D1124	null
+D1124	Boolean false
 D1125	null
-D1126	null
+D1126	Boolean false
 D1127	null
 D1128	error: CQL semantic error: error: in D1128: System.DateTime is not something a value can be in
 D1129	Boolean false
@@ -186,8 +186,8 @@ D1163	error: CQL evaluation error: temporal values are specified to different pr
 D1164	error: CQL evaluation error: temporal values are specified to different precisions
 D1165	null
 D1166	null
-D1167	error: CQL evaluation error: temporal values are specified to different precisions
-D1168	error: CQL evaluation error: temporal values are specified to different precisions
+D1167	null
+D1168	null
 D1169	Boolean true
 D117	List[null]
 D1170	Boolean true
@@ -595,7 +595,7 @@ D286	Boolean false
 D287	Boolean false
 D288	Boolean false
 D289	Boolean false
-D29	null
+D29	Boolean false
 D290	Boolean false
 D291	Boolean false
 D292	Boolean false
@@ -618,7 +618,7 @@ D306	Boolean false
 D307	Boolean false
 D308	Boolean false
 D309	Boolean true
-D31	null
+D31	Boolean false
 D310	Boolean true
 D311	null
 D312	null
@@ -1073,7 +1073,7 @@ D716	null
 D717	Boolean true
 D718	Boolean true
 D719	Boolean true
-D72	error: CQL evaluation error: temporal values are specified to different precisions
+D72	null
 D720	Boolean true
 D721	Boolean true
 D722	Boolean true
@@ -1084,7 +1084,7 @@ D726	null
 D727	null
 D728	null
 D729	null
-D73	error: CQL evaluation error: temporal values are specified to different precisions
+D73	null
 D730	null
 D731	null
 D732	null
@@ -1292,11 +1292,11 @@ D913	null
 D914	null
 D915	null
 D916	null
-D917	error: CQL evaluation error: temporal values are specified to different precisions
-D918	error: CQL evaluation error: temporal values are specified to different precisions
-D919	error: CQL evaluation error: temporal values are specified to different precisions
+D917	null
+D918	null
+D919	null
 D92	Integer 0
-D920	error: CQL evaluation error: temporal values are specified to different precisions
+D920	null
 D921	Integer 0
 D922	Integer 0
 D923	Integer 0

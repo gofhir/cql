@@ -227,6 +227,18 @@ func stepOrStay(stepped fptypes.Value, err error, original fptypes.Value) (fptyp
 }
 
 // IntervalExcept returns a minus b for intervals.
+//
+// CQL 1.5.3, Appendix B, Except (https://cql.hl7.org/N1A/09-b-cqlreference.html):
+// "if the second argument is properly contained within the first and does not
+// start or end it, this operator returns null". Whether b covers a, or an end of
+// it, is decided by the starting and ending points of both, as Includes does
+// (plan 031): `Interval(4, 9] except Interval[5, 9]` leaves nothing and is null,
+// where the bounds as written made it the empty interval (4, 4].
+//
+// What is left starts where b ends, or ends where b starts, and keeps b's
+// bound: an open end of b is itself part of what is left, so
+// `Interval[1, 9] except Interval[1, 8)` is [8, 9], and a closed one is the
+// successor of it, so `Interval[1, 9] except Interval[1, 8]` is [9, 9].
 func IntervalExcept(a, b cqltypes.Interval) (fptypes.Value, error) {
 	overlap, err := a.Overlaps(b)
 	if err != nil {
@@ -241,6 +253,9 @@ func IntervalExcept(a, b cqltypes.Interval) (fptypes.Value, error) {
 	// If b fully includes a, return null
 	included, err := b.Includes(a)
 	if err != nil {
+		if cqltypes.UndecidableComparison(err) {
+			return nil, nil
+		}
 		return nil, err
 	}
 	if included {
@@ -248,36 +263,63 @@ func IntervalExcept(a, b cqltypes.Interval) (fptypes.Value, error) {
 	}
 	// If b overlaps the low end of a, return the upper portion
 	if a.Low != nil && b.Low != nil {
-		cmpLow, err := compareVals(b.Low, a.Low)
+		pb, pa := cqltypes.StartPoints(b, a)
+		cmpLow, err := compareVals(pb, pa)
 		if err != nil {
+			if cqltypes.UndecidableComparison(err) {
+				return nil, nil
+			}
 			return nil, err
 		}
 		if cmpLow <= 0 && b.High != nil {
-			// b covers the low end → result starts after b.High
-			newLow, isClosed := intervalSuccessor(b.High)
-			if !isClosed {
-				return cqltypes.NewInterval(newLow, a.High, !b.HighClosed, a.HighClosed), nil
-			}
-			return cqltypes.NewInterval(newLow, a.High, true, a.HighClosed), nil
+			// b covers the low end → result starts where b ends
+			newLow, lowClosed := lowAfter(b)
+			return cqltypes.NewInterval(newLow, a.High, lowClosed, a.HighClosed), nil
 		}
 	}
 	// If b overlaps the high end of a, return the lower portion
 	if a.High != nil && b.High != nil {
-		cmpHigh, err := compareVals(b.High, a.High)
+		pb, pa := cqltypes.EndPoints(b, a)
+		cmpHigh, err := compareVals(pb, pa)
 		if err != nil {
+			if cqltypes.UndecidableComparison(err) {
+				return nil, nil
+			}
 			return nil, err
 		}
 		if cmpHigh >= 0 && b.Low != nil {
-			// b covers the high end → result ends before b.Low
-			newHigh, isClosed := intervalPredecessor(b.Low)
-			if !isClosed {
-				return cqltypes.NewInterval(a.Low, newHigh, a.LowClosed, !b.LowClosed), nil
-			}
-			return cqltypes.NewInterval(a.Low, newHigh, a.LowClosed, true), nil
+			// b covers the high end → result ends where b starts
+			newHigh, highClosed := highBefore(b)
+			return cqltypes.NewInterval(a.Low, newHigh, a.LowClosed, highClosed), nil
 		}
 	}
 	// b is entirely inside a — would split a into two disjoint intervals, which is null in CQL
 	return nil, nil
+}
+
+// lowAfter is the low bound of what is left of an interval whose low end b
+// covers: the high bound of b where that is open, which b does not cover, and
+// otherwise the successor of it. Where there is none, a type with no successor
+// or the limit of its type, the bound stays and is open.
+func lowAfter(b cqltypes.Interval) (fptypes.Value, bool) {
+	if !b.HighClosed {
+		return b.High, true
+	}
+	if next, ok := intervalSuccessor(b.High); ok {
+		return next, true
+	}
+	return b.High, false
+}
+
+// highBefore is lowAfter for the high end of what is left.
+func highBefore(b cqltypes.Interval) (fptypes.Value, bool) {
+	if !b.LowClosed {
+		return b.Low, true
+	}
+	if prev, ok := intervalPredecessor(b.Low); ok {
+		return prev, true
+	}
+	return b.Low, false
 }
 
 // IntervalBefore checks if interval a ends before interval b starts.

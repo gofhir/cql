@@ -202,16 +202,122 @@ func (i Interval) Contains(point fptypes.Value) (bool, error) {
 }
 
 // Includes checks if this interval includes another interval entirely.
+//
+// CQL 1.5.3, Appendix B, Includes (https://cql.hl7.org/N1A/09-b-cqlreference.html):
+// "if the starting point of the first interval is less than or equal to the
+// starting point of the second interval, and the ending point of the first
+// interval is greater than or equal to the ending point of the second interval.
+// [...] This operator uses the semantics described in the Start and End
+// operators to determine interval boundaries". So it compares the starting
+// points and the ending points, not the bounds as they are written: the
+// successor of an open low bound and the predecessor of an open high one. The
+// written comparison answered false for `Interval(4, 9] included in Interval[5, 9]`
+// (plan 031).
+//
+// The two comparisons are the two arguments of And (CQL 1.5.3, And): one that
+// cannot be decided next to one that is false is false, and next to true it is
+// the undecidable error the caller turns into null.
+//
+// A null bound keeps its rule: it is included only by a null bound. Where the
+// successor or the predecessor of a bound does not exist, at the limit of its
+// type, Start and End fail by an earlier decision and the bounds are compared as
+// written, which is a known non-conformance (CQL 1.5.3, Successor: "If the
+// argument is already the maximum value for the type, a null is returned").
 func (i Interval) Includes(other Interval) (bool, error) {
-	lowOk, err := i.containsBound(other.Low, other.LowClosed, true)
+	lowOk, lowErr := i.includesLow(other)
+	if lowErr != nil && !UndecidableComparison(lowErr) {
+		return false, lowErr
+	}
+	highOk, highErr := i.includesHigh(other)
+	return AndOfComparisons(lowOk, lowErr, highOk, highErr)
+}
+
+// AndOfComparisons is the And of two comparisons, each of which is true, false
+// or an error that says it cannot be decided (UndecidableComparison): false if
+// either is false, whatever the other is, and otherwise that error if either is
+// one. An error that is not an undecidable comparison is the caller's to
+// return before asking this, and is returned here if it is left.
+func AndOfComparisons(first bool, firstErr error, second bool, secondErr error) (bool, error) {
+	for _, err := range []error{firstErr, secondErr} {
+		if err != nil && !UndecidableComparison(err) {
+			return false, err
+		}
+	}
+	if firstErr == nil && !first || secondErr == nil && !second {
+		return false, nil
+	}
+	if firstErr != nil {
+		return false, firstErr
+	}
+	if secondErr != nil {
+		return false, secondErr
+	}
+	return true, nil
+}
+
+// StartPoints are the points two intervals' starting points are compared at:
+// the successor of an open low bound, and the bound itself where it is closed
+// or has no successor. Where either step fails, at the limit of its type, both
+// are the bounds as written, so that a comparison of them is the one made before
+// the starting point was read (see Includes).
+func StartPoints(a, b Interval) (first, second fptypes.Value) {
+	sa, errA := a.Start()
+	sb, errB := b.Start()
+	if errA != nil || errB != nil {
+		return a.Low, b.Low
+	}
+	return sa, sb
+}
+
+// EndPoints is StartPoints for the ending points: the predecessor of an open
+// high bound.
+func EndPoints(a, b Interval) (first, second fptypes.Value) {
+	ea, errA := a.End()
+	eb, errB := b.End()
+	if errA != nil || errB != nil {
+		return a.High, b.High
+	}
+	return ea, eb
+}
+
+// includesLow is whether the starting point of i is at or before that of other.
+func (i Interval) includesLow(other Interval) (bool, error) {
+	if other.Low == nil || i.Low == nil {
+		return other.Low != nil || i.Low == nil, nil
+	}
+	if _, ok := other.Low.(fptypes.Comparable); !ok {
+		return false, fmt.Errorf("cannot compare %s", other.Low.Type())
+	}
+	sa, errA := i.Start()
+	sb, errB := other.Start()
+	if errA != nil || errB != nil {
+		return i.containsBound(other.Low, other.LowClosed, true)
+	}
+	cmp, err := CompareTemporal(sa, sb)
 	if err != nil {
 		return false, err
 	}
-	highOk, err := i.containsBound(other.High, other.HighClosed, false)
+	return cmp <= 0, nil
+}
+
+// includesHigh is whether the ending point of other is at or before that of i.
+func (i Interval) includesHigh(other Interval) (bool, error) {
+	if other.High == nil || i.High == nil {
+		return other.High != nil || i.High == nil, nil
+	}
+	if _, ok := other.High.(fptypes.Comparable); !ok {
+		return false, fmt.Errorf("cannot compare %s", other.High.Type())
+	}
+	ea, errA := i.End()
+	eb, errB := other.End()
+	if errA != nil || errB != nil {
+		return i.containsBound(other.High, other.HighClosed, false)
+	}
+	cmp, err := CompareTemporal(eb, ea)
 	if err != nil {
 		return false, err
 	}
-	return lowOk && highOk, nil
+	return cmp <= 0, nil
 }
 
 // Overlaps checks if two intervals share any points.
