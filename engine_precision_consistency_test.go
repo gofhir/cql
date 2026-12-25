@@ -25,22 +25,25 @@ func evalOrFail(t *testing.T, expression string) fptypes.Value {
 func TestPrecisionUncertainty_ConsistentAcrossOperators(t *testing.T) {
 	expressions := []string{
 		// Ordering, through types.CompareTemporal
-		"@2017-09-01T00:00:00 < @2017-09-01T00:00:00.000",
-		"@2017-09-01T00:00:00 > @2017-09-01T00:00:00.000",
-		"@2017-09-01T00:00:00 <= @2017-09-01T00:00:00.000",
+		// The minute against the millisecond: the second and the millisecond are
+		// one precision (plan 032), so a pair of those two is decided and is
+		// held in engine_millis_test.go.
+		"@2017-09-01T00:00 < @2017-09-01T00:00:00.000",
+		"@2017-09-01T00:00 > @2017-09-01T00:00:00.000",
+		"@2017-09-01T00:00 <= @2017-09-01T00:00:00.000",
 		// Equality, which has no error channel of its own
-		"@2017-09-01T00:00:00 = @2017-09-01T00:00:00.000",
-		"@2017-09-01T00:00:00 != @2017-09-01T00:00:00.000",
+		"@2017-09-01T00:00 = @2017-09-01T00:00:00.000",
+		"@2017-09-01T00:00 != @2017-09-01T00:00:00.000",
 		// Timing operators, through temporalCompareSet
-		"@T15:59:59 before @T15:59:59.999",
-		"@T15:59:59 after @T15:59:59.999",
-		"@T15:59:59 same as @T15:59:59.999",
-		"@T15:59:59 same or before @T15:59:59.999",
-		"@T15:59:59 same or after @T15:59:59.999",
+		"@T15:59 before @T15:59:00.999",
+		"@T15:59 after @T15:59:00.999",
+		"@T15:59 same as @T15:59:00.999",
+		"@T15:59 same or before @T15:59:00.999",
+		"@T15:59 same or after @T15:59:00.999",
 		// A date against a datetime is the same question at a coarser level
 		"@2020-01-01 same as @2020-01-01T10:00:00",
 		// Interval membership, through the interval helpers
-		"Interval[@T15:59:59.999, @T20:00:00.000] properly includes @T15:59:59",
+		"Interval[@T15:59:00.999, @T20:00:00.000] properly includes @T15:59",
 	}
 
 	for _, expression := range expressions {

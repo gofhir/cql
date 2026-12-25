@@ -19,7 +19,6 @@ define D20: month from DateTime(2012) // DateTimeComponentFromMonthIsNull
 define D23: Interval[1, 10] ends Interval[null, null] // TestMaxIntervalEndsFalse
 define D24: 5 in Interval[null, null] // TestIntegerInMaxIntervalTrue
 define D25: 5 in Interval(null, null) // TestIntegerInUnknownIntervalNull
-define D26: Interval(null, 5] meets after Interval[11, null) // TestMeetsAfterNull
 define D27: Interval[null, null] overlaps Interval[1, 10] // TestMaxIntervalOverlapsTrue
 define D28: Interval[null, null] overlaps before Interval[1, 10] // TestMaxIntervalOverlapsBeforeTrue
 define D29: Interval[null, null] overlaps after Interval[1, 10] // TestMaxIntervalOverlapsAfterTrue

@@ -91,11 +91,16 @@ mutations = [
      (RANGE, NULLED + "\tif err != nil {\n\t\treturn nil, err\n\t}\n", NULLED + "\tif err != nil {\n\t\treturn nil, nil\n\t}\n"),
      EDGE, "evaluated; want an error"),
     ("a type without a successor read as one at the edge",
-     ("funcs/interval.go", "\t\tif cqltypes.HasSuccessor(aHigh) {\n\t\t\treturn false\n\t\t}\n", "\t\treturn false\n"), EDGE,
-     "meets before Interval['a', 'a'] = false, want true"),
+     ("funcs/interval.go", "\tif cqltypes.HasSuccessor(y) {\n\t\tvar err error", "\tif true {\n\t\tvar err error"), EDGE,
+     "meets before Interval['a', 'a']"),
     ("meets read by equality at the edge",
-     ("funcs/interval.go", "\t\tif cqltypes.HasSuccessor(aHigh) {\n\t\t\treturn false\n\t\t}\n", ""), EDGE,
-     "meets before Interval[@T23:59:59.999, @T23:59:59.999] = true, want false"),
+     ("funcs/interval.go", "\t\tif y, err = pointOrUnknown(step(y)); err != nil || y == nil {\n\t\t\treturn nil, err\n\t\t}\n",
+      "\t\tstepped, serr := pointOrUnknown(step(y))\n\t\t_ = err\n\t\tif serr != nil {\n\t\t\treturn nil, serr\n\t\t}\n\t\tif stepped != nil {\n\t\t\ty = stepped\n\t\t}\n"), EDGE,
+     "meets after Interval[@T23:59:59.999, @T23:59:59.999] = true, want null"),
+    # The edge branch of intervalEndMeetsStart, which union and collapse still
+    # use, has no mutation: both ask for an overlap first, and an end at the
+    # last value of a type overlaps any start after it can have, so the branch
+    # is not reached and a mutation of it is equivalent (plan 032).
     # Exp, Ln and the division (decision B).
     ("Exp past the largest Decimal kept",
      (MATH, EXP_RANGE, ""), EDGE, "Exp(100) = "),

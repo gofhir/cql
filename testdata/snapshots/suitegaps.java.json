@@ -1,6 +1,6 @@
 {
   "library" : "corpus suitegaps.cql",
-  "sourceSha256" : "c81e224ee41b8ce1143eedaaab07cb2146b01243867ef41db8d2f802f9585418",
+  "sourceSha256" : "8cd1b90f99452a117e6be405f8157df85bfcb6cd1f0b0725406c5faa29bbe02f",
   "engine" : "5.8.0",
   "evaluationDateTime" : "2026-01-01T00:00:00-03:00",
   "results" : {
@@ -53,10 +53,6 @@
       "value" : false
     },
     "D25" : {
-      "type" : "Boolean",
-      "value" : false
-    },
-    "D26" : {
       "type" : "Boolean",
       "value" : false
     },

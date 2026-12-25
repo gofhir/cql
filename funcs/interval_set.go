@@ -143,26 +143,17 @@ func IntervalProperlyIncludedIn(a, b cqltypes.Interval) (fptypes.Value, error) {
 	return IntervalProperlyIncludes(b, a)
 }
 
-// IntervalMeetsBefore checks if interval a ends exactly at the start of b.
+// IntervalMeetsBefore checks if interval a ends exactly where b starts: the
+// ending point of a is equal to the predecessor of the starting point of b
+// (CQL 1.5.3, Appendix B, Meets, https://cql.hl7.org/N1A/09-b-cqlreference.html#meets).
 func IntervalMeetsBefore(a, b cqltypes.Interval) (fptypes.Value, error) {
-	if a.High == nil || b.Low == nil {
-		return nil, nil
-	}
-	return fptypes.NewBoolean(intervalEndMeetsStart(a.High, a.HighClosed, b.Low, b.LowClosed)), nil
+	return intervalMeetsPoints(a, b, false)
 }
 
-// IntervalMeetsAfter checks if interval a starts exactly at the end of b.
-// "a meets after b" means a starts immediately after b ends.
+// IntervalMeetsAfter checks if interval a starts exactly where b ends: the
+// starting point of a is equal to the successor of the ending point of b.
 func IntervalMeetsAfter(a, b cqltypes.Interval) (fptypes.Value, error) {
-	// If a.High and b.Low are both known and a.High < b.Low, intervals are clearly separated
-	// in the wrong direction for "a meets after b" → false
-	if a.High != nil && b.Low != nil {
-		cmp, err := compareVals(a.High, b.Low)
-		if err == nil && cmp < 0 {
-			return fptypes.NewBoolean(false), nil
-		}
-	}
-	return IntervalMeetsBefore(b, a)
+	return intervalMeetsPoints(b, a, true)
 }
 
 // expandGetStep extracts the step amount and unit from a per value (Quantity or

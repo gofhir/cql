@@ -68,7 +68,7 @@ var snapshotAreas = []struct {
 	{"decimalliterals", 60, true},
 	// The cql-tests cases this engine fails, as the suite writes them: the
 	// knownFailures of conformance/known_failures_test.go (plan 012).
-	{"suitegaps", 38, true},
+	{"suitegaps", 37, true},
 	// Written by hand: the edges of docs/plans/013-null-donde-va-null.md, where
 	// a step or a division cannot be represented; and apart, Exp and Ln, which
 	// a float computes.
@@ -137,6 +137,12 @@ var snapshotAreas = []struct {
 	// written; and the same at +05:30.
 	{"openbounds", 2223, true},
 	{"openboundsoffset", 848, true},
+	// Written from the rows of the hand tests (engine_millis_test.go, held to the
+	// corpus by TestMillisRowsAreInTheArea): the cases of
+	// docs/plans/032-seconds-against-milliseconds.md, where seconds and
+	// milliseconds are one precision, a Decimal, in the comparisons without a
+	// precision stated, and an absent millisecond is .0.
+	{"millis", 1070, true},
 }
 
 // TestAnswersMatchTheSnapshots holds this engine to the answers it gave over

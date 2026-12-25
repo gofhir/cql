@@ -34,19 +34,67 @@ func mustDateTime(t *testing.T, s string) fptypes.Value {
 	return v
 }
 
-// TestCompareTemporal_MillisecondIsItsOwnPrecision covers the one rule CQL does not
-// share with FHIRPath. fptypes compares seconds and milliseconds as a single decimal
-// precision, which makes @T15:59:59 sort below @T15:59:59.999; CQL treats them as
-// different precisions, so the comparison is unknown and the operator yields null.
-func TestCompareTemporal_MillisecondIsItsOwnPrecision(t *testing.T) {
+// TestCompareTemporal_SecondsAndMillisecondsAreOneDecimal covers the rule CQL 1.5.3
+// states and fptypes shares: "Date and time comparisons are performed by comparing
+// the values at each precision, beginning with years, and proceeding to the finest
+// precision specified in either input, with seconds and milliseconds treated as a
+// single precision using a Decimal" (Author's Guide, "Comparing Dates and Times",
+// https://cql.hl7.org/N1A/02-authorsguide.html), and, of a DateTime and a Time,
+// "when milliseconds are null, they are combined as .0" (Appendix B,
+// https://cql.hl7.org/N1A/09-b-cqlreference.html). So @T15:59:59 is equal to
+// @T15:59:59.000 and before @T15:59:59.999: the comparison is decided, not unknown
+// (plan 032).
+func TestCompareTemporal_SecondsAndMillisecondsAreOneDecimal(t *testing.T) {
+	cases := []struct {
+		name string
+		a, b fptypes.Value
+		want int
+	}{
+		{"time, second against the same millisecond", mustTime(t, "15:59:59"), mustTime(t, "15:59:59.000"), 0},
+		{"time, the other way round", mustTime(t, "15:59:59.000"), mustTime(t, "15:59:59"), 0},
+		{"time, second before a later millisecond", mustTime(t, "15:59:59"), mustTime(t, "15:59:59.999"), -1},
+		{"time, a later millisecond after the second", mustTime(t, "15:59:59.999"), mustTime(t, "15:59:59"), 1},
+		{"datetime, second against the same millisecond",
+			mustDateTime(t, "2017-09-01T00:00:00"), mustDateTime(t, "2017-09-01T00:00:00.000"), 0},
+		{"datetime, second before a later millisecond",
+			mustDateTime(t, "2017-09-01T00:00:00"), mustDateTime(t, "2017-09-01T00:00:00.500"), -1},
+		{"datetime with offsets, the same instant",
+			mustDateTime(t, "2017-09-01T00:00:00-03:00"), mustDateTime(t, "2017-09-01T03:00:00.000Z"), 0},
+		{"datetime with offsets, a later millisecond",
+			mustDateTime(t, "2017-09-01T00:00:00-03:00"), mustDateTime(t, "2017-09-01T03:00:00.250Z"), -1},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := CompareTemporal(tc.a, tc.b)
+			if err != nil {
+				t.Fatalf("CompareTemporal(%v, %v): %v, want %d", tc.a, tc.b, err, tc.want)
+			}
+			if got != tc.want {
+				t.Errorf("CompareTemporal(%v, %v) = %d, want %d", tc.a, tc.b, got, tc.want)
+			}
+		})
+	}
+}
+
+// TestCompareTemporal_OtherPrecisionsStayUnknown holds the control: a value
+// written to the minute or the hour against one written to the second or the
+// millisecond agrees as far as both are specified and is not known to be equal,
+// as before: only seconds and milliseconds are one precision (Author's Guide,
+// "the finest precision specified in either input").
+func TestCompareTemporal_OtherPrecisionsStayUnknown(t *testing.T) {
 	cases := []struct {
 		name string
 		a, b fptypes.Value
 	}{
-		{"time, second against millisecond", mustTime(t, "15:59:59"), mustTime(t, "15:59:59.999")},
-		{"time, the other way round", mustTime(t, "15:59:59.999"), mustTime(t, "15:59:59")},
-		{"datetime, second against millisecond",
-			mustDateTime(t, "2017-09-01T00:00:00"), mustDateTime(t, "2017-09-01T00:00:00.000")},
+		{"time, minute against millisecond", mustTime(t, "15:59"), mustTime(t, "15:59:00.000")},
+		{"time, minute against second", mustTime(t, "15:59"), mustTime(t, "15:59:00")},
+		{"time, hour against second", mustTime(t, "15"), mustTime(t, "15:00:00")},
+		{"time, the other way round", mustTime(t, "15:59:00.000"), mustTime(t, "15:59")},
+		{"datetime, minute against millisecond",
+			mustDateTime(t, "2017-09-01T00:00"), mustDateTime(t, "2017-09-01T00:00:00.000")},
+		{"datetime, hour against millisecond",
+			mustDateTime(t, "2017-09-01T00"), mustDateTime(t, "2017-09-01T00:00:00.000")},
 	}
 
 	for _, tc := range cases {

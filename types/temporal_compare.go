@@ -7,11 +7,13 @@ import (
 	fptypes "github.com/gofhir/fhirpath/types"
 )
 
-// CQL precision levels, from coarsest to finest. Millisecond is a level of its own:
-// this is where CQL and FHIRPath part company. FHIRPath folds seconds and
-// milliseconds into a single precision compared as a decimal, so @T10:30:00 and
-// @T10:30:00.0 are equal there. CQL keeps millisecond separate, so the same pair is
-// specified to different precisions and comparing them is unknown.
+// CQL precision levels, from coarsest to finest. Millisecond is a level of its own
+// where a precision is stated (`millisecond of`), but a comparison without one
+// reads seconds and milliseconds as a single precision, a Decimal, and an absent
+// millisecond as .0, as FHIRPath does: CQL 1.5.3, Author's Guide, "Comparing Dates
+// and Times" (https://cql.hl7.org/N1A/02-authorsguide.html), "with seconds and
+// milliseconds treated as a single precision using a Decimal". So @T10:30:00 and
+// @T10:30:00.0 are equal, and @T10:30:00 is before @T10:30:00.500 (plan 032).
 const (
 	precYear = iota
 	precMonth
@@ -107,9 +109,11 @@ func (v temporalValue) inUTC() temporalValue {
 //
 // fptypes decides the comparison first, which keeps its handling of timezones, of
 // Date against DateTime, and of the coarser precision mismatches it already reports.
-// The extra step here is the millisecond: when both values agree on every component
+// The extra step here is the precision: when both values agree on every component
 // they share but one is specified to a finer precision than the other, the answer is
-// unknown and ErrPrecisionMismatch is returned, the same sentinel fptypes uses.
+// unknown and ErrPrecisionMismatch is returned, the same sentinel fptypes uses. The
+// second and the millisecond are one precision, so a value to the second and one to
+// the millisecond share the millisecond, and fptypes' answer stands.
 //
 // The normalization rule below mirrors fptypes exactly, and has to. Reading one
 // value at UTC while the other stays in local components compares two different
@@ -117,8 +121,8 @@ func (v temporalValue) inUTC() temporalValue {
 // date @2020-05-31 it would look equal as far as both are specified, and a
 // comparison fptypes settles would be reported as unknown.
 //
-//	@T15:59:59 vs @T15:59:59.999   // unknown in CQL, -1 to FHIRPath
-//	@T15:59:59 vs @T20:59:59.999   // -1, decided at the hour
+//	@T15:59:59 vs @T15:59:59.999   // -1, as in FHIRPath: one Decimal precision
+//	@T15:59 vs @T15:59:59.999      // unknown: the minute has no second to compare
 func CompareTemporal(a, b fptypes.Value) (int, error) {
 	// A bare number next to a quantity is a quantity of the default unit. This is
 	// the one place every ordering in the engine passes through — the interval
@@ -156,6 +160,12 @@ func CompareTemporal(a, b fptypes.Value) (int, error) {
 	shared := left.precision
 	if right.precision < shared {
 		shared = right.precision
+	}
+	// Seconds and milliseconds are one precision: a value that writes the second
+	// has the millisecond .0, so two values that write either are specified to the
+	// same precision and what fptypes decided stands.
+	if shared >= precSecond {
+		return cmp, nil
 	}
 	for level := precYear; level <= shared; level++ {
 		if left.parts[level] != right.parts[level] {
