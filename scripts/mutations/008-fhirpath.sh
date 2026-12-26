@@ -143,7 +143,7 @@ mutations = [
     ("a deliberate divergence the plan does not name",
      (PLAN, "D69, D70, D71 y D72.", "D69, D71 y D72."), CONSISTENT, "does not name D70"),
     ("an own defect expected as this engine answers",
-     ("testdata/snapshots/units.divergences.tsv", "\nD25\tjava\town defect\t100.00000001 'cm'\t", "\nD25\tjava\town defect\t100 'cm'\t"),
+     ("testdata/snapshots/units.divergences.tsv", "\nD56\tjava\town defect\terror\t", "\nD56\tjava\town defect\tnull\t"),
      CONSISTENT, "an own defect expects an answer other than this engine's"),
     ("crossmodel run without the FHIR data",
      ("engine_snapshot_test.go", ' || area == "crossmodel"\n', "\n"), SNAPSHOTS, moved("crossmodel")),

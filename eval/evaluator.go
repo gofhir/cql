@@ -2962,7 +2962,8 @@ func (e *Evaluator) evalUnary(n *ast.UnaryExpression) (fptypes.Value, error) {
 		return nil, nil
 	case ast.OpWidthOf:
 		if iv, ok := operand.(cqltypes.Interval); ok {
-			return funcs.IntervalWidth(iv)
+			v, err := funcs.IntervalWidth(iv)
+			return e.stepWithinItsType(n, v, err)
 		}
 		return nil, nil
 	case ast.OpSuccessorOf, ast.OpPredecessorOf:
@@ -4657,7 +4658,8 @@ func (e *Evaluator) evalBuiltinFunction(n *ast.FunctionCall) (fptypes.Value, err
 			return nil, err
 		}
 		if iv, ok := src.(cqltypes.Interval); ok {
-			return funcs.IntervalWidth(iv)
+			v, err := funcs.IntervalWidth(iv)
+			return e.stepWithinItsType(n, v, err)
 		}
 		return nil, nil
 	case "size":
@@ -4666,7 +4668,8 @@ func (e *Evaluator) evalBuiltinFunction(n *ast.FunctionCall) (fptypes.Value, err
 			return nil, err
 		}
 		if iv, ok := src.(cqltypes.Interval); ok {
-			return funcs.IntervalSize(iv)
+			v, err := funcs.IntervalSize(iv)
+			return e.stepWithinItsType(n, v, err)
 		}
 		return nil, nil
 

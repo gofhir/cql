@@ -321,7 +321,8 @@ func TestMixedBoundIntervalsWork(t *testing.T) {
 		{"end of Interval[100, 200 '1']", "200 '1'"},
 		{"Interval[100, 200 '1'] = Interval[100 '1', 200 '1']", "true"},
 		{"width of Interval[100, 200 '1']", "100 '1'"},
-		{"Size(Interval[100, 200 '1'])", "100 '1'"},
+		// Size adds the point size, 1e-8 in the unit of the width (plan 033, D3).
+		{"Size(Interval[100, 200 '1'])", "100.00000001 '1'"},
 	} {
 		if got := evalDefaultUnit(t, tt.expr); got != tt.want {
 			t.Errorf("%s = %s, want %s", tt.expr, got, tt.want)
@@ -383,16 +384,22 @@ func TestWidthIsTheSubtractionItIsDefinedAs(t *testing.T) {
 		}
 	}
 
-	// A continuous interval has no such adjustment: between two quantities or two
-	// decimals there is no next value to move to, so open and closed are the same
-	// width. Asserted because the integer case above is an exception, and an
-	// exception is only safe while what it is an exception *to* is pinned.
-	for _, pair := range [][2]string{{"100 'cm'", "200 'cm'"}, {"1.0", "2.0"}} {
-		closed := evalDefaultUnit(t, "width of Interval["+pair[0]+", "+pair[1]+"]")
-		open := evalDefaultUnit(t, "width of Interval("+pair[0]+", "+pair[1]+")")
-		if closed != open {
-			t.Errorf("width of [%s, %s] = %s but of (%s, %s) = %s — a continuous interval has no step to move by",
-				pair[0], pair[1], closed, pair[0], pair[1], open)
+	// A continuous interval moves an open boundary in by the step of its type, as an
+	// Integer does: Start is "the successor of the low value" of an open boundary,
+	// End "the predecessor of the high value", and width is "(end of argument –
+	// start of argument)" (CQL 1.5.3, Appendix B, Start, End and Width; plan 033).
+	// The step of a Decimal and of a Quantity is 1e-8, so an open continuous interval
+	// is narrower than the closed one by 1e-8 for each open boundary.
+	for _, tt := range []struct{ expr, want string }{
+		{"width of Interval[100 'cm', 200 'cm']", "100 'cm'"},
+		{"width of Interval[100 'cm', 200 'cm')", "99.99999999 'cm'"},
+		{"width of Interval(100 'cm', 200 'cm')", "99.99999998 'cm'"},
+		{"width of Interval[1.0, 2.0]", "1"},
+		{"width of Interval[1.0, 2.0)", "0.99999999"},
+		{"width of Interval(1.0, 2.0)", "0.99999998"},
+	} {
+		if got := evalDefaultUnit(t, tt.expr); got != tt.want {
+			t.Errorf("%s = %s, want %s", tt.expr, got, tt.want)
 		}
 	}
 
@@ -424,10 +431,11 @@ func TestSizeFollowsWidth(t *testing.T) {
 		// and "the unit of the result will be the most granular unit of either
 		// input" (CQL Reference, Subtract). The specification adds a point to a
 		// size, "(end of argument – start of argument) + point-size" (CQL
-		// Reference, Size), and the Java engine does: 100.00000001 'cm' here. A
-		// known defect, older than plan 008: units.divergences.tsv, D25.
-		{"Interval[100 'cm', 2 'm']", "100 'cm'", "100 'cm'"},
-		{"Interval[1.0, 2.0]", "1", "1"},
+		// Reference, Size), with the point size of a Decimal and a Quantity 1e-8 (the
+		// Java engine adds it in meters, 1.00000001 'm'; here it is in the unit of the
+		// width, plan 033, D3): units.divergences.tsv, D25.
+		{"Interval[100 'cm', 2 'm']", "100 'cm'", "100.00000001 'cm'"},
+		{"Interval[1.0, 2.0]", "1", "1.00000001"},
 		{"Interval[1 'cm', 1 's']", "null", "null"},
 		// Discrete: a size counts the points, so it is the width plus one.
 		{"Interval[1, 5]", "4", "5"},

@@ -184,8 +184,16 @@ func (e *Evaluator) certainUnary(x *ast.UnaryExpression, seen certainty) bool {
 		return e.certainInteger(x.Operand, seen)
 	case ast.OpStartOf, ast.OpEndOf:
 		return e.certainBoundary(x.Operand, x.Operator == ast.OpStartOf, seen)
+	case ast.OpWidthOf:
+		return e.certainWidth(x.Operand, seen)
 	}
 	return false
+}
+
+// certainWidth reports whether the width or the size of an interval is an Integer
+// for certain: both of its boundaries are (plan 033).
+func (e *Evaluator) certainWidth(interval ast.Expression, seen certainty) bool {
+	return e.certainBoundary(interval, true, seen) && e.certainBoundary(interval, false, seen)
 }
 
 // certainBoundary reports whether the low boundary of an interval, or its
@@ -273,6 +281,8 @@ func (e *Evaluator) certainCall(n *ast.FunctionCall, seen certainty) bool {
 			}
 		}
 		return true
+	case namedIn(n.Name, []string{"Width", "Size"}):
+		return len(operands) == 1 && e.certainWidth(operands[0], seen)
 	case namedIn(n.Name, []string{"Sum", "Product", "Max", "Min"}):
 		return len(operands) == 1 && e.certainList(operands[0], seen)
 	}

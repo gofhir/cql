@@ -1,0 +1,3377 @@
+{
+  "library": "corpus quantitysteps.cql",
+  "sourceSha256": "6ec526852e8e0186b32545546c48bc23747f764347459f94c701a7ad32d383e6",
+  "engine": "cql-execution 3.3.2, cql-exec-fhir 2.2.0",
+  "evaluationDateTime": "2026-01-01T00:00:00.000-03:00",
+  "results": {
+    "D1": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "mg"
+    },
+    "D2": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "mg"
+    },
+    "D3": {
+      "type": "Quantity",
+      "value": "4.50000001",
+      "unit": "mg"
+    },
+    "D4": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "mg"
+    },
+    "D5": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "mg"
+    },
+    "D6": {
+      "type": "Quantity",
+      "value": "-2",
+      "unit": "mg"
+    },
+    "D7": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "days"
+    },
+    "D8": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "1"
+    },
+    "D9": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "1"
+    },
+    "D10": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "1"
+    },
+    "D11": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "mg"
+    },
+    "D12": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "mg"
+    },
+    "D13": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "mg"
+    },
+    "D14": {
+      "type": "Quantity",
+      "value": "0",
+      "unit": "cm"
+    },
+    "D15": {
+      "type": "Quantity",
+      "value": "-1",
+      "unit": "mg"
+    },
+    "D16": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "days"
+    },
+    "D17": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "mg"
+    },
+    "D18": {
+      "type": "Decimal",
+      "value": "5"
+    },
+    "D19": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D20": {
+      "type": "Integer",
+      "value": "5"
+    },
+    "D21": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D22": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "mg"
+    },
+    "D23": {
+      "type": "Quantity",
+      "value": "7",
+      "unit": "mg"
+    },
+    "D24": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "mg"
+    },
+    "D25": {
+      "type": "Quantity",
+      "value": "8",
+      "unit": "mg"
+    },
+    "D26": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D27": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D28": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D29": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D30": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D31": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D32": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D33": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D34": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D35": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D36": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D37": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D38": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D39": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D40": {
+      "type": "Decimal",
+      "value": "0.99999999"
+    },
+    "D41": {
+      "type": "Decimal",
+      "value": "0.99999999"
+    },
+    "D42": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D43": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D44": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D45": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D46": {
+      "type": "Decimal",
+      "value": "0.99999999"
+    },
+    "D47": {
+      "type": "Decimal",
+      "value": "0.99999999"
+    },
+    "D48": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D49": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D50": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D51": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D52": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "mg"
+    },
+    "D53": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "mg"
+    },
+    "D54": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "g"
+    },
+    "D55": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "g"
+    },
+    "D56": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD56|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:13-10:46\n"
+    },
+    "D57": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD57|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:13-10:44\n"
+    },
+    "D58": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD58|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:13-10:46\n"
+    },
+    "D59": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD59|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:13-10:44\n"
+    },
+    "D60": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "days"
+    },
+    "D61": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "days"
+    },
+    "D62": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D63": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D64": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D65": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D66": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D67": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D68": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D69": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D70": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D71": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D72": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D73": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "mg"
+    },
+    "D74": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "mg"
+    },
+    "D75": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D76": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D77": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D78": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D79": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D80": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D81": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D82": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D83": {
+      "type": "Long",
+      "value": "3"
+    },
+    "D84": {
+      "type": "Long",
+      "value": "3"
+    },
+    "D85": {
+      "type": "Long",
+      "value": "3"
+    },
+    "D86": {
+      "type": "Long",
+      "value": "3"
+    },
+    "D87": {
+      "type": "Long",
+      "value": "3"
+    },
+    "D88": {
+      "type": "Long",
+      "value": "3"
+    },
+    "D89": null,
+    "D90": null,
+    "D91": null,
+    "D92": null,
+    "D93": null,
+    "D94": null,
+    "D95": null,
+    "D96": null,
+    "D97": null,
+    "D98": null,
+    "D99": null,
+    "D100": null,
+    "D101": null,
+    "D102": null,
+    "D103": null,
+    "D104": {
+      "type": "Integer",
+      "value": "2147483648"
+    },
+    "D105": {
+      "type": "Integer",
+      "value": "2147483648"
+    },
+    "D106": {
+      "type": "Integer",
+      "value": "2147483647"
+    },
+    "D107": {
+      "type": "Integer",
+      "value": "2147483647"
+    },
+    "D108": {
+      "type": "Integer",
+      "value": "2147483648"
+    },
+    "D109": {
+      "type": "Integer",
+      "value": "2147483647"
+    },
+    "D110": {
+      "type": "Long",
+      "value": "9223372036854776000"
+    },
+    "D111": {
+      "type": "Long",
+      "value": "9223372036854776000"
+    },
+    "D112": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tMinimum not supported for {urn:hl7-org:elm-types:r1}Long\n\tCQL Library:\tD112|1.0\n\tExpression:\tMinValue\n\tELM Local ID:\t215\n\tCQL Locator:\t10:32-10:43\n"
+    },
+    "D113": {
+      "type": "Long",
+      "value": "9223372036854776000"
+    },
+    "D114": {
+      "type": "Long",
+      "value": "9223372036854776000"
+    },
+    "D115": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tMinimum not supported for {urn:hl7-org:elm-types:r1}Long\n\tCQL Library:\tD115|1.0\n\tExpression:\tMinValue\n\tELM Local ID:\t216\n\tCQL Locator:\t10:32-10:43\n"
+    },
+    "D116": {
+      "type": "Long",
+      "value": "2000000000"
+    },
+    "D117": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tundefined\n\tCQL Library:\tD117|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:91\n"
+    },
+    "D118": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tundefined\n\tCQL Library:\tD118|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:89\n"
+    },
+    "D119": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tundefined\n\tCQL Library:\tD119|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:88\n"
+    },
+    "D120": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tundefined\n\tCQL Library:\tD120|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:93\n"
+    },
+    "D121": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tundefined\n\tCQL Library:\tD121|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t224\n\tCQL Locator:\t10:14-10:91\n"
+    },
+    "D122": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tundefined\n\tCQL Library:\tD122|1.0\n\tExpression:\tSize\n\tELM Local ID:\t224\n\tCQL Locator:\t10:14-10:90\n"
+    },
+    "D123": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tundefined\n\tCQL Library:\tD123|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:78\n"
+    },
+    "D124": {
+      "type": "Quantity",
+      "value": "0",
+      "unit": "cm"
+    },
+    "D125": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D126": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D127": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D128": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D129": {
+      "type": "Decimal",
+      "value": "1.00000001"
+    },
+    "D130": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "mg"
+    },
+    "D131": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "mg"
+    },
+    "D132": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D133": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "days"
+    },
+    "D134": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D135": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D136": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D137": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D138": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD138|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D139": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD139|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D140": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD140|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:47\n"
+    },
+    "D141": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD141|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:47\n"
+    },
+    "D142": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD142|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:42\n"
+    },
+    "D143": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D144": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D145": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D146": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD146|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:35\n"
+    },
+    "D147": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD147|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:35\n"
+    },
+    "D148": {
+      "type": "Integer",
+      "value": "2147483647"
+    },
+    "D149": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD149|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:53\n"
+    },
+    "D150": {
+      "type": "Integer",
+      "value": "2147483648"
+    },
+    "D151": {
+      "type": "Integer",
+      "value": "2147483648"
+    },
+    "D152": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD152|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:53\n"
+    },
+    "D153": {
+      "type": "Long",
+      "value": "9223372036854776000"
+    },
+    "D154": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D155": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D156": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D157": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D158": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D159": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D160": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D161": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D162": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D163": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D164": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D165": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D166": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D167": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D168": {
+      "type": "Integer",
+      "value": "10"
+    },
+    "D169": {
+      "type": "Integer",
+      "value": "10"
+    },
+    "D170": {
+      "type": "Integer",
+      "value": "10"
+    },
+    "D171": {
+      "type": "Integer",
+      "value": "11"
+    },
+    "D172": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D173": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D174": {
+      "type": "Integer",
+      "value": "9"
+    },
+    "D175": {
+      "type": "Integer",
+      "value": "9"
+    },
+    "D176": {
+      "type": "Integer",
+      "value": "9"
+    },
+    "D177": {
+      "type": "Integer",
+      "value": "10"
+    },
+    "D178": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D179": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D180": {
+      "type": "Integer",
+      "value": "10"
+    },
+    "D181": {
+      "type": "Integer",
+      "value": "9"
+    },
+    "D182": {
+      "type": "Integer",
+      "value": "9"
+    },
+    "D183": {
+      "type": "Integer",
+      "value": "10"
+    },
+    "D184": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D185": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D186": {
+      "type": "Integer",
+      "value": "9"
+    },
+    "D187": {
+      "type": "Integer",
+      "value": "8"
+    },
+    "D188": {
+      "type": "Integer",
+      "value": "8"
+    },
+    "D189": {
+      "type": "Integer",
+      "value": "9"
+    },
+    "D190": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D191": {
+      "type": "Integer",
+      "value": "-3"
+    },
+    "D192": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D193": {
+      "type": "Integer",
+      "value": "6"
+    },
+    "D194": {
+      "type": "Integer",
+      "value": "6"
+    },
+    "D195": {
+      "type": "Integer",
+      "value": "7"
+    },
+    "D196": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D197": {
+      "type": "Integer",
+      "value": "-3"
+    },
+    "D198": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D199": {
+      "type": "Integer",
+      "value": "5"
+    },
+    "D200": {
+      "type": "Integer",
+      "value": "5"
+    },
+    "D201": {
+      "type": "Integer",
+      "value": "6"
+    },
+    "D202": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D203": {
+      "type": "Integer",
+      "value": "-2"
+    },
+    "D204": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D205": {
+      "type": "Integer",
+      "value": "5"
+    },
+    "D206": {
+      "type": "Integer",
+      "value": "5"
+    },
+    "D207": {
+      "type": "Integer",
+      "value": "6"
+    },
+    "D208": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D209": {
+      "type": "Integer",
+      "value": "-2"
+    },
+    "D210": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D211": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D212": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D213": {
+      "type": "Integer",
+      "value": "5"
+    },
+    "D214": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D215": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D216": {
+      "type": "Integer",
+      "value": "7"
+    },
+    "D217": {
+      "type": "Integer",
+      "value": "5"
+    },
+    "D218": {
+      "type": "Integer",
+      "value": "5"
+    },
+    "D219": {
+      "type": "Integer",
+      "value": "6"
+    },
+    "D220": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D221": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D222": {
+      "type": "Integer",
+      "value": "6"
+    },
+    "D223": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D224": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D225": {
+      "type": "Integer",
+      "value": "5"
+    },
+    "D226": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D227": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D228": {
+      "type": "Integer",
+      "value": "7"
+    },
+    "D229": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D230": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D231": {
+      "type": "Integer",
+      "value": "5"
+    },
+    "D232": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D233": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D234": {
+      "type": "Integer",
+      "value": "6"
+    },
+    "D235": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D236": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D237": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D238": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D239": {
+      "type": "Integer",
+      "value": "-10"
+    },
+    "D240": {
+      "type": "Integer",
+      "value": "-2"
+    },
+    "D241": {
+      "type": "Integer",
+      "value": "8"
+    },
+    "D242": {
+      "type": "Integer",
+      "value": "8"
+    },
+    "D243": {
+      "type": "Integer",
+      "value": "9"
+    },
+    "D244": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D245": {
+      "type": "Integer",
+      "value": "-10"
+    },
+    "D246": {
+      "type": "Integer",
+      "value": "-3"
+    },
+    "D247": {
+      "type": "Integer",
+      "value": "7"
+    },
+    "D248": {
+      "type": "Integer",
+      "value": "7"
+    },
+    "D249": {
+      "type": "Integer",
+      "value": "8"
+    },
+    "D250": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D251": {
+      "type": "Integer",
+      "value": "-9"
+    },
+    "D252": {
+      "type": "Integer",
+      "value": "-2"
+    },
+    "D253": {
+      "type": "Integer",
+      "value": "7"
+    },
+    "D254": {
+      "type": "Integer",
+      "value": "7"
+    },
+    "D255": {
+      "type": "Integer",
+      "value": "8"
+    },
+    "D256": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D257": {
+      "type": "Integer",
+      "value": "-9"
+    },
+    "D258": {
+      "type": "Integer",
+      "value": "-3"
+    },
+    "D259": {
+      "type": "Integer",
+      "value": "6"
+    },
+    "D260": {
+      "type": "Integer",
+      "value": "6"
+    },
+    "D261": {
+      "type": "Integer",
+      "value": "7"
+    },
+    "D262": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D263": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D264": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D265": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D266": {
+      "type": "Integer",
+      "value": "-1"
+    },
+    "D267": {
+      "type": "Integer",
+      "value": "11"
+    },
+    "D268": {
+      "type": "Integer",
+      "value": "9"
+    },
+    "D269": {
+      "type": "Integer",
+      "value": "-2"
+    },
+    "D270": {
+      "type": "Integer",
+      "value": "-4"
+    },
+    "D271": {
+      "type": "Integer",
+      "value": "4"
+    },
+    "D272": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D273": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D274": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D275": {
+      "type": "Integer",
+      "value": "8"
+    },
+    "D276": {
+      "type": "Integer",
+      "value": "6"
+    },
+    "D277": {
+      "type": "Integer",
+      "value": "-9"
+    },
+    "D278": {
+      "type": "Integer",
+      "value": "-11"
+    },
+    "D279": {
+      "type": "Integer",
+      "value": "-1"
+    },
+    "D280": {
+      "type": "Integer",
+      "value": "-3"
+    },
+    "D281": {
+      "type": "Long",
+      "value": "1"
+    },
+    "D282": {
+      "type": "Long",
+      "value": "4"
+    },
+    "D283": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D284": {
+      "type": "Long",
+      "value": "1"
+    },
+    "D285": {
+      "type": "Long",
+      "value": "4"
+    },
+    "D286": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD286|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:35\n"
+    },
+    "D287": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D288": {
+      "type": "Long",
+      "value": "1"
+    },
+    "D289": {
+      "type": "Long",
+      "value": "4"
+    },
+    "D290": {
+      "type": "Long",
+      "value": "3"
+    },
+    "D291": {
+      "type": "Long",
+      "value": "3"
+    },
+    "D292": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD292|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:35\n"
+    },
+    "D293": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D294": {
+      "type": "Long",
+      "value": "1"
+    },
+    "D295": {
+      "type": "Long",
+      "value": "4"
+    },
+    "D296": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D297": {
+      "type": "Long",
+      "value": "0"
+    },
+    "D298": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D299": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D300": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D301": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD301|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:36\n"
+    },
+    "D302": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D303": {
+      "type": "Long",
+      "value": "0"
+    },
+    "D304": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D305": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D306": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D307": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD307|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:36\n"
+    },
+    "D308": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D309": {
+      "type": "Long",
+      "value": "0"
+    },
+    "D310": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D311": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D312": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D313": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD313|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:36\n"
+    },
+    "D314": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D315": {
+      "type": "Long",
+      "value": "0"
+    },
+    "D316": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D317": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D318": {
+      "type": "Long",
+      "value": "10"
+    },
+    "D319": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD319|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:36\n"
+    },
+    "D320": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D321": {
+      "type": "Long",
+      "value": "-3"
+    },
+    "D322": {
+      "type": "Long",
+      "value": "3"
+    },
+    "D323": {
+      "type": "Long",
+      "value": "6"
+    },
+    "D324": {
+      "type": "Long",
+      "value": "6"
+    },
+    "D325": {
+      "type": "Long",
+      "value": "7"
+    },
+    "D326": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D327": {
+      "type": "Long",
+      "value": "-3"
+    },
+    "D328": {
+      "type": "Uncertainty",
+      "low": {
+        "type": "Long",
+        "value": "-3"
+      },
+      "high": {
+        "type": "Long",
+        "value": "2147483647"
+      }
+    },
+    "D329": null,
+    "D330": null,
+    "D331": null,
+    "D332": null,
+    "D333": {
+      "type": "Long",
+      "value": "-2"
+    },
+    "D334": {
+      "type": "Long",
+      "value": "3"
+    },
+    "D335": {
+      "type": "Long",
+      "value": "5"
+    },
+    "D336": {
+      "type": "Long",
+      "value": "5"
+    },
+    "D337": {
+      "type": "Long",
+      "value": "6"
+    },
+    "D338": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D339": {
+      "type": "Long",
+      "value": "-2"
+    },
+    "D340": {
+      "type": "Uncertainty",
+      "low": {
+        "type": "Long",
+        "value": "-2"
+      },
+      "high": {
+        "type": "Long",
+        "value": "2147483647"
+      }
+    },
+    "D341": null,
+    "D342": null,
+    "D343": null,
+    "D344": null,
+    "D345": {
+      "type": "Long",
+      "value": "3000000000"
+    },
+    "D346": {
+      "type": "Long",
+      "value": "5000000000"
+    },
+    "D347": {
+      "type": "Long",
+      "value": "2000000000"
+    },
+    "D348": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD348|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:53\n"
+    },
+    "D349": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D350": {
+      "type": "Long",
+      "value": "3000000000"
+    },
+    "D351": {
+      "type": "Long",
+      "value": "5000000000"
+    },
+    "D352": {
+      "type": "Long",
+      "value": "2000000000"
+    },
+    "D353": {
+      "type": "Long",
+      "value": "2000000000"
+    },
+    "D354": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD354|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:53\n"
+    },
+    "D355": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D356": {
+      "type": "Long",
+      "value": "3000000000"
+    },
+    "D357": {
+      "type": "Long",
+      "value": "5000000000"
+    },
+    "D358": {
+      "type": "Long",
+      "value": "2000000000"
+    },
+    "D359": {
+      "type": "Long",
+      "value": "2000000000"
+    },
+    "D360": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD360|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:53\n"
+    },
+    "D361": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D362": {
+      "type": "Long",
+      "value": "3000000000"
+    },
+    "D363": {
+      "type": "Long",
+      "value": "5000000000"
+    },
+    "D364": {
+      "type": "Long",
+      "value": "2000000000"
+    },
+    "D365": {
+      "type": "Long",
+      "value": "2000000000"
+    },
+    "D366": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot create a quantity with an undefined value\n\tCQL Library:\tD366|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:53\n"
+    },
+    "D367": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D368": null,
+    "D369": null,
+    "D370": null,
+    "D371": null,
+    "D372": null,
+    "D373": null,
+    "D374": null,
+    "D375": null,
+    "D376": {
+      "type": "Long",
+      "value": "-2"
+    },
+    "D377": {
+      "type": "Long",
+      "value": "-4"
+    },
+    "D378": null,
+    "D379": null,
+    "D380": null,
+    "D381": null,
+    "D382": null,
+    "D383": null,
+    "D384": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D385": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D386": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D387": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D388": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D389": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D390": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D391": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D392": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D393": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D394": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D395": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D396": {
+      "type": "Decimal",
+      "value": "1.5"
+    },
+    "D397": {
+      "type": "Decimal",
+      "value": "2.5"
+    },
+    "D398": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D399": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D400": {
+      "type": "Decimal",
+      "value": "1.00000001"
+    },
+    "D401": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D402": {
+      "type": "Decimal",
+      "value": "1.5"
+    },
+    "D403": {
+      "type": "Decimal",
+      "value": "2.49999999"
+    },
+    "D404": {
+      "type": "Decimal",
+      "value": "0.99999999"
+    },
+    "D405": {
+      "type": "Decimal",
+      "value": "0.99999999"
+    },
+    "D406": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D407": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D408": {
+      "type": "Decimal",
+      "value": "1.50000001"
+    },
+    "D409": {
+      "type": "Decimal",
+      "value": "2.5"
+    },
+    "D410": {
+      "type": "Decimal",
+      "value": "0.99999999"
+    },
+    "D411": {
+      "type": "Decimal",
+      "value": "0.99999999"
+    },
+    "D412": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D413": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D414": {
+      "type": "Decimal",
+      "value": "1.50000001"
+    },
+    "D415": {
+      "type": "Decimal",
+      "value": "2.49999999"
+    },
+    "D416": {
+      "type": "Decimal",
+      "value": "0.99999998"
+    },
+    "D417": {
+      "type": "Decimal",
+      "value": "0.99999998"
+    },
+    "D418": {
+      "type": "Decimal",
+      "value": "0.99999999"
+    },
+    "D419": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D420": {
+      "type": "Decimal",
+      "value": "-1"
+    },
+    "D421": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D422": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D423": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D424": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D425": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D426": {
+      "type": "Decimal",
+      "value": "-1"
+    },
+    "D427": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D428": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D429": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D430": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D431": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D432": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D433": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D434": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D435": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D436": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D437": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D438": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D439": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D440": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D441": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D442": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D443": {
+      "type": "Decimal",
+      "value": "0.5"
+    },
+    "D444": {
+      "type": "Decimal",
+      "value": "0.5"
+    },
+    "D445": {
+      "type": "Decimal",
+      "value": "0.5"
+    },
+    "D446": {
+      "type": "Decimal",
+      "value": "1.5"
+    },
+    "D447": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D448": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D449": {
+      "type": "Decimal",
+      "value": "0.49999999"
+    },
+    "D450": {
+      "type": "Decimal",
+      "value": "0.49999999"
+    },
+    "D451": {
+      "type": "Decimal",
+      "value": "0.49999999"
+    },
+    "D452": {
+      "type": "Decimal",
+      "value": "1.49999999"
+    },
+    "D453": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D454": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D455": {
+      "type": "Decimal",
+      "value": "0.5"
+    },
+    "D456": {
+      "type": "Decimal",
+      "value": "0.5"
+    },
+    "D457": {
+      "type": "Decimal",
+      "value": "0.5"
+    },
+    "D458": {
+      "type": "Decimal",
+      "value": "1.5"
+    },
+    "D459": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D460": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D461": {
+      "type": "Decimal",
+      "value": "0.49999999"
+    },
+    "D462": {
+      "type": "Decimal",
+      "value": "0.50000001"
+    },
+    "D463": {
+      "type": "Decimal",
+      "value": "0.50000001"
+    },
+    "D464": {
+      "type": "Decimal",
+      "value": "1.50000001"
+    },
+    "D465": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D466": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D467": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D468": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D469": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D470": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D471": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D472": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D473": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D474": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D475": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D476": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D477": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D478": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D479": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D480": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D481": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D482": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D483": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D484": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D485": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D486": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D487": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D488": {
+      "type": "Decimal",
+      "value": "10.25"
+    },
+    "D489": {
+      "type": "Decimal",
+      "value": "20.75"
+    },
+    "D490": {
+      "type": "Decimal",
+      "value": "10.5"
+    },
+    "D491": {
+      "type": "Decimal",
+      "value": "10.5"
+    },
+    "D492": {
+      "type": "Decimal",
+      "value": "10.50000001"
+    },
+    "D493": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D494": {
+      "type": "Decimal",
+      "value": "10.25"
+    },
+    "D495": {
+      "type": "Decimal",
+      "value": "20.74999999"
+    },
+    "D496": {
+      "type": "Decimal",
+      "value": "10.49999999"
+    },
+    "D497": {
+      "type": "Decimal",
+      "value": "10.49999999"
+    },
+    "D498": {
+      "type": "Decimal",
+      "value": "10.5"
+    },
+    "D499": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D500": {
+      "type": "Decimal",
+      "value": "10.25000001"
+    },
+    "D501": {
+      "type": "Decimal",
+      "value": "20.75"
+    },
+    "D502": {
+      "type": "Decimal",
+      "value": "10.49999999"
+    },
+    "D503": {
+      "type": "Decimal",
+      "value": "10.49999999"
+    },
+    "D504": {
+      "type": "Decimal",
+      "value": "10.5"
+    },
+    "D505": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D506": {
+      "type": "Decimal",
+      "value": "10.25000001"
+    },
+    "D507": {
+      "type": "Decimal",
+      "value": "20.74999999"
+    },
+    "D508": {
+      "type": "Decimal",
+      "value": "10.49999998"
+    },
+    "D509": {
+      "type": "Decimal",
+      "value": "10.49999998"
+    },
+    "D510": {
+      "type": "Decimal",
+      "value": "10.49999999"
+    },
+    "D511": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D512": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D513": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D514": {
+      "type": "Decimal",
+      "value": "1.50000001"
+    },
+    "D515": {
+      "type": "Decimal",
+      "value": "1.49999999"
+    },
+    "D516": {
+      "type": "Decimal",
+      "value": "2.50000001"
+    },
+    "D517": {
+      "type": "Decimal",
+      "value": "2.49999999"
+    },
+    "D518": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D519": {
+      "type": "Decimal",
+      "value": "-2"
+    },
+    "D520": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D521": {
+      "type": "Decimal",
+      "value": "-1"
+    },
+    "D522": {
+      "type": "Decimal",
+      "value": "0.50000001"
+    },
+    "D523": {
+      "type": "Decimal",
+      "value": "0.49999999"
+    },
+    "D524": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D525": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D526": {
+      "type": "Decimal",
+      "value": "5"
+    },
+    "D527": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D528": {
+      "type": "Decimal",
+      "value": "10.25000001"
+    },
+    "D529": {
+      "type": "Decimal",
+      "value": "10.24999999"
+    },
+    "D530": {
+      "type": "Decimal",
+      "value": "20.75000001"
+    },
+    "D531": {
+      "type": "Decimal",
+      "value": "20.74999999"
+    },
+    "D532": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "mg"
+    },
+    "D533": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "mg"
+    },
+    "D534": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D535": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "mg"
+    },
+    "D536": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "mg"
+    },
+    "D537": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D538": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D539": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "mg"
+    },
+    "D540": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "mg"
+    },
+    "D541": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D542": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D543": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "mg"
+    },
+    "D544": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D545": {
+      "type": "Quantity",
+      "value": "1.5",
+      "unit": "mg"
+    },
+    "D546": {
+      "type": "Quantity",
+      "value": "3.5",
+      "unit": "mg"
+    },
+    "D547": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D548": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D549": {
+      "type": "Quantity",
+      "value": "2.00000001",
+      "unit": "mg"
+    },
+    "D550": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D551": {
+      "type": "Quantity",
+      "value": "1.5",
+      "unit": "mg"
+    },
+    "D552": {
+      "type": "Quantity",
+      "value": "3.49999999",
+      "unit": "mg"
+    },
+    "D553": {
+      "type": "Quantity",
+      "value": "1.99999999",
+      "unit": "mg"
+    },
+    "D554": {
+      "type": "Quantity",
+      "value": "1.99999999",
+      "unit": "mg"
+    },
+    "D555": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D556": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D557": {
+      "type": "Quantity",
+      "value": "1.50000001",
+      "unit": "mg"
+    },
+    "D558": {
+      "type": "Quantity",
+      "value": "3.5",
+      "unit": "mg"
+    },
+    "D559": {
+      "type": "Quantity",
+      "value": "1.99999999",
+      "unit": "mg"
+    },
+    "D560": {
+      "type": "Quantity",
+      "value": "1.99999999",
+      "unit": "mg"
+    },
+    "D561": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D562": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D563": {
+      "type": "Quantity",
+      "value": "1.50000001",
+      "unit": "mg"
+    },
+    "D564": {
+      "type": "Quantity",
+      "value": "3.49999999",
+      "unit": "mg"
+    },
+    "D565": {
+      "type": "Quantity",
+      "value": "1.99999998",
+      "unit": "mg"
+    },
+    "D566": {
+      "type": "Quantity",
+      "value": "1.99999998",
+      "unit": "mg"
+    },
+    "D567": {
+      "type": "Quantity",
+      "value": "1.99999999",
+      "unit": "mg"
+    },
+    "D568": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D569": {
+      "type": "Quantity",
+      "value": "0",
+      "unit": "mg"
+    },
+    "D570": {
+      "type": "Quantity",
+      "value": "10",
+      "unit": "mg"
+    },
+    "D571": {
+      "type": "Quantity",
+      "value": "10",
+      "unit": "mg"
+    },
+    "D572": {
+      "type": "Quantity",
+      "value": "10",
+      "unit": "mg"
+    },
+    "D573": {
+      "type": "Quantity",
+      "value": "11",
+      "unit": "mg"
+    },
+    "D574": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D575": {
+      "type": "Quantity",
+      "value": "0",
+      "unit": "mg"
+    },
+    "D576": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "mg"
+    },
+    "D577": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "mg"
+    },
+    "D578": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "mg"
+    },
+    "D579": {
+      "type": "Quantity",
+      "value": "10",
+      "unit": "mg"
+    },
+    "D580": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D581": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "mg"
+    },
+    "D582": {
+      "type": "Quantity",
+      "value": "10",
+      "unit": "mg"
+    },
+    "D583": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "mg"
+    },
+    "D584": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "mg"
+    },
+    "D585": {
+      "type": "Quantity",
+      "value": "10",
+      "unit": "mg"
+    },
+    "D586": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D587": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "mg"
+    },
+    "D588": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "mg"
+    },
+    "D589": {
+      "type": "Quantity",
+      "value": "8",
+      "unit": "mg"
+    },
+    "D590": {
+      "type": "Quantity",
+      "value": "8",
+      "unit": "mg"
+    },
+    "D591": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "mg"
+    },
+    "D592": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D593": {
+      "type": "Quantity",
+      "value": "100",
+      "unit": "cm"
+    },
+    "D594": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "m"
+    },
+    "D595": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD595|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:45\n"
+    },
+    "D596": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D597": {
+      "type": "Quantity",
+      "value": "100",
+      "unit": "cm"
+    },
+    "D598": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "m"
+    },
+    "D599": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD599|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D600": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D601": {
+      "type": "Quantity",
+      "value": "101",
+      "unit": "cm"
+    },
+    "D602": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "m"
+    },
+    "D603": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD603|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D604": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D605": {
+      "type": "Quantity",
+      "value": "101",
+      "unit": "cm"
+    },
+    "D606": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "m"
+    },
+    "D607": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD607|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:47\n"
+    },
+    "D608": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD608|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:45\n"
+    },
+    "D609": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD609|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D610": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D611": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "m"
+    },
+    "D612": {
+      "type": "Quantity",
+      "value": "300",
+      "unit": "cm"
+    },
+    "D613": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD613|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:45\n"
+    },
+    "D614": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D615": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "m"
+    },
+    "D616": {
+      "type": "Quantity",
+      "value": "299",
+      "unit": "cm"
+    },
+    "D617": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD617|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:47\n"
+    },
+    "D618": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD618|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:45\n"
+    },
+    "D619": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD619|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D620": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D621": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "m"
+    },
+    "D622": {
+      "type": "Quantity",
+      "value": "300",
+      "unit": "cm"
+    },
+    "D623": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD623|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:47\n"
+    },
+    "D624": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD624|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:45\n"
+    },
+    "D625": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD625|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D626": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D627": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "m"
+    },
+    "D628": {
+      "type": "Quantity",
+      "value": "299",
+      "unit": "cm"
+    },
+    "D629": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD629|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:47\n"
+    },
+    "D630": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD630|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:45\n"
+    },
+    "D631": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD631|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D632": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D633": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "m"
+    },
+    "D634": {
+      "type": "Quantity",
+      "value": "150",
+      "unit": "cm"
+    },
+    "D635": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD635|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:47\n"
+    },
+    "D636": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD636|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:45\n"
+    },
+    "D637": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD637|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D638": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D639": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "m"
+    },
+    "D640": {
+      "type": "Quantity",
+      "value": "149",
+      "unit": "cm"
+    },
+    "D641": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD641|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:47\n"
+    },
+    "D642": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD642|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:45\n"
+    },
+    "D643": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD643|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D644": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D645": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "m"
+    },
+    "D646": {
+      "type": "Quantity",
+      "value": "150",
+      "unit": "cm"
+    },
+    "D647": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD647|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:47\n"
+    },
+    "D648": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD648|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:45\n"
+    },
+    "D649": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD649|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D650": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D651": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "m"
+    },
+    "D652": {
+      "type": "Quantity",
+      "value": "149",
+      "unit": "cm"
+    },
+    "D653": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD653|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t213\n\tCQL Locator:\t10:14-10:47\n"
+    },
+    "D654": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate width of Quantity Interval with different units\n\tCQL Library:\tD654|1.0\n\tExpression:\tWidth\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:45\n"
+    },
+    "D655": {
+      "error": "AnnotatedError",
+      "message": "Encountered unexpected error during execution.\n\n\tError Message:\tCannot calculate size of Quantity Interval with different units\n\tCQL Library:\tD655|1.0\n\tExpression:\tSize\n\tELM Local ID:\t220\n\tCQL Locator:\t10:14-10:44\n"
+    },
+    "D656": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D657": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "1"
+    },
+    "D658": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "1"
+    },
+    "D659": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "1"
+    },
+    "D660": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "1"
+    },
+    "D661": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "1"
+    },
+    "D662": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D663": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "1"
+    },
+    "D664": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "1"
+    },
+    "D665": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "1"
+    },
+    "D666": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "1"
+    },
+    "D667": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "1"
+    },
+    "D668": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D669": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "1"
+    },
+    "D670": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "1"
+    },
+    "D671": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "1"
+    },
+    "D672": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "1"
+    },
+    "D673": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "1"
+    },
+    "D674": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D675": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "1"
+    },
+    "D676": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "1"
+    },
+    "D677": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "1"
+    },
+    "D678": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "1"
+    },
+    "D679": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "1"
+    },
+    "D680": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D681": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "days"
+    },
+    "D682": {
+      "type": "Quantity",
+      "value": "8",
+      "unit": "days"
+    },
+    "D683": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "days"
+    },
+    "D684": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "days"
+    },
+    "D685": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "days"
+    },
+    "D686": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D687": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "days"
+    },
+    "D688": {
+      "type": "Quantity",
+      "value": "7",
+      "unit": "days"
+    },
+    "D689": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "days"
+    },
+    "D690": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "days"
+    },
+    "D691": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "days"
+    },
+    "D692": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D693": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "days"
+    },
+    "D694": {
+      "type": "Quantity",
+      "value": "8",
+      "unit": "days"
+    },
+    "D695": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "days"
+    },
+    "D696": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "days"
+    },
+    "D697": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "days"
+    },
+    "D698": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D699": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "days"
+    },
+    "D700": {
+      "type": "Quantity",
+      "value": "7",
+      "unit": "days"
+    },
+    "D701": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "days"
+    },
+    "D702": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "days"
+    },
+    "D703": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "days"
+    },
+    "D704": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D705": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "g"
+    },
+    "D706": {
+      "type": "Quantity",
+      "value": "10",
+      "unit": "g"
+    },
+    "D707": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "g"
+    },
+    "D708": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "g"
+    },
+    "D709": {
+      "type": "Quantity",
+      "value": "6",
+      "unit": "g"
+    },
+    "D710": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D711": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "g"
+    },
+    "D712": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "g"
+    },
+    "D713": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "g"
+    },
+    "D714": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D715": {
+      "type": "Quantity",
+      "value": "6",
+      "unit": "g"
+    },
+    "D716": {
+      "type": "Quantity",
+      "value": "10",
+      "unit": "g"
+    },
+    "D717": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "g"
+    },
+    "D718": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "g"
+    },
+    "D719": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "g"
+    },
+    "D720": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D721": {
+      "type": "Quantity",
+      "value": "6",
+      "unit": "g"
+    },
+    "D722": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "g"
+    },
+    "D723": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "g"
+    },
+    "D724": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "g"
+    },
+    "D725": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "g"
+    },
+    "D726": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D727": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "mg"
+    },
+    "D728": {
+      "type": "Quantity",
+      "value": "0",
+      "unit": "mg"
+    },
+    "D729": {
+      "type": "Quantity",
+      "value": "1.50000001",
+      "unit": "mg"
+    },
+    "D730": {
+      "type": "Quantity",
+      "value": "1.49999999",
+      "unit": "mg"
+    },
+    "D731": {
+      "type": "Quantity",
+      "value": "3.50000001",
+      "unit": "mg"
+    },
+    "D732": {
+      "type": "Quantity",
+      "value": "3.49999999",
+      "unit": "mg"
+    },
+    "D733": {
+      "type": "Quantity",
+      "value": "11",
+      "unit": "mg"
+    },
+    "D734": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "mg"
+    },
+    "D735": {
+      "type": "Quantity",
+      "value": "101",
+      "unit": "cm"
+    },
+    "D736": {
+      "type": "Quantity",
+      "value": "99",
+      "unit": "cm"
+    },
+    "D737": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "m"
+    },
+    "D738": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "m"
+    },
+    "D739": {
+      "type": "Quantity",
+      "value": "301",
+      "unit": "cm"
+    },
+    "D740": {
+      "type": "Quantity",
+      "value": "299",
+      "unit": "cm"
+    },
+    "D741": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "m"
+    },
+    "D742": {
+      "type": "Quantity",
+      "value": "0",
+      "unit": "m"
+    },
+    "D743": {
+      "type": "Quantity",
+      "value": "151",
+      "unit": "cm"
+    },
+    "D744": {
+      "type": "Quantity",
+      "value": "149",
+      "unit": "cm"
+    },
+    "D745": {
+      "type": "Quantity",
+      "value": "2",
+      "unit": "1"
+    },
+    "D746": {
+      "type": "Quantity",
+      "value": "0",
+      "unit": "1"
+    },
+    "D747": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "1"
+    },
+    "D748": {
+      "type": "Quantity",
+      "value": "5",
+      "unit": "days"
+    },
+    "D749": {
+      "type": "Quantity",
+      "value": "3",
+      "unit": "days"
+    },
+    "D750": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "days"
+    },
+    "D751": {
+      "type": "Quantity",
+      "value": "7",
+      "unit": "days"
+    },
+    "D752": {
+      "type": "Quantity",
+      "value": "6",
+      "unit": "g"
+    },
+    "D753": {
+      "type": "Quantity",
+      "value": "4",
+      "unit": "g"
+    },
+    "D754": {
+      "type": "Quantity",
+      "value": "11",
+      "unit": "g"
+    },
+    "D755": {
+      "type": "Quantity",
+      "value": "9",
+      "unit": "g"
+    },
+    "D756": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D757": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D758": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D759": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D760": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D761": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D762": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D763": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D764": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D765": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D766": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D767": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D768": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D769": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D770": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D771": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D772": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D773": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D774": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D775": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D776": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D777": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D778": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D779": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D780": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D781": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D782": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D783": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D784": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D785": {
+      "type": "Decimal",
+      "value": "4"
+    },
+    "D786": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D787": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D788": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D789": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D790": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D791": {
+      "type": "Decimal",
+      "value": "3"
+    },
+    "D792": {
+      "type": "Decimal",
+      "value": "2"
+    },
+    "D793": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D794": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D795": {
+      "type": "Decimal",
+      "value": "2.5"
+    },
+    "D796": {
+      "type": "Decimal",
+      "value": "2.5"
+    },
+    "D797": {
+      "type": "Decimal",
+      "value": "2.5"
+    },
+    "D798": {
+      "type": "Decimal",
+      "value": "3.5"
+    },
+    "D799": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D800": {
+      "type": "Decimal",
+      "value": "0"
+    },
+    "D801": {
+      "type": "Decimal",
+      "value": "2.49999999"
+    },
+    "D802": {
+      "type": "Decimal",
+      "value": "2.49999999"
+    },
+    "D803": {
+      "type": "Decimal",
+      "value": "2.49999999"
+    },
+    "D804": {
+      "type": "Decimal",
+      "value": "3.49999999"
+    },
+    "D805": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D806": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D807": {
+      "type": "Decimal",
+      "value": "2.5"
+    },
+    "D808": {
+      "type": "Decimal",
+      "value": "1.5"
+    },
+    "D809": {
+      "type": "Decimal",
+      "value": "1.5"
+    },
+    "D810": {
+      "type": "Decimal",
+      "value": "2.5"
+    },
+    "D811": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D812": {
+      "type": "Decimal",
+      "value": "1"
+    },
+    "D813": {
+      "type": "Decimal",
+      "value": "2.49999999"
+    },
+    "D814": {
+      "type": "Decimal",
+      "value": "1.49999999"
+    },
+    "D815": {
+      "type": "Decimal",
+      "value": "1.49999999"
+    },
+    "D816": {
+      "type": "Decimal",
+      "value": "2.49999999"
+    },
+    "D817": {
+      "type": "Boolean",
+      "value": false
+    }
+  }
+}
