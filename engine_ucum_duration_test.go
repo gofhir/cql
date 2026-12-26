@@ -97,17 +97,19 @@ func TestTemporalArithmetic_UCUMYearAndMonthRefused(t *testing.T) {
 	}
 }
 
-// TestRelationalOperators_PrecisionUncertainty covers the relational operators at the
-// second/millisecond boundary, where CQL asks for null because the two values agree on
-// everything they share while one is specified more precisely. Nothing in the
-// conformance suite pins this for `<` and friends, and it regressed once.
+// TestRelationalOperators_PrecisionUncertainty covers the relational operators at a
+// precision boundary, where CQL asks for null because the two values agree on
+// everything they share while one is specified more precisely. Seconds and
+// milliseconds are one precision (plan 032), so the pair is a minute against a
+// millisecond. Nothing in the conformance suite pins this for `<` and friends, and
+// it regressed once.
 func TestRelationalOperators_PrecisionUncertainty(t *testing.T) {
 	uncertain := []string{
-		"@2017-09-01T00:00:00 < @2017-09-01T00:00:00.000",
-		"@2017-09-01T00:00:00 > @2017-09-01T00:00:00.000",
-		"@2017-09-01T00:00:00 <= @2017-09-01T00:00:00.000",
-		"@2017-09-01T00:00:00 >= @2017-09-01T00:00:00.000",
-		"@T15:59:59 < @T15:59:59.999",
+		"@2017-09-01T00:00 < @2017-09-01T00:00:00.000",
+		"@2017-09-01T00:00 > @2017-09-01T00:00:00.000",
+		"@2017-09-01T00:00 <= @2017-09-01T00:00:00.000",
+		"@2017-09-01T00:00 >= @2017-09-01T00:00:00.000",
+		"@T15:59 < @T15:59:00.999",
 	}
 	for _, expression := range uncertain {
 		t.Run("null/"+expression, func(t *testing.T) {

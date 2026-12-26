@@ -31,8 +31,8 @@ func evalMinus5(t *testing.T, expr string) string {
 // They found equality consulting the default while equivalence, `in` and `|` did
 // not. Ours all consult it. What ours disagree about is precision:
 //
-//	@2020-06-15T23:00:00.0 = @2020-06-16T04:00:00Z      null
-//	@2020-06-15T23:00:00.0 in { @2020-06-16T04:00:00Z } true      ← claims more
+//	@2020-06-15T23:00:00.0 = @2020-06-16T04:00Z      null
+//	@2020-06-15T23:00:00.0 in { @2020-06-16T04:00Z } true      ← claims more
 //
 // At UTC-5 the two name one instant, and they are specified to different
 // precisions, so equality is unknown — CQL's rule, and the same answer the
@@ -56,7 +56,7 @@ func evalMinus5(t *testing.T, expr string) string {
 func TestMembershipDoesNotClaimWhatEqualityWontSay(t *testing.T) {
 	const (
 		bare   = "@2020-06-15T23:00:00.0" // millisecond precision
-		stated = "@2020-06-16T04:00:00Z"  // second precision, same instant at UTC-5
+		stated = "@2020-06-16T04:00Z"     // minute precision, same instant at UTC-5 (the second and the millisecond are one precision since plan 032, so the second would be equal)
 	)
 
 	// The premise: equality declines this pair, on the precision rule.
@@ -116,7 +116,7 @@ func TestMembershipDoesNotClaimWhatEqualityWontSay(t *testing.T) {
 	// not the membership question this test is about.
 
 	// And at the same precision, where equality does decide, everything agrees.
-	const same = "@2020-06-15T23:00:00"
+	const same = "@2020-06-15T23:00"
 	for _, tt := range []struct{ expr, want string }{
 		{same + " = " + stated, "true"},
 		{same + " in {" + stated + "}", "true"},

@@ -69,7 +69,6 @@ var knownFailures = map[string]knownFailure{
 	"TestMaxIntervalOverlapsBeforeTrue": {group: "G3i", errs: false, suite: `1.0.. invalid="" outputs=["true"]`},
 	"TestMaxIntervalOverlapsTrue":       {group: "G3i", errs: false, suite: `1.0.. invalid="" outputs=["true"]`},
 	"TestMaxIntervalStartsFalse":        {group: "G3i", errs: false, suite: `1.0.. invalid="" outputs=["false"]`},
-	"TestMeetsAfterNull":                {group: "G3j", errs: false, suite: `1.0.. invalid="" outputs=["null"]`},
 	"TestPointFromMaxIntervalError":     {group: "G3i", errs: false, suite: `1.0.. invalid="true" outputs=[]`},
 	"TestUnionMaxInterval":              {group: "G3i", errs: false, suite: `1.0.. invalid="" outputs=["Interval[null, null]"]`},
 	// CqlListOperatorsTest.xml

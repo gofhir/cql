@@ -33,6 +33,7 @@ HAND = run("TestIntervalBoundsByHand")
 ORACLE = run("TestTheIntervalBoundsAreTheirOracle")
 EVAL = "eval/evaluator.go"
 PRECISION = "eval/interval_precision.go"
+EXTREME = "types/temporal_extreme.go"
 LOW = "if iv.Low == nil && iv.LowClosed {"
 HIGH = "if iv.High == nil && iv.HighClosed {"
 
@@ -54,10 +55,10 @@ mutations = [
      (PRECISION, "return extremeLike(iv.High, false), nil", "return extremeLike(iv.High, true), nil"), HAND,
      "duration in days of Interval[null, @2012-01-01] = -"),
     ("the maximum DateTime at the evaluation offset instead of UTC",
-     (PRECISION, 'fptypes.NewDateTime("9999-12-31T23:59:59.999Z")', 'fptypes.NewDateTime("9999-12-31T23:59:59.999-03:00")'), HAND,
+     (EXTREME, 'fptypes.NewDateTime("9999-12-31T23:59:59.999Z")', 'fptypes.NewDateTime("9999-12-31T23:59:59.999-03:00")'), HAND,
      "= 23, want 20"),
     ("the minimum DateTime at the evaluation offset instead of UTC",
-     (PRECISION, 'fptypes.NewDateTime("0001-01-01T00:00:00.000Z")', 'fptypes.NewDateTime("0001-01-01T00:00:00.000-03:00")'), HAND,
+     (EXTREME, 'fptypes.NewDateTime("0001-01-01T00:00:00.000Z")', 'fptypes.NewDateTime("0001-01-01T00:00:00.000-03:00")'), HAND,
      "want 0001-01-01T00:00:00.000Z"),
     ("start of stops using startOf",
      (EVAL, "v, err := startOf(iv)", "v, err := iv.Start()"), HAND,

@@ -1,6 +1,6 @@
 {
   "library": "corpus suitegaps.cql",
-  "sourceSha256": "c81e224ee41b8ce1143eedaaab07cb2146b01243867ef41db8d2f802f9585418",
+  "sourceSha256": "8cd1b90f99452a117e6be405f8157df85bfcb6cd1f0b0725406c5faa29bbe02f",
   "engine": "cql-execution 3.3.2, cql-exec-fhir 2.2.0",
   "evaluationDateTime": "2026-01-01T00:00:00.000-03:00",
   "results": {
@@ -43,10 +43,6 @@
       "value": true
     },
     "D25": null,
-    "D26": {
-      "type": "Boolean",
-      "value": false
-    },
     "D27": {
       "type": "Boolean",
       "value": true

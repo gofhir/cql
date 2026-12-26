@@ -8104,6 +8104,16 @@ func compareComponentsIn(left, right fptypes.Value, precision string, in *time.L
 
 	targetPrec := precisionIndex(precision)
 	explicitPrecision := targetPrec >= 0
+	// Seconds and milliseconds are one precision, a Decimal, and an absent
+	// millisecond is .0 (CQL 1.5.3, Author's Guide, "Comparing Dates and Times",
+	// https://cql.hl7.org/N1A/02-authorsguide.html): without a precision stated,
+	// two values that write the second or the millisecond are read through the
+	// millisecond, and neither lacks it. A precision stated stops where it says,
+	// and `millisecond of` still finds a millisecond a value does not write.
+	secondOrFiner := !explicitPrecision && lMaxPrec >= precisionIndex("second") && rMaxPrec >= precisionIndex("second")
+	if secondOrFiner {
+		lMaxPrec, rMaxPrec = precisionIndex("millisecond"), precisionIndex("millisecond")
+	}
 	if !explicitPrecision {
 		// No precision specified: use minimum of both precisions
 		targetPrec = lMaxPrec

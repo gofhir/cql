@@ -175,6 +175,11 @@ func TestMeetsAtTheEdgeOfAType(t *testing.T) {
 		{"Interval[maximum Long, maximum Long] meets before Interval[maximum Long, maximum Long]", "false"},
 		{"Interval[@T23:59:59.999, @T23:59:59.999] meets before Interval[@T23:59:59.999, @T23:59:59.999]", "false"},
 		{"Interval[@9999-12-31, @9999-12-31] meets before Interval[@9999-12-31, @9999-12-31]", "false"},
+		// meets after asks for the successor of the ending point, and at the
+		// last value of a type there is none: Successor is null there (plan 013),
+		// so the equality and the phrase are null (plan 032).
+		{"Interval[@T23:59:59.999, @T23:59:59.999] meets after Interval[@T23:59:59.999, @T23:59:59.999]", "null"},
+		{"Interval[@9999-12-31, @9999-12-31] meets after Interval[@9999-12-31, @9999-12-31]", "null"},
 		{"Interval[99999999999999999999.99999999 'g', 99999999999999999999.99999999 'g'] meets before Interval[99999999999999999999.99999999 'g', 99999999999999999999.99999999 'g']", "false"},
 		{"collapse { Interval[0.0, 99999999999999999999.99999998], Interval[maximum Decimal, maximum Decimal] }",
 			"{Interval[0.0, 99999999999999999999.99999999]}"},
@@ -274,6 +279,68 @@ func TestAnImportedSuccessorAtTheEdgeIsNull(t *testing.T) {
 		}
 		if s := valueString(got); s != tt.want {
 			t.Errorf("%s from ELM = %s, want %s", tt.expr, s, tt.want)
+		}
+	}
+}
+
+// TestMeetsReadsAClosedNullBoundAsTheExtremeOfItsType: Start and End give a closed null
+// bound the minimum or the maximum value of the point type (CQL 1.5.3,
+// https://cql.hl7.org/N1A/09-b-cqlreference.html#start, #end), and meets is
+// `before or after` over them (https://cql.hl7.org/N1A/09-b-cqlreference.html#meets), so for
+// a number the null bound is a point like any other: Start(A) = minimum Integer is not
+// Successor(10) = 11, and End(A) = 5 is not Predecessor(7) = 6, and the answer is false, as
+// it was before plan 032's addendum. An open null bound is unknown, so what rests on it is
+// null. The extreme of a Quantity is a decimal with the default unit 1 (Minimum, Maximum,
+// 1.5.3), which cannot be equal to a quantity of 'g': that half is null, a known residual
+// against main (false), which read the null bound as no point.
+func TestMeetsReadsAClosedNullBoundAsTheExtremeOfItsType(t *testing.T) {
+	for _, tt := range []struct{ expr, want string }{
+		{"Interval[null as Integer, 5] meets after Interval[7, 10]", "false"},
+		{"Interval[null as Integer, 5] meets before Interval[7, 10]", "false"},
+		{"Interval[null as Integer, 5] meets Interval[7, 10]", "false"},
+		// The other direction: 7 is not Successor(5) = 6. (Predecessor(minimum Integer) is null in
+		// the text, but an Integer and a Long are one value type here, and only the static type
+		// tells the edge of an Integer: the answer of `meets before` is out of this test.)
+		{"Interval[7, 10] meets after Interval[null as Integer, 5]", "false"},
+		// A closed null high: End(A) = maximum Integer is not 2, and 1 = Successor(0).
+		{"Interval[1, null as Integer] meets before Interval[3, 4]", "false"},
+		{"Interval[1, null as Integer] meets after Interval[-3, 0]", "true"},
+		{"Interval[1, 5] meets Interval[6, null as Integer]", "true"},
+		{"Interval[null as Decimal, 5.0] meets Interval[7.0, 10.0]", "false"},
+		{"Interval[null as Decimal, 5.0] meets after Interval[7.0, 10.0]", "false"},
+		{"Interval[7.0, 10.0] meets after Interval[null as Decimal, 5.0]", "false"},
+		{"Interval[null as Long, 5L] meets Interval[7L, 10L]", "false"},
+		// A Long: a closed null bound is the extreme of Long, whatever the other bound is. Neither
+		// -2147483648 nor 2147483647 is the minimum or the maximum of a Long, so none of these meets.
+		{"Interval[null as Long, 5L] meets after Interval[-2147483650L, -2147483649L]", "false"},
+		{"Interval[null as Long, 5L] meets Interval[-2147483650L, -2147483649L]", "false"},
+		{"Interval[1L, null as Long] meets before Interval[2147483648L, 2147483650L]", "false"},
+		{"Interval[1L, null as Long] meets Interval[2147483648L, 2147483650L]", "false"},
+		// An Integer control keeps its answer.
+		{"Interval[null as Integer, 5] meets after Interval[-3, -2]", "false"},
+		{"Interval[1, null as Integer] meets before Interval[2147483647, 2147483647]", "false"},
+		// An open null bound is unknown: the half that reads it is null.
+		{"Interval(null as Integer, 5] meets before Interval[7, 10]", "false"},
+		{"Interval(null as Integer, 5] meets after Interval[7, 10]", "null"},
+		{"Interval(null as Integer, 5] meets Interval[7, 10]", "null"},
+		{"Interval(null as Decimal, 5.0] meets Interval[7.0, 10.0]", "null"},
+		// A Quantity: the minimum has the unit 1, not 'g', so the half that reads it is null.
+		// With the unit 1 of the other bound the extreme is a quantity like any other: the text
+		// gives false, not null.
+		{"Interval[null as Quantity, 5 '1'] meets Interval[7 '1', 10 '1']", "false"},
+		{"Interval[null as Quantity, 5 '1'] meets before Interval[7 '1', 10 '1']", "false"},
+		{"Interval[null as Quantity, 5 '1'] meets after Interval[7 '1', 10 '1']", "false"},
+		{"Interval[7 '1', 10 '1'] meets Interval[null as Quantity, 5 '1']", "false"},
+		{"Interval[7 '1', 10 '1'] meets after Interval[null as Quantity, 5 '1']", "false"},
+		{"Interval[1 '1', null as Quantity] meets Interval[3 '1', 4 '1']", "false"},
+		{"Interval[3 '1', 4 '1'] meets Interval[1 '1', null as Quantity]", "false"},
+		{"Interval[3 '1', 4 '1'] meets before Interval[1 '1', null as Quantity]", "false"},
+		{"Interval[null as Quantity, 5 'g'] meets before Interval[7 'g', 10 'g']", "false"},
+		{"Interval[null as Quantity, 5 'g'] meets after Interval[7 'g', 10 'g']", "null"},
+		{"Interval[null as Quantity, 5 'g'] meets Interval[7 'g', 10 'g']", "null"},
+	} {
+		if got := evalAtTheEdge(t, tt.expr); got != tt.want {
+			t.Errorf("%s = %s, want %s", tt.expr, got, tt.want)
 		}
 	}
 }

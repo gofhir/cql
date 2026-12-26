@@ -143,14 +143,15 @@ func TestLiteralsAssumeTheRequestOffset(t *testing.T) {
 		}
 	}
 
-	// And a pair that lands on one instant at UTC is unknown there rather than
-	// equal, because the two are specified to different precisions — while away
-	// from UTC they differ in the hour and the precision never comes up.
+	// And a pair that lands on one instant at UTC is equal there: the second and
+	// the millisecond are one precision, a Decimal, and an absent millisecond is
+	// .0 (CQL 1.5.3, Author's Guide, "Comparing Dates and Times"; plan 032) —
+	// while away from UTC they differ in the hour.
 	for _, tt := range []struct {
 		offset int
 		want   string
 	}{
-		{0, "null"},
+		{0, "true"},
 		{-5, "false"},
 		{9, "false"},
 	} {

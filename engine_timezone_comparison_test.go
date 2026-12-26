@@ -68,11 +68,12 @@ func TestComparisonAcrossWrittenTimezone(t *testing.T) {
 		{"@2020-03-05T10:00:00Z < @2021-01-01T00:00:00.0Z", "true"},
 		{"@2020-03-05T10:00:00 < @2021-01-01T00:00:00.0", "true"},
 		{"@2020-03-05T10:00:00Z = @2020-03-05T10:00:00Z", "true"},
-		// And a genuine precision mismatch is still one. CQL keeps millisecond a
-		// precision of its own, so a value written to the second and one written
-		// to the millisecond are specified differently and comparing them is
-		// unknown — offsets or no offsets.
-		{"@2020-03-05T10:00:00Z = @2020-03-05T10:00:00.500Z", "null"},
+		// And a genuine precision mismatch is still one: a value written to the
+		// minute and one written to the millisecond are specified differently and
+		// comparing them is unknown — offsets or no offsets. The second and the
+		// millisecond are one precision (plan 032), so that pair is decided.
+		{"@2020-03-05T10:00Z = @2020-03-05T10:00:00.500Z", "null"},
+		{"@2020-03-05T10:00:00Z = @2020-03-05T10:00:00.500Z", "false"},
 		{"@2020-01-01 = @2020-01-01T00:00:00.0", "null"},
 	} {
 		got, err := evalCQL(t, tt.expr)
@@ -198,8 +199,8 @@ func TestOneOrderAcrossEveryOperator(t *testing.T) {
 // settled by comparison — two DateTimes specified to different precisions.
 func TestMinMaxKeepATotalOrderPlacesEveryPair(t *testing.T) {
 	const (
-		a = "@2017-09-01T00:00:00"     // second precision
-		b = "@2017-09-01T00:00:00.000" // millisecond precision
+		a = "@2017-09-01T00:00"        // minute precision
+		b = "@2017-09-01T00:00:00.000" // millisecond precision (a second against it is decided since plan 032)
 	)
 
 	// The premise: comparison declines this pair, and that has not changed.

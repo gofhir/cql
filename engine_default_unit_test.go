@@ -1349,8 +1349,10 @@ func TestTheOneSuccessorReadsEveryPointTypeTheSameWay(t *testing.T) {
 		{"Interval[@0001-01-01, @0001-01-02] meets Interval[@0001-01-03, @0001-01-04]", "true"},
 		{"Interval[@9999-12-01, @9999-12-31] except Interval[@9999-12-31, @9999-12-31]",
 			"Interval[9999-12-01, 9999-12-30]"},
-		// Sharing a bound is overlapping, not meeting, at either end of the day.
-		{"Interval[@T22:00:00, @T23:59:59] meets Interval[@T23:59:59, @T23:59:59]", "false"},
+		// Meets is the formula only, with no overlap exception: before is false (23:59:59 is not
+		// 23:59:58) and after is null, as the successor of the last second of the day does not
+		// exist, so false or null is null.
+		{"Interval[@T22:00:00, @T23:59:59] meets Interval[@T23:59:59, @T23:59:59]", "null"},
 	} {
 		if got := evalDefaultUnit(t, tt.expr); got != tt.want {
 			t.Errorf("%s = %s, want %s", tt.expr, got, tt.want)

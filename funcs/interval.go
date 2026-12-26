@@ -1,6 +1,9 @@
 package funcs
 
 import (
+	"errors"
+	"math"
+
 	fptypes "github.com/gofhir/fhirpath/types"
 
 	cqltypes "github.com/gofhir/cql/types"
@@ -388,43 +391,179 @@ func intervalEndMeetsStart(aHigh fptypes.Value, aHighClosed bool, bLow fptypes.V
 	return false
 }
 
-// IntervalMeets checks if interval a meets interval b (a.high = b.low or a.low = b.high).
+// IntervalMeets checks if interval a meets interval b: a meets before b, or a
+// meets after b, with the `or` of three values.
+//
+// CQL 1.5.3, Appendix B, Meets (https://cql.hl7.org/N1A/09-b-cqlreference.html#meets):
+// "the ending point of the first interval is equal to the predecessor of the
+// starting point of the second, or if the starting point of the first interval is
+// equal to the successor of the ending point of the second". A true half settles
+// the answer even where the other is unknown: true or null is true.
 func IntervalMeets(a, b cqltypes.Interval) (fptypes.Value, error) {
-	// If any bound involved in the meets check is null, result is null
-	// (we need both endpoints that could touch to be known)
-	if a.High == nil && a.Low == nil {
-		return nil, nil
-	}
-	if b.High == nil && b.Low == nil {
-		return nil, nil
-	}
-	// For a meets b: a.High meets b.Low (need both non-null)
-	// For b meets a: b.High meets a.Low (need both non-null)
-	aCanMeetB := a.High != nil && b.Low != nil
-	bCanMeetA := b.High != nil && a.Low != nil
-	if !aCanMeetB && !bCanMeetA {
-		// Cannot determine meets relationship with null bounds
-		return nil, nil
-	}
-
-	// Check if they overlap first - if they overlap, they don't meet
-	overlaps, err := a.Overlaps(b)
+	before, err := intervalMeetsPoints(a, b, false)
 	if err != nil {
-		if cqltypes.UndecidableComparison(err) {
+		return nil, err
+	}
+	after, err := intervalMeetsPoints(b, a, true)
+	if err != nil {
+		return nil, err
+	}
+	return threeValuedOr(before, after), nil
+}
+
+// threeValuedOr is `or` over answers that are a Boolean or null.
+func threeValuedOr(a, b fptypes.Value) fptypes.Value {
+	var unknown bool
+	for _, v := range []fptypes.Value{a, b} {
+		if v == nil {
+			unknown = true
+		} else if t, ok := v.(fptypes.Boolean); ok && t.Bool() {
+			return v
+		}
+	}
+	if unknown {
+		return nil
+	}
+	return fptypes.NewBoolean(false)
+}
+
+// meetingPoint is the starting or the ending point of an interval as the meets
+// operators read it: the first or the last point it includes (Start and End,
+// CQL 1.5.3, https://cql.hl7.org/N1A/09-b-cqlreference.html#start), so an open
+// bound is stepped inwards at the precision it writes; a closed null bound is
+// the minimum or the maximum of the point type, of the type of the other bound
+// (closedNullPoint); and an open null bound is unknown, as is a bound at the
+// limit of its type that cannot be stepped inwards. An unknown point is nil.
+func meetingPoint(iv cqltypes.Interval, end bool) (fptypes.Value, error) {
+	bound, closed := iv.Low, iv.LowClosed
+	if end {
+		bound, closed = iv.High, iv.HighClosed
+	}
+	if bound == nil {
+		other := iv.High
+		if end {
+			other = iv.Low
+		}
+		if closed {
+			return closedNullPoint(other, end), nil
+		}
+		return nil, nil
+	}
+	var point fptypes.Value
+	var err error
+	if end {
+		point, err = iv.End()
+	} else {
+		point, err = iv.Start()
+	}
+	return pointOrUnknown(point, err)
+}
+
+// closedNullPoint is the minimum or the maximum of the point type that a closed null
+// bound stands for in Start and End (CQL 1.5.3,
+// https://cql.hl7.org/N1A/09-b-cqlreference.html#start), the type being the one of the
+// other bound. An integer-valued bound always takes the extreme of Long: an Integer and a
+// Long are one value type here, so the other bound cannot tell which one the interval is,
+// and the extreme of Long is the one that cannot be mistaken. For an Integer interval the
+// answer does not change, because no Integer point, and no step of one from one, equals
+// the minimum or the maximum of a Long. A Quantity's extreme is the extreme decimal with
+// the default unit `1` (Minimum, Maximum, 1.5.3), whatever the unit of the other bound is;
+// it is compared through the equality of `=`, so it is null only where the units are not
+// comparable. The extreme of a type with none is unknown.
+func closedNullPoint(other fptypes.Value, maximum bool) fptypes.Value {
+	switch other.(type) {
+	case fptypes.Integer:
+		if maximum {
+			return fptypes.NewInteger(math.MaxInt64)
+		}
+		return fptypes.NewInteger(math.MinInt64)
+	case fptypes.Decimal:
+		return extremeDecimal(maximum)
+	case fptypes.Quantity:
+		return fptypes.NewQuantityFromDecimal(extremeDecimal(maximum).Value(), "1")
+	}
+	return cqltypes.ExtremeLike(other, maximum)
+}
+
+// extremeDecimal is the minimum or the maximum Decimal.
+func extremeDecimal(maximum bool) fptypes.Decimal {
+	if maximum {
+		return fptypes.NewDecimalFromDecimal(maxDecimal)
+	}
+	return fptypes.NewDecimalFromDecimal(maxDecimal.Neg())
+}
+
+// pointOrUnknown reads a step past the limit of its type as no point: the
+// successor and the predecessor are null there (Successor, Predecessor).
+func pointOrUnknown(point fptypes.Value, err error) (fptypes.Value, error) {
+	if err != nil {
+		if errors.Is(err, cqltypes.ErrPastRange) {
 			return nil, nil
 		}
 		return nil, err
 	}
-	if overlaps {
-		return fptypes.NewBoolean(false), nil
+	return point, nil
+}
+
+// meetsAt is the answer of `x = Predecessor(y)` for meetsBefore, and of
+// `x = Successor(y)` for meetsAfter: the point is moved one step of the
+// precision it writes, and the equality is the one of `=`, so a pair that
+// differs in precision and agrees on all it shares is null.
+func meetsAt(x, y fptypes.Value, successor bool) (fptypes.Value, error) {
+	if x == nil || y == nil {
+		return nil, nil
 	}
-	if aCanMeetB && intervalEndMeetsStart(a.High, a.HighClosed, b.Low, b.LowClosed) {
-		return fptypes.NewBoolean(true), nil
+	if cqltypes.HasSuccessor(y) {
+		var err error
+		step := cqltypes.Predecessor
+		if successor {
+			step = cqltypes.Successor
+		}
+		if y, err = pointOrUnknown(step(y)); err != nil || y == nil {
+			return nil, err
+		}
 	}
-	if bCanMeetA && intervalEndMeetsStart(b.High, b.HighClosed, a.Low, a.LowClosed) {
-		return fptypes.NewBoolean(true), nil
+	equal, known, err := pointsEqual(x, y)
+	if err != nil || !known {
+		return nil, err
 	}
-	return fptypes.NewBoolean(false), nil
+	return fptypes.NewBoolean(equal), nil
+}
+
+// pointsEqual is the equality of `=` for two points: known is false where `=` is null,
+// which is two temporals that cannot be settled because one writes a precision the
+// other does not and they agree on all they share, or an offset, and two quantities of
+// other dimensions.
+func pointsEqual(a, b fptypes.Value) (equal, known bool, err error) {
+	cmp, err := compareVals(a, b)
+	if err != nil {
+		if cqltypes.UndecidableComparison(err) {
+			return false, false, nil
+		}
+		return false, false, err
+	}
+	return cmp == 0, true, nil
+}
+
+// intervalMeetsPoints reads the ending point of one interval against the starting
+// point of the other. Without successor, the ending point of ending is equal to
+// the predecessor of the starting point of starting (meets before); with it, the
+// starting point of starting is equal to the successor of the ending point of
+// ending (meets after).
+func intervalMeetsPoints(ending, starting cqltypes.Interval, successor bool) (fptypes.Value, error) {
+	end, err := meetingPoint(ending, true)
+	if err != nil {
+		return nil, err
+	}
+	start, err := meetingPoint(starting, false)
+	if err != nil {
+		return nil, err
+	}
+	if successor {
+		// after: Start(starting) = Successor(End(ending)); the arguments are the other way.
+		return meetsAt(start, end, true)
+	}
+	return meetsAt(end, start, false)
 }
 
 // compareVals is the one place this package orders two values, so routing it

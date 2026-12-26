@@ -1,0 +1,1070 @@
+D1	Boolean false
+D10	Boolean true
+D100	Boolean true
+D1000	null
+D1001	Boolean false
+D1002	Boolean false
+D1003	Boolean false
+D1004	null
+D1005	null
+D1006	Boolean false
+D1007	Boolean false
+D1008	null
+D1009	null
+D101	Boolean true
+D1010	Boolean false
+D1011	null
+D1012	null
+D1013	Boolean false
+D1014	null
+D1015	null
+D1016	null
+D1017	Boolean false
+D1018	Boolean false
+D1019	Boolean false
+D102	Boolean true
+D1020	Boolean false
+D1021	Boolean true
+D1022	Boolean true
+D1023	null
+D1024	null
+D1025	null
+D1026	null
+D1027	null
+D1028	null
+D1029	null
+D103	Boolean true
+D1030	null
+D1031	Boolean false
+D1032	null
+D1033	Boolean false
+D1034	null
+D1035	Boolean false
+D1036	null
+D1037	null
+D1038	Boolean true
+D1039	Boolean true
+D104	Boolean true
+D1040	Boolean true
+D1041	Boolean false
+D1042	Boolean true
+D1043	Boolean false
+D1044	Boolean true
+D1045	Boolean true
+D1046	Boolean true
+D1047	Boolean false
+D1048	Boolean true
+D1049	Boolean false
+D105	Boolean false
+D1050	Boolean true
+D1051	Boolean true
+D1052	Boolean true
+D1053	Boolean false
+D1054	Boolean true
+D1055	Boolean true
+D1056	null
+D1057	Boolean false
+D1058	null
+D1059	Boolean true
+D106	Boolean false
+D1060	Boolean true
+D1061	null
+D1062	Boolean false
+D1063	Boolean true
+D1064	Boolean true
+D1065	Boolean false
+D1066	Boolean true
+D1067	Boolean true
+D1068	null
+D1069	Boolean true
+D107	Boolean false
+D1070	Boolean true
+D108	Boolean false
+D109	Boolean true
+D11	Boolean false
+D110	Boolean true
+D111	Boolean false
+D112	Boolean false
+D113	Boolean false
+D114	Boolean false
+D115	Boolean true
+D116	Boolean false
+D117	Boolean true
+D118	Boolean true
+D119	Boolean false
+D12	Boolean true
+D120	Boolean false
+D121	Boolean true
+D122	Boolean true
+D123	Boolean true
+D124	Boolean true
+D125	Boolean false
+D126	Boolean false
+D127	null
+D128	null
+D129	null
+D13	Boolean false
+D130	null
+D131	null
+D132	Boolean true
+D133	Boolean true
+D134	Boolean true
+D135	Boolean true
+D136	Boolean false
+D137	Boolean false
+D138	Boolean false
+D139	Boolean false
+D14	Boolean true
+D140	Boolean true
+D141	Boolean true
+D142	Boolean true
+D143	Boolean false
+D144	Boolean false
+D145	Boolean false
+D146	Boolean true
+D147	Boolean false
+D148	Boolean true
+D149	Boolean false
+D15	Boolean true
+D150	Boolean true
+D151	Boolean false
+D152	Boolean true
+D153	Boolean true
+D154	Boolean false
+D155	Boolean false
+D156	Boolean false
+D157	Boolean false
+D158	Boolean true
+D159	Boolean true
+D16	Boolean false
+D160	Boolean false
+D161	Boolean false
+D162	Boolean true
+D163	Boolean true
+D164	Boolean true
+D165	Boolean true
+D166	Boolean false
+D167	Boolean false
+D168	Boolean true
+D169	Boolean true
+D17	Boolean false
+D170	Boolean true
+D171	Boolean true
+D172	Boolean true
+D173	Boolean true
+D174	Boolean false
+D175	Boolean false
+D176	Boolean false
+D177	Boolean false
+D178	Boolean true
+D179	Boolean true
+D18	Boolean false
+D180	Boolean false
+D181	Boolean false
+D182	Boolean false
+D183	Boolean false
+D184	Boolean true
+D185	Boolean false
+D186	Boolean true
+D187	Boolean true
+D188	Boolean false
+D189	Boolean false
+D19	Boolean false
+D190	Boolean true
+D191	Boolean true
+D192	Boolean true
+D193	Boolean true
+D194	Boolean false
+D195	Boolean false
+D196	null
+D197	null
+D198	null
+D199	null
+D2	Boolean true
+D20	Boolean true
+D200	null
+D201	Boolean true
+D202	Boolean true
+D203	Boolean true
+D204	Boolean true
+D205	Boolean false
+D206	Boolean false
+D207	Boolean false
+D208	Boolean false
+D209	Boolean true
+D21	Boolean true
+D210	Boolean true
+D211	Boolean true
+D212	Boolean false
+D213	Boolean false
+D214	Boolean false
+D215	Boolean true
+D216	Boolean false
+D217	Boolean true
+D218	Boolean false
+D219	Boolean true
+D22	Boolean false
+D220	Boolean false
+D221	Boolean true
+D222	Boolean true
+D223	Boolean false
+D224	Boolean false
+D225	Boolean false
+D226	Boolean false
+D227	Boolean true
+D228	Boolean true
+D229	Boolean false
+D23	Boolean false
+D230	Boolean false
+D231	Boolean true
+D232	Boolean true
+D233	Boolean true
+D234	Boolean true
+D235	Boolean false
+D236	Boolean false
+D237	Boolean true
+D238	Boolean true
+D239	Boolean true
+D24	Boolean true
+D240	Boolean true
+D241	Boolean true
+D242	Boolean true
+D243	Boolean false
+D244	Boolean false
+D245	Boolean false
+D246	Boolean false
+D247	Boolean true
+D248	Boolean true
+D249	Boolean false
+D25	Boolean true
+D250	Boolean false
+D251	Boolean false
+D252	Boolean false
+D253	Boolean true
+D254	Boolean false
+D255	Boolean true
+D256	Boolean true
+D257	Boolean false
+D258	Boolean false
+D259	Boolean true
+D26	Boolean true
+D260	Boolean true
+D261	Boolean true
+D262	Boolean true
+D263	Boolean false
+D264	Boolean false
+D265	null
+D266	null
+D267	null
+D268	null
+D269	null
+D27	Boolean true
+D270	Boolean true
+D271	Boolean true
+D272	Boolean true
+D273	Boolean true
+D274	Boolean false
+D275	Boolean false
+D276	Boolean false
+D277	Boolean false
+D278	Boolean true
+D279	Boolean true
+D28	Boolean false
+D280	Boolean true
+D281	Boolean false
+D282	Boolean false
+D283	Boolean false
+D284	Boolean true
+D285	Boolean false
+D286	Boolean true
+D287	Boolean false
+D288	Boolean true
+D289	Boolean false
+D29	Boolean false
+D290	Boolean true
+D291	Boolean true
+D292	Boolean false
+D293	Boolean false
+D294	Boolean false
+D295	Boolean false
+D296	Boolean true
+D297	Boolean true
+D298	Boolean false
+D299	Boolean false
+D3	Boolean true
+D30	Boolean true
+D300	Boolean true
+D301	Boolean true
+D302	Boolean true
+D303	Boolean true
+D304	Boolean false
+D305	Boolean false
+D306	Boolean true
+D307	Boolean true
+D308	Boolean true
+D309	Boolean true
+D31	Boolean true
+D310	Boolean true
+D311	Boolean true
+D312	Boolean false
+D313	Boolean false
+D314	Boolean false
+D315	Boolean false
+D316	Boolean true
+D317	Boolean true
+D318	Boolean false
+D319	Boolean false
+D32	Boolean true
+D320	Boolean false
+D321	Boolean false
+D322	Boolean true
+D323	Boolean false
+D324	Boolean true
+D325	Boolean true
+D326	Boolean false
+D327	Boolean false
+D328	Boolean true
+D329	Boolean true
+D33	Boolean true
+D330	Boolean true
+D331	Boolean true
+D332	Boolean false
+D333	Boolean false
+D334	null
+D335	null
+D336	null
+D337	null
+D338	null
+D339	Boolean true
+D34	Boolean true
+D340	Boolean true
+D341	Boolean true
+D342	Boolean false
+D343	Boolean false
+D344	Boolean false
+D345	null
+D346	null
+D347	null
+D348	null
+D349	null
+D35	Boolean true
+D350	Boolean true
+D351	Boolean true
+D352	Boolean true
+D353	Boolean true
+D354	null
+D355	null
+D356	null
+D357	null
+D358	null
+D359	null
+D36	Boolean false
+D360	null
+D361	Boolean true
+D362	null
+D363	null
+D364	null
+D365	null
+D366	null
+D367	null
+D368	Boolean true
+D369	Boolean true
+D37	Boolean false
+D370	Boolean true
+D371	Boolean true
+D372	null
+D373	null
+D374	null
+D375	null
+D376	null
+D377	null
+D378	null
+D379	Boolean true
+D38	Boolean false
+D380	null
+D381	Boolean false
+D382	Boolean false
+D383	Boolean true
+D384	Boolean true
+D385	null
+D386	Boolean true
+D387	Boolean true
+D388	Boolean false
+D389	null
+D39	Boolean false
+D390	Boolean true
+D391	Boolean false
+D392	null
+D393	Boolean false
+D394	Boolean true
+D395	Boolean false
+D396	Boolean true
+D397	Boolean true
+D398	Boolean true
+D399	Boolean true
+D4	Boolean true
+D40	Boolean true
+D400	Boolean true
+D401	Boolean true
+D402	Boolean true
+D403	Boolean true
+D404	Boolean true
+D405	Boolean false
+D406	Boolean false
+D407	Boolean true
+D408	Boolean false
+D409	Boolean false
+D41	Boolean true
+D410	Boolean true
+D411	Boolean true
+D412	Boolean true
+D413	Boolean true
+D414	Boolean true
+D415	Boolean false
+D416	Boolean false
+D417	Boolean true
+D418	Boolean false
+D419	Boolean true
+D42	Boolean false
+D420	Boolean true
+D421	Boolean false
+D422	Boolean true
+D423	Boolean true
+D424	Boolean false
+D425	Boolean true
+D426	Boolean false
+D427	Boolean true
+D428	Boolean true
+D429	Boolean true
+D43	Boolean false
+D430	Boolean true
+D431	Boolean true
+D432	Boolean false
+D433	Boolean false
+D434	Boolean false
+D435	Boolean false
+D436	Boolean true
+D437	Boolean true
+D438	Boolean true
+D439	Boolean false
+D44	Boolean false
+D440	Boolean true
+D441	Boolean true
+D442	Boolean false
+D443	Boolean true
+D444	Boolean true
+D445	Boolean true
+D446	Boolean true
+D447	Boolean true
+D448	Boolean false
+D449	Boolean true
+D45	Boolean false
+D450	Boolean true
+D451	null
+D452	Boolean true
+D453	Boolean true
+D454	Boolean false
+D455	Boolean true
+D456	Boolean false
+D457	Boolean true
+D458	Boolean true
+D459	Boolean false
+D46	Boolean true
+D460	Boolean true
+D461	null
+D462	List[Interval[Time 10:00:00, Time 10:00:00], Interval[Time 10:00:01, Time 10:00:01], Interval[Time 10:00:02, Time 10:00:02]]
+D463	List[Interval[Time 10:00:00.000, Time 10:00:00.000], Interval[Time 10:00:00.001, Time 10:00:00.001], Interval[Time 10:00:00.002, Time 10:00:00.002]]
+D464	List[Interval[Time 10:00:01, Time 10:00:01], Interval[Time 10:00:02, Time 10:00:02]]
+D465	List[Interval[Time 10:00:00.001, Time 10:00:00.001], Interval[Time 10:00:00.002, Time 10:00:00.002]]
+D466	List[Interval[Time 10:00:00, Time 10:00:00], Interval[Time 10:00:01, Time 10:00:01], Interval[Time 10:00:02, Time 10:00:02]]
+D467	List[Time 10:00:00, Time 10:00:01, Time 10:00:02]
+D468	Integer 3
+D469	List[Interval[Time 10:00:00, Time 11:00:00.000]]
+D47	Boolean false
+D470	Boolean true
+D471	Boolean true
+D472	Boolean true
+D473	Boolean true
+D474	Boolean true
+D475	Boolean true
+D476	Boolean true
+D477	Boolean false
+D478	Boolean false
+D479	Boolean true
+D48	Boolean true
+D480	Boolean false
+D481	Boolean false
+D482	Boolean true
+D483	Boolean true
+D484	Boolean true
+D485	Boolean true
+D486	Boolean true
+D487	Boolean false
+D488	Boolean false
+D489	Boolean true
+D49	Boolean true
+D490	Boolean false
+D491	Boolean true
+D492	Boolean true
+D493	Boolean false
+D494	Boolean true
+D495	Boolean true
+D496	Boolean false
+D497	Boolean true
+D498	Boolean false
+D499	Boolean true
+D5	Boolean false
+D50	Boolean false
+D500	Boolean true
+D501	Boolean true
+D502	Boolean true
+D503	Boolean true
+D504	Boolean false
+D505	Boolean false
+D506	Boolean false
+D507	Boolean false
+D508	Boolean true
+D509	Boolean true
+D51	Boolean false
+D510	Boolean true
+D511	Boolean false
+D512	Boolean true
+D513	Boolean true
+D514	Boolean false
+D515	Boolean true
+D516	Boolean true
+D517	Boolean true
+D518	Boolean true
+D519	Boolean true
+D52	Boolean true
+D520	Boolean false
+D521	Boolean true
+D522	Boolean true
+D523	null
+D524	Boolean true
+D525	Boolean true
+D526	Boolean false
+D527	Boolean true
+D528	Boolean false
+D529	Boolean true
+D53	Boolean true
+D530	Boolean true
+D531	Boolean false
+D532	Boolean true
+D533	null
+D534	Integer 3
+D535	Boolean true
+D536	Boolean false
+D537	Boolean true
+D538	Boolean true
+D539	Boolean true
+D54	Boolean true
+D540	Boolean true
+D541	Boolean false
+D542	Boolean true
+D543	Boolean true
+D544	Boolean true
+D545	Integer 2
+D546	Integer 2
+D547	Integer 1
+D548	Integer 1
+D549	Integer 1
+D55	Boolean true
+D550	Integer 0
+D551	Integer 1
+D552	Boolean true
+D553	Integer 2
+D554	Boolean true
+D555	Boolean true
+D556	Boolean true
+D557	Boolean true
+D558	Boolean true
+D559	Boolean true
+D56	Boolean false
+D560	Boolean true
+D561	Boolean true
+D562	Boolean true
+D563	Boolean true
+D564	Boolean true
+D565	Boolean true
+D566	Boolean false
+D567	Boolean true
+D568	Integer 1
+D569	Integer 2
+D57	Boolean false
+D570	Boolean true
+D571	Boolean true
+D572	Boolean true
+D573	Boolean false
+D574	Boolean true
+D575	Boolean true
+D576	Boolean true
+D577	Boolean true
+D578	Boolean false
+D579	Boolean true
+D58	null
+D580	Boolean true
+D581	Boolean true
+D582	Integer 2
+D583	Integer 2
+D584	Integer 1
+D585	Integer 1
+D586	Integer 1
+D587	Integer 0
+D588	Integer 1
+D589	Boolean true
+D59	null
+D590	Integer 2
+D591	Boolean true
+D592	Boolean true
+D593	Boolean true
+D594	Boolean true
+D595	Boolean true
+D596	Boolean true
+D597	Boolean true
+D598	Boolean true
+D599	Boolean true
+D6	Boolean false
+D60	null
+D600	Boolean true
+D601	Boolean true
+D602	Boolean true
+D603	Boolean false
+D604	Boolean true
+D605	Integer 1
+D606	Integer 2
+D607	Boolean true
+D608	Boolean true
+D609	Boolean true
+D61	null
+D610	Boolean false
+D611	Boolean true
+D612	Boolean true
+D613	null
+D614	Boolean true
+D615	Boolean true
+D616	Boolean false
+D617	Boolean true
+D618	Boolean true
+D619	Boolean true
+D62	null
+D620	Boolean true
+D621	Boolean false
+D622	Boolean true
+D623	null
+D624	Boolean true
+D625	Boolean false
+D626	Boolean true
+D627	Boolean true
+D628	Boolean false
+D629	Boolean true
+D63	Boolean true
+D630	Boolean true
+D631	Boolean true
+D632	Boolean true
+D633	Boolean true
+D634	Boolean false
+D635	null
+D636	Boolean true
+D637	Boolean true
+D638	Boolean true
+D639	Boolean true
+D64	Boolean true
+D640	Boolean false
+D641	Boolean false
+D642	Boolean true
+D643	Boolean false
+D644	Boolean true
+D645	Boolean false
+D646	Integer 10
+D647	Integer 10
+D648	Integer 20
+D649	Integer 10
+D65	Boolean true
+D650	Integer 20
+D651	Integer 15
+D652	Integer 10
+D653	Integer 0
+D654	Integer 5
+D655	Integer 0
+D656	Integer 10
+D657	Integer 5
+D658	Integer 0
+D659	Boolean true
+D66	Boolean true
+D660	Boolean true
+D661	Boolean false
+D662	Boolean true
+D663	Boolean true
+D664	Integer 10
+D665	Integer 10
+D666	Integer 5
+D667	Integer 5
+D668	Boolean true
+D669	Integer 40
+D67	Boolean false
+D670	Integer 40
+D671	Integer 80
+D672	Integer 40
+D673	Integer 80
+D674	Integer 60
+D675	Integer 40
+D676	Integer 0
+D677	Integer 20
+D678	Integer 0
+D679	Integer 40
+D68	Boolean false
+D680	Integer 20
+D681	Integer 0
+D682	Boolean true
+D683	Boolean true
+D684	Boolean false
+D685	Boolean true
+D686	Boolean true
+D687	Integer 40
+D688	Integer 40
+D689	Integer 20
+D69	Boolean false
+D690	Integer 20
+D691	Boolean true
+D692	Integer 10
+D693	Integer 10
+D694	Integer 20
+D695	Integer 10
+D696	Integer 20
+D697	Integer 15
+D698	Integer 10
+D699	Integer 0
+D7	Boolean false
+D70	Boolean false
+D700	Integer 5
+D701	Integer 0
+D702	Integer 10
+D703	Integer 5
+D704	Integer 0
+D705	Boolean true
+D706	Boolean true
+D707	Boolean false
+D708	Boolean true
+D709	Boolean true
+D71	Boolean true
+D710	Integer 10
+D711	Integer 10
+D712	Integer 5
+D713	Integer 5
+D714	Boolean true
+D715	Integer 40
+D716	Integer 40
+D717	Integer 80
+D718	Integer 40
+D719	Integer 80
+D72	Boolean true
+D720	Integer 60
+D721	Integer 40
+D722	Integer 0
+D723	Integer 20
+D724	Integer 0
+D725	Integer 40
+D726	Integer 20
+D727	Integer 0
+D728	Boolean true
+D729	Boolean true
+D73	Boolean true
+D730	Boolean false
+D731	Boolean true
+D732	Boolean true
+D733	Integer 40
+D734	Integer 40
+D735	Integer 20
+D736	Integer 20
+D737	Boolean true
+D738	Integer 10
+D739	Integer 10
+D74	Boolean false
+D740	Integer 20
+D741	Integer 10
+D742	Integer 20
+D743	Integer 15
+D744	Integer 10
+D745	Integer 0
+D746	Integer 5
+D747	Integer 0
+D748	Integer 10
+D749	Integer 5
+D75	Boolean false
+D750	Integer 0
+D751	Boolean true
+D752	Boolean true
+D753	Boolean false
+D754	Boolean true
+D755	Boolean true
+D756	Integer 10
+D757	Integer 10
+D758	Integer 5
+D759	Integer 5
+D76	Boolean false
+D760	Boolean true
+D761	Integer 40
+D762	Integer 40
+D763	Integer 80
+D764	Integer 40
+D765	Integer 80
+D766	Integer 60
+D767	Integer 40
+D768	Integer 0
+D769	Integer 20
+D77	Boolean true
+D770	Integer 0
+D771	Integer 40
+D772	Integer 20
+D773	Integer 0
+D774	Boolean true
+D775	Boolean true
+D776	Boolean false
+D777	Boolean true
+D778	Boolean true
+D779	Integer 40
+D78	Boolean false
+D780	Integer 40
+D781	Integer 20
+D782	Integer 20
+D783	Boolean true
+D784	Boolean true
+D785	Boolean true
+D786	Boolean true
+D787	Boolean true
+D788	Boolean false
+D789	Boolean false
+D79	Boolean true
+D790	Boolean false
+D791	Boolean false
+D792	Boolean false
+D793	Boolean false
+D794	Boolean false
+D795	Boolean false
+D796	Boolean false
+D797	Boolean false
+D798	Boolean false
+D799	Boolean false
+D8	Boolean true
+D80	Boolean false
+D800	Boolean true
+D801	Boolean false
+D802	Boolean true
+D803	Boolean true
+D804	Boolean false
+D805	Boolean true
+D806	Boolean true
+D807	Boolean false
+D808	Boolean false
+D809	Boolean true
+D81	Boolean true
+D810	Boolean true
+D811	Boolean true
+D812	Boolean false
+D813	Boolean false
+D814	Boolean true
+D815	Boolean true
+D816	Boolean true
+D817	Boolean false
+D818	Boolean false
+D819	Boolean true
+D82	Boolean false
+D820	Boolean false
+D821	Boolean false
+D822	Boolean true
+D823	null
+D824	null
+D825	Boolean false
+D826	Boolean false
+D827	Boolean false
+D828	Boolean false
+D829	null
+D83	Boolean true
+D830	null
+D831	Boolean false
+D832	Boolean true
+D833	Boolean true
+D834	Boolean true
+D835	null
+D836	null
+D837	null
+D838	null
+D839	Boolean false
+D84	Boolean true
+D840	Boolean false
+D841	Boolean false
+D842	null
+D843	null
+D844	Boolean false
+D845	Boolean false
+D846	null
+D847	null
+D848	Boolean false
+D849	null
+D85	Boolean false
+D850	null
+D851	Boolean false
+D852	null
+D853	null
+D854	null
+D855	null
+D856	null
+D857	Boolean false
+D858	Boolean false
+D859	Boolean true
+D86	Boolean false
+D860	Boolean true
+D861	Boolean true
+D862	Boolean true
+D863	Boolean true
+D864	Boolean true
+D865	Boolean false
+D866	Boolean false
+D867	Boolean false
+D868	Boolean false
+D869	Boolean false
+D87	Boolean false
+D870	Boolean false
+D871	Boolean false
+D872	Boolean false
+D873	Boolean false
+D874	Boolean false
+D875	Boolean false
+D876	Boolean false
+D877	Boolean true
+D878	Boolean false
+D879	Boolean true
+D88	Boolean false
+D880	Boolean true
+D881	Boolean false
+D882	Boolean true
+D883	Boolean true
+D884	Boolean false
+D885	Boolean false
+D886	Boolean true
+D887	Boolean true
+D888	Boolean true
+D889	Boolean false
+D89	Boolean true
+D890	Boolean false
+D891	Boolean true
+D892	Boolean true
+D893	Boolean true
+D894	Boolean false
+D895	Boolean false
+D896	Boolean true
+D897	Boolean false
+D898	Boolean false
+D899	Boolean true
+D9	Boolean false
+D90	Boolean true
+D900	null
+D901	null
+D902	Boolean false
+D903	Boolean false
+D904	Boolean false
+D905	Boolean false
+D906	null
+D907	null
+D908	Boolean false
+D909	Boolean true
+D91	Boolean false
+D910	Boolean true
+D911	Boolean true
+D912	null
+D913	null
+D914	null
+D915	null
+D916	Boolean false
+D917	Boolean false
+D918	Boolean false
+D919	null
+D92	Boolean false
+D920	null
+D921	Boolean false
+D922	Boolean false
+D923	null
+D924	null
+D925	Boolean false
+D926	null
+D927	null
+D928	Boolean false
+D929	null
+D93	Boolean true
+D930	null
+D931	null
+D932	Boolean false
+D933	Boolean false
+D934	Boolean false
+D935	Boolean false
+D936	Boolean true
+D937	Boolean true
+D938	Boolean true
+D939	Boolean true
+D94	Boolean true
+D940	Boolean true
+D941	Boolean true
+D942	Boolean true
+D943	Boolean true
+D944	Boolean true
+D945	Boolean true
+D946	Boolean false
+D947	Boolean false
+D948	Boolean false
+D949	Boolean false
+D95	Boolean true
+D950	Boolean false
+D951	Boolean false
+D952	Boolean false
+D953	Boolean true
+D954	Boolean false
+D955	Boolean true
+D956	Boolean false
+D957	Boolean false
+D958	Boolean false
+D959	Boolean false
+D96	Boolean true
+D960	Boolean false
+D961	Boolean false
+D962	Boolean true
+D963	Boolean false
+D964	Boolean true
+D965	Boolean true
+D966	Boolean false
+D967	Boolean true
+D968	Boolean true
+D969	Boolean false
+D97	Boolean false
+D970	Boolean false
+D971	Boolean true
+D972	Boolean true
+D973	Boolean true
+D974	Boolean false
+D975	Boolean false
+D976	Boolean true
+D977	Boolean true
+D978	Boolean true
+D979	Boolean false
+D98	Boolean false
+D980	Boolean false
+D981	Boolean true
+D982	Boolean false
+D983	Boolean false
+D984	Boolean true
+D985	null
+D986	null
+D987	Boolean false
+D988	Boolean false
+D989	Boolean false
+D99	Boolean true
+D990	Boolean false
+D991	null
+D992	null
+D993	Boolean false
+D994	Boolean true
+D995	Boolean true
+D996	Boolean true
+D997	null
+D998	null
+D999	null

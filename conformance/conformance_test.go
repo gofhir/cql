@@ -146,12 +146,28 @@ func TestConformance(t *testing.T) {
 	}
 }
 
-// upstreamContradictions are the tests whose expectations cannot all hold at once,
-// with the demonstration alongside each. They are not skipped: the engine still runs
+// upstreamContradictions are the tests whose expectations cannot be held to: either
+// they cannot all hold at once, or one contradicts the CQL 1.5.3 text (ADR 001,
+// docs/adr/001-semantica-cql-desde-su-especificacion.md: the semantics come from the
+// specification, and a case in which the suite contradicts it is recorded here, with
+// the demonstration alongside each). They are not skipped: the engine still runs
 // them and this file asserts that they still fail. When upstream corrects one, the
 // assertion trips and the entry has to go — a list that cleans itself rather than one
 // that quietly outlives its reason.
 var upstreamContradictions = map[string]string{
+	"TimeProperContainsNull": "expects null for `Interval[@T12:00:00.001, @T21:59:59.999] properly includes @T12:00:00`, " +
+		"but CQL 1.5.3 (Author's Guide, \"Comparing Dates and Times\", https://cql.hl7.org/N1A/02-authorsguide.html) " +
+		"compares \"with seconds and milliseconds treated as a single precision using a Decimal\", and a missing " +
+		"millisecond is .0 (Appendix B, DateTime and Time). 12:00:00 is before the starting point 12:00:00.001, so the " +
+		"interval does not include it: false. The controls with a stated precision (`second of`, `millisecond of`) " +
+		"agree with the text and pass. Plan 032.",
+	"TimeProperInNull": "expects null for `@T12:00:00 properly included in Interval[@T12:00:00.001, @T21:59:59.999]`, " +
+		"but under the same rule (Author's Guide, \"Comparing Dates and Times\"; Appendix B, DateTime and Time) " +
+		"12:00:00 is before the starting point 12:00:00.001: false. Plan 032.",
+	"DateTimeIncludedInNull": "expects null for `Interval [@2017-09-01T00:00:00, @2017-09-01T00:00:00] included in " +
+		"Interval [@2017-09-01T00:00:00.000, @2017-12-30T23:59:59.999]`, but under the same rule (Author's Guide, " +
+		"\"Comparing Dates and Times\"; Appendix B, DateTime and Time) 00:00:00 equals 00:00:00.000, so the interval " +
+		"is included: true. Plan 032.",
 	"DateTimeDurationBetweenUncertainInterval": "expects Interval[17,44] for `days between DateTime(2014, 1, 15) " +
 		"and DateTime(2014, 2)`, while DateTimeDurationBetweenUncertainMultiply squares the same expression and " +
 		"expects Interval[256,1936] and DateTimeDurationBetweenUncertainAdd doubles it and expects Interval[32,88]. " +
