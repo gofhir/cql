@@ -1,0 +1,817 @@
+D1	Quantity 4.00000001 'mg'
+D10	Quantity 4.00000001 '1'
+D100	null
+D101	null
+D102	null
+D103	null
+D104	null
+D105	null
+D106	Integer 2147483647
+D107	Integer 2147483647
+D108	null
+D109	Integer 2147483647
+D11	Quantity 4.00000001 'mg'
+D110	null
+D111	null
+D112	null
+D113	Integer 9223372036854775807
+D114	Integer 9223372036854775807
+D115	Integer 9223372036854775807
+D116	Integer 2000000000
+D117	null
+D118	null
+D119	null
+D12	Quantity 3.99999999 'mg'
+D120	null
+D121	null
+D122	null
+D123	Decimal 0.99999999
+D124	Quantity 0.99999999 'cm'
+D125	Decimal 3
+D126	Decimal 3.00000001
+D127	Decimal 3
+D128	Decimal 2.99999999
+D129	Decimal 1.00000001
+D13	Quantity 3.99999999 'mg'
+D130	Quantity 3.00000000 'mg'
+D131	Quantity 3.00000001 'mg'
+D132	Quantity 2.99999999 'mg'
+D133	Quantity 4.00000001 days
+D134	Decimal 3
+D135	Decimal 3.00000001
+D136	Decimal 3
+D137	Decimal 3.00000001
+D138	Quantity 100.00000001 'cm'
+D139	Quantity 100.00000001 'cm'
+D14	Quantity 0.99999999 'cm'
+D140	Quantity 100 'cm'
+D141	Quantity 100 'cm'
+D142	null
+D143	Integer 4
+D144	Integer 3
+D145	Integer 2
+D146	Integer 4
+D147	Integer 2
+D148	Integer 2147483647
+D149	Integer 9223372036854775807
+D15	Quantity -0.00000001 'mg'
+D150	null
+D151	null
+D152	null
+D153	null
+D154	Integer 1
+D155	Integer 4
+D156	Boolean true
+D157	Integer 1
+D158	Integer 3
+D159	Boolean true
+D16	Quantity 3.99999999 days
+D160	Integer 2
+D161	Integer 4
+D162	Integer 3
+D163	Boolean true
+D164	Integer 2
+D165	Integer 3
+D166	Boolean true
+D167	Integer 0
+D168	Integer 10
+D169	Integer 10
+D17	Quantity 3.99999999 'mg'
+D170	Integer 10
+D171	Integer 11
+D172	Boolean true
+D173	Integer 0
+D174	Integer 9
+D175	Integer 9
+D176	Integer 9
+D177	Integer 10
+D178	Boolean true
+D179	Integer 1
+D18	Decimal 4.00000001
+D180	Integer 10
+D181	Integer 9
+D182	Integer 9
+D183	Integer 10
+D184	Boolean true
+D185	Integer 1
+D186	Integer 9
+D187	Integer 8
+D188	Integer 8
+D189	Integer 9
+D19	Decimal 3.99999999
+D190	Boolean true
+D191	Integer -3
+D192	Integer 3
+D193	Integer 6
+D194	Integer 6
+D195	Integer 7
+D196	Boolean true
+D197	Integer -3
+D198	Integer 2
+D199	Integer 5
+D2	Quantity 4.00000001 'mg'
+D20	Integer 5
+D200	Integer 5
+D201	Integer 6
+D202	Boolean true
+D203	Integer -2
+D204	Integer 3
+D205	Integer 5
+D206	Integer 5
+D207	Integer 6
+D208	Boolean true
+D209	Integer -2
+D21	Integer 3
+D210	Integer 2
+D211	Integer 4
+D212	Integer 4
+D213	Integer 5
+D214	Boolean true
+D215	Integer 2
+D216	Integer 7
+D217	Integer 5
+D218	Integer 5
+D219	Integer 6
+D22	Quantity 4.00000001 'mg'
+D220	Boolean true
+D221	Integer 2
+D222	Integer 6
+D223	Integer 4
+D224	Integer 4
+D225	Integer 5
+D226	Boolean true
+D227	Integer 3
+D228	Integer 7
+D229	Integer 4
+D23	Quantity 7.99999999 'mg'
+D230	Integer 4
+D231	Integer 5
+D232	Boolean true
+D233	Integer 3
+D234	Integer 6
+D235	Integer 3
+D236	Integer 3
+D237	Integer 4
+D238	Boolean true
+D239	Integer -10
+D24	Quantity 4 'mg'
+D240	Integer -2
+D241	Integer 8
+D242	Integer 8
+D243	Integer 9
+D244	Boolean true
+D245	Integer -10
+D246	Integer -3
+D247	Integer 7
+D248	Integer 7
+D249	Integer 8
+D25	Quantity 8 'mg'
+D250	Boolean true
+D251	Integer -9
+D252	Integer -2
+D253	Integer 7
+D254	Integer 7
+D255	Integer 8
+D256	Boolean true
+D257	Integer -9
+D258	Integer -3
+D259	Integer 6
+D26	Boolean true
+D260	Integer 6
+D261	Integer 7
+D262	Boolean true
+D263	Integer 2
+D264	Integer 0
+D265	Integer 1
+D266	Integer -1
+D267	Integer 11
+D268	Integer 9
+D269	Integer -2
+D27	Boolean false
+D270	Integer -4
+D271	Integer 4
+D272	Integer 2
+D273	Integer 3
+D274	Integer 1
+D275	Integer 8
+D276	Integer 6
+D277	Integer -9
+D278	Integer -11
+D279	Integer -1
+D28	Boolean true
+D280	Integer -3
+D281	Integer 1
+D282	Integer 4
+D283	Boolean true
+D284	Integer 1
+D285	Integer 3
+D286	Integer 3
+D287	Boolean true
+D288	Integer 2
+D289	Integer 4
+D29	Boolean true
+D290	Integer 2
+D291	Integer 2
+D292	Integer 3
+D293	Boolean true
+D294	Integer 2
+D295	Integer 3
+D296	Boolean true
+D297	Integer 0
+D298	Integer 10
+D299	Integer 10
+D3	Quantity 4.50000001 'mg'
+D30	Boolean false
+D300	Integer 10
+D301	Integer 11
+D302	Boolean true
+D303	Integer 0
+D304	Integer 9
+D305	Integer 9
+D306	Integer 9
+D307	Integer 10
+D308	Boolean true
+D309	Integer 1
+D31	Boolean true
+D310	Integer 10
+D311	Integer 9
+D312	Integer 9
+D313	Integer 10
+D314	Boolean true
+D315	Integer 1
+D316	Integer 9
+D317	Integer 8
+D318	Integer 8
+D319	Integer 9
+D32	Boolean true
+D320	Boolean true
+D321	Integer -3
+D322	Integer 3
+D323	Integer 6
+D324	Integer 6
+D325	Integer 7
+D326	Boolean true
+D327	Integer -3
+D328	Integer 2
+D329	Integer 5
+D33	Boolean false
+D330	Integer 5
+D331	Integer 6
+D332	Boolean true
+D333	Integer -2
+D334	Integer 3
+D335	Integer 5
+D336	Integer 5
+D337	Integer 6
+D338	Boolean true
+D339	Integer -2
+D34	Decimal 2.99999999
+D340	Integer 2
+D341	Integer 4
+D342	Integer 4
+D343	Integer 5
+D344	Boolean true
+D345	Integer 3000000000
+D346	Integer 5000000000
+D347	Integer 2000000000
+D348	Integer 2000000001
+D349	Boolean true
+D35	Decimal 2.99999999
+D350	Integer 3000000000
+D351	Integer 4999999999
+D352	Integer 1999999999
+D353	Integer 1999999999
+D354	Integer 2000000000
+D355	Boolean true
+D356	Integer 3000000001
+D357	Integer 5000000000
+D358	Integer 1999999999
+D359	Integer 1999999999
+D36	Decimal 2.99999999
+D360	Integer 2000000000
+D361	Boolean true
+D362	Integer 3000000001
+D363	Integer 4999999999
+D364	Integer 1999999998
+D365	Integer 1999999998
+D366	Integer 1999999999
+D367	Boolean true
+D368	Integer 2
+D369	Integer 0
+D37	Decimal 2.99999999
+D370	Integer 5
+D371	Integer 3
+D372	Integer 1
+D373	Integer -1
+D374	Integer 11
+D375	Integer 9
+D376	Integer -2
+D377	Integer -4
+D378	Integer 4
+D379	Integer 2
+D38	Decimal 2.99999998
+D380	Integer 3000000001
+D381	Integer 2999999999
+D382	Integer 5000000001
+D383	Integer 4999999999
+D384	Decimal 1.0
+D385	Decimal 4.0
+D386	Boolean true
+D387	Decimal 1.0
+D388	Decimal 3.99999999
+D389	Boolean true
+D39	Decimal 2.99999998
+D390	Decimal 1.00000001
+D391	Decimal 4.0
+D392	Boolean true
+D393	Decimal 1.00000001
+D394	Decimal 3.99999999
+D395	Boolean true
+D396	Decimal 1.50
+D397	Decimal 2.5
+D398	Decimal 1
+D399	Decimal 1
+D4	Quantity 4.00000001 'mg'
+D40	Decimal 0.99999999
+D400	Decimal 1.00000001
+D401	Boolean true
+D402	Decimal 1.50
+D403	Decimal 2.49999999
+D404	Decimal 0.99999999
+D405	Decimal 0.99999999
+D406	Decimal 1
+D407	Boolean true
+D408	Decimal 1.50000001
+D409	Decimal 2.5
+D41	Decimal 0.99999999
+D410	Decimal 0.99999999
+D411	Decimal 0.99999999
+D412	Decimal 1
+D413	Boolean true
+D414	Decimal 1.50000001
+D415	Decimal 2.49999999
+D416	Decimal 0.99999998
+D417	Decimal 0.99999998
+D418	Decimal 0.99999999
+D419	Boolean true
+D42	Decimal 1.99999999
+D420	Decimal -1
+D421	Decimal 1.0
+D422	Decimal 2
+D423	Decimal 2
+D424	Decimal 2.00000001
+D425	Boolean true
+D426	Decimal -1
+D427	Decimal 0.99999999
+D428	Decimal 2
+D429	Boolean true
+D43	Decimal 1.99999999
+D430	Decimal -0.99999999
+D431	Decimal 1.0
+D432	Decimal 1.99999999
+D433	Decimal 1.99999999
+D434	Decimal 2
+D435	Boolean true
+D436	Decimal -0.99999999
+D437	Decimal 0.99999999
+D438	Decimal 1.99999998
+D439	Decimal 1.99999998
+D44	Decimal 2.99999998
+D440	Decimal 1.99999999
+D441	Boolean true
+D442	Decimal 0.0
+D443	Decimal 0.5
+D444	Decimal 0.5
+D445	Decimal 0.5
+D446	Decimal 0.50000001
+D447	Boolean true
+D448	Decimal 0.0
+D449	Decimal 0.49999999
+D45	Decimal 2.99999998
+D450	Decimal 0.49999999
+D451	Decimal 0.49999999
+D452	Decimal 0.5
+D453	Boolean true
+D454	Decimal 0.00000001
+D455	Decimal 0.5
+D456	Decimal 0.49999999
+D457	Decimal 0.49999999
+D458	Decimal 0.5
+D459	Boolean true
+D46	Decimal 0
+D460	Decimal 0.00000001
+D461	Decimal 0.49999999
+D462	Decimal 0.49999998
+D463	Decimal 0.49999998
+D464	Decimal 0.49999999
+D465	Boolean true
+D466	Decimal 1.00000000
+D467	Decimal 4.00000000
+D468	Decimal 3
+D469	Decimal 3
+D47	Decimal 0
+D470	Decimal 3.00000001
+D471	Boolean true
+D472	Decimal 1.00000000
+D473	Decimal 3.99999999
+D474	Decimal 2.99999999
+D475	Decimal 2.99999999
+D476	Decimal 3
+D477	Boolean true
+D478	Decimal 1.00000001
+D479	Decimal 4.00000000
+D48	Quantity 2.99999999 'mg'
+D480	Decimal 2.99999999
+D481	Decimal 2.99999999
+D482	Decimal 3
+D483	Boolean true
+D484	Decimal 1.00000001
+D485	Decimal 3.99999999
+D486	Decimal 2.99999999
+D487	Boolean true
+D488	Decimal 10.25
+D489	Decimal 20.75
+D49	Quantity 2.99999999 'mg'
+D490	Decimal 10.5
+D491	Decimal 10.5
+D492	Decimal 10.50000001
+D493	Boolean true
+D494	Decimal 10.25
+D495	Decimal 20.74999999
+D496	Decimal 10.49999999
+D497	Decimal 10.49999999
+D498	Decimal 10.5
+D499	Boolean true
+D5	Quantity 0.00000001 'mg'
+D50	Quantity 2.99999999 'mg'
+D500	Decimal 10.25000001
+D501	Decimal 20.75
+D502	Decimal 10.49999999
+D503	Decimal 10.49999999
+D504	Decimal 10.5
+D505	Boolean true
+D506	Decimal 10.25000001
+D507	Decimal 20.74999999
+D508	Decimal 10.49999998
+D509	Decimal 10.49999998
+D51	Quantity 2.99999999 'mg'
+D510	Decimal 10.49999999
+D511	Boolean true
+D512	Decimal 1.00000001
+D513	Decimal 0.99999999
+D514	Decimal 1.50000001
+D515	Decimal 1.49999999
+D516	Decimal 2.50000001
+D517	Decimal 2.49999999
+D518	Decimal -0.99999999
+D519	Decimal -1.00000001
+D52	Quantity 2.99999998 'mg'
+D520	Decimal 0.00000001
+D521	Decimal -0.00000001
+D522	Decimal 0.50000001
+D523	Decimal 0.49999999
+D524	Decimal 1.00000001
+D525	Decimal 0.99999999
+D526	Decimal 4.00000001
+D527	Decimal 3.99999999
+D528	Decimal 10.25000001
+D529	Decimal 10.24999999
+D53	Quantity 2.99999998 'mg'
+D530	Decimal 20.75000001
+D531	Decimal 20.74999999
+D532	Quantity 1 'mg'
+D533	Quantity 4 'mg'
+D534	Boolean true
+D535	Quantity 1 'mg'
+D536	Quantity 3.99999999 'mg'
+D537	Boolean true
+D538	Quantity 1.00000001 'mg'
+D539	Quantity 4 'mg'
+D54	Quantity 4.99999999 'g'
+D540	Quantity 3.00000000 'mg'
+D541	Boolean true
+D542	Quantity 1.00000001 'mg'
+D543	Quantity 3.99999999 'mg'
+D544	Boolean true
+D545	Quantity 1.5 'mg'
+D546	Quantity 3.5 'mg'
+D547	Quantity 2.0 'mg'
+D548	Quantity 2.0 'mg'
+D549	Quantity 2.00000001 'mg'
+D55	Quantity 4.99999999 'g'
+D550	Boolean true
+D551	Quantity 1.5 'mg'
+D552	Quantity 3.49999999 'mg'
+D553	Quantity 1.99999999 'mg'
+D554	Quantity 1.99999999 'mg'
+D555	Quantity 2.00000000 'mg'
+D556	Boolean true
+D557	Quantity 1.50000001 'mg'
+D558	Quantity 3.5 'mg'
+D559	Quantity 1.99999999 'mg'
+D56	Quantity 99.999999 'cm'
+D560	Quantity 1.99999999 'mg'
+D561	Quantity 2.00000000 'mg'
+D562	Boolean true
+D563	Quantity 1.50000001 'mg'
+D564	Quantity 3.49999999 'mg'
+D565	Quantity 1.99999998 'mg'
+D566	Quantity 1.99999998 'mg'
+D567	Quantity 1.99999999 'mg'
+D568	Boolean true
+D569	Quantity 0 'mg'
+D57	Quantity 99.999999 'cm'
+D570	Quantity 10 'mg'
+D571	Quantity 10 'mg'
+D572	Quantity 10 'mg'
+D573	Quantity 10.00000001 'mg'
+D574	Boolean true
+D575	Quantity 0 'mg'
+D576	Quantity 9.99999999 'mg'
+D577	Quantity 9.99999999 'mg'
+D578	Quantity 9.99999999 'mg'
+D579	Quantity 10.00000000 'mg'
+D58	Quantity 99.99999999 'cm'
+D580	Boolean true
+D581	Quantity 0.00000001 'mg'
+D582	Quantity 10 'mg'
+D583	Quantity 9.99999999 'mg'
+D584	Quantity 9.99999999 'mg'
+D585	Quantity 10.00000000 'mg'
+D586	Boolean true
+D587	Quantity 0.00000001 'mg'
+D588	Quantity 9.99999999 'mg'
+D589	Quantity 9.99999998 'mg'
+D59	Quantity 99.99999999 'cm'
+D590	Quantity 9.99999998 'mg'
+D591	Quantity 9.99999999 'mg'
+D592	Boolean true
+D593	Quantity 100 'cm'
+D594	Quantity 2 'm'
+D595	Quantity 100 'cm'
+D596	Boolean true
+D597	Quantity 100 'cm'
+D598	Quantity 1.99999999 'm'
+D599	Quantity 99.99999901 'cm'
+D6	Quantity -2.99999999 'mg'
+D60	Quantity 3.99999999 days
+D600	Boolean true
+D601	Quantity 100.00000001 'cm'
+D602	Quantity 2 'm'
+D603	Quantity 100.00000000 'cm'
+D604	Boolean true
+D605	Quantity 100.00000001 'cm'
+D606	Quantity 1.99999999 'm'
+D607	Quantity 99.99999899 'cm'
+D608	Quantity 99.99999899 'cm'
+D609	Quantity 99.99999900 'cm'
+D61	Quantity 3.99999999 days
+D610	Boolean true
+D611	Quantity 2 'm'
+D612	Quantity 300 'cm'
+D613	Quantity 100 'cm'
+D614	Boolean true
+D615	Quantity 2 'm'
+D616	Quantity 299.99999999 'cm'
+D617	Quantity 99.99999999 'cm'
+D618	Quantity 99.99999999 'cm'
+D619	Quantity 100.00000000 'cm'
+D62	Decimal 2.99999999
+D620	Boolean true
+D621	Quantity 2.00000001 'm'
+D622	Quantity 300 'cm'
+D623	Quantity 99.999999 'cm'
+D624	Quantity 99.999999 'cm'
+D625	Quantity 99.99999901 'cm'
+D626	Boolean true
+D627	Quantity 2.00000001 'm'
+D628	Quantity 299.99999999 'cm'
+D629	Quantity 99.99999899 'cm'
+D63	Decimal 2.99999999
+D630	Quantity 99.99999899 'cm'
+D631	Quantity 99.99999900 'cm'
+D632	Boolean true
+D633	Quantity 1 'm'
+D634	Quantity 150 'cm'
+D635	Quantity 50 'cm'
+D636	Quantity 50 'cm'
+D637	Quantity 50.00000001 'cm'
+D638	Boolean true
+D639	Quantity 1 'm'
+D64	Decimal 2.99999999
+D640	Quantity 149.99999999 'cm'
+D641	Quantity 49.99999999 'cm'
+D642	Quantity 49.99999999 'cm'
+D643	Quantity 50.00000000 'cm'
+D644	Boolean true
+D645	Quantity 1.00000001 'm'
+D646	Quantity 150 'cm'
+D647	Quantity 49.999999 'cm'
+D648	Quantity 49.999999 'cm'
+D649	Quantity 49.99999901 'cm'
+D65	Decimal 2.99999999
+D650	Boolean true
+D651	Quantity 1.00000001 'm'
+D652	Quantity 149.99999999 'cm'
+D653	Quantity 49.99999899 'cm'
+D654	Quantity 49.99999899 'cm'
+D655	Quantity 49.99999900 'cm'
+D656	Boolean true
+D657	Quantity 1 '1'
+D658	Quantity 4 '1'
+D659	Quantity 3 '1'
+D66	Decimal 2.99999998
+D660	Quantity 3 '1'
+D661	Quantity 3.00000001 '1'
+D662	Boolean true
+D663	Quantity 1 '1'
+D664	Quantity 3.99999999 '1'
+D665	Quantity 2.99999999 '1'
+D666	Quantity 2.99999999 '1'
+D667	Quantity 3.00000000 '1'
+D668	Boolean true
+D669	Quantity 1.00000001 '1'
+D67	Decimal 2.99999998
+D670	Quantity 4 '1'
+D671	Quantity 2.99999999 '1'
+D672	Quantity 2.99999999 '1'
+D673	Quantity 3.00000000 '1'
+D674	Boolean true
+D675	Quantity 1.00000001 '1'
+D676	Quantity 3.99999999 '1'
+D677	Quantity 2.99999998 '1'
+D678	Quantity 2.99999998 '1'
+D679	Quantity 2.99999999 '1'
+D68	Boolean true
+D680	Boolean true
+D681	Quantity 4 days
+D682	Quantity 8 days
+D683	Quantity 4 days
+D684	Quantity 4 days
+D685	Quantity 4.00000001 days
+D686	Boolean true
+D687	Quantity 4 days
+D688	Quantity 7.99999999 days
+D689	Quantity 3.99999999 days
+D69	Boolean true
+D690	Quantity 3.99999999 days
+D691	Quantity 4.00000000 days
+D692	Boolean true
+D693	Quantity 4.00000001 days
+D694	Quantity 8 days
+D695	Quantity 3.99999999 days
+D696	Quantity 3.99999999 days
+D697	Quantity 4.00000000 days
+D698	Boolean true
+D699	Quantity 4.00000001 days
+D7	Quantity 4.00000001 days
+D70	Boolean false
+D700	Quantity 7.99999999 days
+D701	Quantity 3.99999998 days
+D702	Quantity 3.99999998 days
+D703	Quantity 3.99999999 days
+D704	Boolean true
+D705	Quantity 5.0 'g'
+D706	Quantity 10.0 'g'
+D707	Quantity 5.0 'g'
+D708	Quantity 5.0 'g'
+D709	Quantity 5.00000001 'g'
+D71	Decimal 3
+D710	Boolean true
+D711	Quantity 5.0 'g'
+D712	Quantity 9.99999999 'g'
+D713	Quantity 5.00000000 'g'
+D714	Boolean true
+D715	Quantity 5.00000001 'g'
+D716	Quantity 10.0 'g'
+D717	Quantity 4.99999999 'g'
+D718	Quantity 4.99999999 'g'
+D719	Quantity 5.00000000 'g'
+D72	Decimal 3
+D720	Boolean true
+D721	Quantity 5.00000001 'g'
+D722	Quantity 9.99999999 'g'
+D723	Quantity 4.99999998 'g'
+D724	Quantity 4.99999998 'g'
+D725	Quantity 4.99999999 'g'
+D726	Boolean true
+D727	Quantity 1.00000001 'mg'
+D728	Quantity 0.99999999 'mg'
+D729	Quantity 1.50000001 'mg'
+D73	Quantity 3 'mg'
+D730	Quantity 1.49999999 'mg'
+D731	Quantity 3.50000001 'mg'
+D732	Quantity 3.49999999 'mg'
+D733	Quantity 10.00000001 'mg'
+D734	Quantity 9.99999999 'mg'
+D735	Quantity 100.00000001 'cm'
+D736	Quantity 99.99999999 'cm'
+D737	Quantity 2.00000001 'm'
+D738	Quantity 1.99999999 'm'
+D739	Quantity 300.00000001 'cm'
+D74	Quantity 3 'mg'
+D740	Quantity 299.99999999 'cm'
+D741	Quantity 1.00000001 'm'
+D742	Quantity 0.99999999 'm'
+D743	Quantity 150.00000001 'cm'
+D744	Quantity 149.99999999 'cm'
+D745	Quantity 1.00000001 '1'
+D746	Quantity 0.99999999 '1'
+D747	Quantity 3.99999999 '1'
+D748	Quantity 4.00000001 days
+D749	Quantity 3.99999999 days
+D75	Integer 2
+D750	Quantity 8.00000001 days
+D751	Quantity 7.99999999 days
+D752	Quantity 5.00000001 'g'
+D753	Quantity 4.99999999 'g'
+D754	Quantity 10.00000001 'g'
+D755	Quantity 9.99999999 'g'
+D756	Decimal 1
+D757	Decimal 4.0
+D758	Decimal 3
+D759	Decimal 3
+D76	Integer 2
+D760	Boolean true
+D761	Decimal 1
+D762	Decimal 3.99999999
+D763	Boolean true
+D764	Decimal 1.00000001
+D765	Decimal 4.0
+D766	Boolean true
+D767	Decimal 1.00000001
+D768	Decimal 3.99999999
+D769	Decimal 2.99999998
+D77	Integer 2
+D770	Decimal 2.99999998
+D771	Decimal 2.99999999
+D772	Boolean true
+D773	Decimal 1.0
+D774	Decimal 4
+D775	Decimal 3
+D776	Decimal 3
+D777	Boolean true
+D778	Decimal 1.0
+D779	Decimal 3.99999999
+D78	Integer 2
+D780	Decimal 2.99999999
+D781	Decimal 2.99999999
+D782	Decimal 3
+D783	Boolean true
+D784	Decimal 1.00000001
+D785	Decimal 4
+D786	Decimal 2.99999999
+D787	Decimal 2.99999999
+D788	Decimal 3
+D789	Boolean true
+D79	Integer 1
+D790	Decimal 1.00000001
+D791	Decimal 3.99999999
+D792	Decimal 2.99999999
+D793	Boolean true
+D794	Decimal 0
+D795	Decimal 2.5
+D796	Decimal 2.5
+D797	Decimal 2.5
+D798	Decimal 2.50000001
+D799	Boolean true
+D8	Quantity 4.00000001 '1'
+D80	Integer 1
+D800	Decimal 0
+D801	Decimal 2.49999999
+D802	Decimal 2.49999999
+D803	Decimal 2.49999999
+D804	Decimal 2.5
+D805	Boolean true
+D806	Decimal 0.00000001
+D807	Decimal 2.5
+D808	Decimal 2.49999999
+D809	Decimal 2.49999999
+D81	Integer 3
+D810	Decimal 2.5
+D811	Boolean true
+D812	Decimal 0.00000001
+D813	Decimal 2.49999999
+D814	Decimal 2.49999998
+D815	Decimal 2.49999998
+D816	Decimal 2.49999999
+D817	Boolean true
+D82	Integer 3
+D83	Integer 2
+D84	Integer 2
+D85	Integer 1
+D86	Integer 1
+D87	Integer 3
+D88	Integer 3
+D89	null
+D9	Quantity 4.00000001 '1'
+D90	null
+D91	null
+D92	null
+D93	null
+D94	null
+D95	null
+D96	null
+D97	null
+D98	null
+D99	null

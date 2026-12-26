@@ -3,6 +3,7 @@ package funcs
 import (
 	"errors"
 	"fmt"
+	"math"
 
 	"github.com/shopspring/decimal"
 
@@ -10,7 +11,13 @@ import (
 	fptypes "github.com/gofhir/fhirpath/types"
 )
 
-// IntervalSize returns the number of points in the interval (for integer intervals).
+// IntervalSize returns the size of the interval: "(end of argument – start of
+// argument) + point-size, where point-size is determined by successor of minimum T
+// – minimum T" (CQL 1.5.3, Appendix B, Size): 1 for Integer and Long, and 1e-8 for
+// Decimal and Quantity. The point size of a Quantity is in the unit of the width,
+// which is the one unit it can be added in (plan 033, D3). A sum past the 64 bits
+// of an Integer is null; the 32 bits of an Integer are the evaluator's, from the
+// static type.
 func IntervalSize(interval cqltypes.Interval) (fptypes.Value, error) {
 	if interval.Low == nil || interval.High == nil {
 		return nil, nil
@@ -19,14 +26,30 @@ func IntervalSize(interval cqltypes.Interval) (fptypes.Value, error) {
 	if err != nil || w == nil {
 		return nil, err
 	}
-	// Size = width + 1 for closed integer intervals
-	if iv, ok := w.(fptypes.Integer); ok {
-		return fptypes.NewInteger(iv.Value() + 1), nil
+	switch x := w.(type) {
+	case fptypes.Integer:
+		if x.Value() == math.MaxInt64 {
+			return nil, nil
+		}
+		return fptypes.NewInteger(x.Value() + 1), nil
+	case fptypes.Decimal:
+		return decimalToValue(x.Value().Add(sizePoint)), nil
+	case fptypes.Quantity:
+		return fptypes.NewQuantityFromDecimal(x.Value().Add(sizePoint), x.Unit()), nil
 	}
 	return w, nil
 }
 
-// IntervalWidth returns the width (distance) of the interval.
+// sizePoint is the point size of a Decimal and a Quantity, the successor of the
+// minimum less the minimum.
+var sizePoint = decimal.RequireFromString("0.00000001")
+
+// IntervalWidth returns the width of the interval, "(end of argument – start of
+// argument)" (CQL 1.5.3, Appendix B, Width): the points an open boundary leaves
+// out are not counted, in every type that has a successor. An Integer or a Long
+// moves in by 1, a Decimal or a Quantity by 1e-8 (plan 033); bounds of two numeric
+// types are promoted to the type they have in common before the step. A result
+// past the 64 bits of an Integer is null.
 func IntervalWidth(interval cqltypes.Interval) (fptypes.Value, error) {
 	if interval.Low == nil || interval.High == nil {
 		return nil, nil
@@ -35,17 +58,47 @@ func IntervalWidth(interval cqltypes.Interval) (fptypes.Value, error) {
 	low := interval.Low
 	high := interval.High
 
-	// Integers are the discrete case, where an open boundary moves in by one
-	// before the subtraction rather than after it.
+	// A bare number next to a Quantity is a Quantity, and an Integer next to a
+	// Decimal is a Decimal, before the boundaries step: Interval(1, 4.0] starts at
+	// 1.00000001, not at 2.
+	low, high = cqltypes.PairWithQuantity(low, high)
+	switch l := low.(type) {
+	case fptypes.Integer:
+		if _, ok := high.(fptypes.Decimal); ok {
+			low = decimalToValue(l.ToDecimal().Value())
+		}
+	case fptypes.Decimal:
+		if hi, ok := high.(fptypes.Integer); ok {
+			high = decimalToValue(hi.ToDecimal().Value())
+		}
+	}
+	switch low.(type) {
+	case fptypes.Integer, fptypes.Decimal, fptypes.Quantity:
+		var err error
+		if !interval.LowClosed {
+			if low, err = cqltypes.Successor(low); err != nil {
+				return nil, nilPastRange(err)
+			}
+			if !withinItsType(low) {
+				return nil, nil
+			}
+		}
+		if !interval.HighClosed {
+			if high, err = cqltypes.Predecessor(high); err != nil {
+				return nil, nilPastRange(err)
+			}
+			if !withinItsType(high) {
+				return nil, nil
+			}
+		}
+	}
+
+	// Integers are the discrete case, where the subtraction has to fit the 64 bits.
 	if li, ok := low.(fptypes.Integer); ok {
 		if hi, ok := high.(fptypes.Integer); ok {
-			lo := li.Value()
-			hi := hi.Value()
-			if !interval.LowClosed {
-				lo++
-			}
-			if !interval.HighClosed {
-				hi--
+			lo, hi := li.Value(), hi.Value()
+			if lo < 0 && hi > math.MaxInt64+lo || lo > 0 && hi < math.MinInt64+lo {
+				return nil, nil
 			}
 			return fptypes.NewInteger(hi - lo), nil
 		}
@@ -70,7 +123,6 @@ func IntervalWidth(interval cqltypes.Interval) (fptypes.Value, error) {
 	//
 	// A bare number at one end gets the default unit, like anywhere else, so a
 	// mixed-bound interval has a width instead of answering null.
-	low, high = cqltypes.PairWithQuantity(low, high)
 	if lq, ok := low.(fptypes.Quantity); ok {
 		if hq, ok := high.(fptypes.Quantity); ok {
 			diff, err := cqltypes.AddQuantities(hq, lq, true)
@@ -107,6 +159,28 @@ func IntervalWidth(interval cqltypes.Interval) (fptypes.Value, error) {
 	}
 
 	return nil, nil
+}
+
+// withinItsType reports whether a stepped boundary is still a value of its type: a
+// Decimal or a Quantity past maximum Decimal, in its own unit, has no such value,
+// and start of answers null for it (stepWithinItsType), so the width does too.
+func withinItsType(v fptypes.Value) bool {
+	switch x := v.(type) {
+	case fptypes.Decimal:
+		return WithinDecimal(x.Value())
+	case fptypes.Quantity:
+		return WithinDecimal(x.Value())
+	}
+	return true
+}
+
+// nilPastRange is no error for a step past the range of its type, where there is
+// no width to give, and the error otherwise.
+func nilPastRange(err error) error {
+	if errors.Is(err, cqltypes.ErrPastRange) {
+		return nil
+	}
+	return err
 }
 
 // IntervalPointFrom extracts a point from a unit interval (where low = high and both closed).

@@ -85,6 +85,22 @@ func argument() funcRule {
 	}
 }
 
+// intervalPoint answers with the point type of an interval argument, which is what
+// Width (a subtraction of two points) and Size (that and the point size of the
+// type) are: Integer for Interval<Integer>, Quantity for Interval<Quantity>.
+func intervalPoint(args []Type, _ Model) Type {
+	if len(args) == 0 {
+		return Unknown
+	}
+	if iv, ok := args[0].(*Interval); ok {
+		return iv.Point
+	}
+	if points, ok := intervalPointsOfChoice(args[0]); ok {
+		return points
+	}
+	return Unknown
+}
+
 // elementOf answers with the element type of a list argument, for the functions
 // that pick one out of it.
 func elementOf() funcRule {
@@ -185,7 +201,7 @@ var systemFunctions = map[string]funcRule{
 	"split":          fixed(&List{Element: String}),
 	"splitonmatches": fixed(&List{Element: String}),
 	"length":         fixed(Integer),
-	"size":           fixed(Integer),
+	"size":           intervalPoint,
 
 	// --- Numbers ---
 	"abs":         argument(),
@@ -291,7 +307,7 @@ var systemFunctions = map[string]funcRule{
 	"invalueset":      fixed(Boolean),
 
 	// --- Interval and boundary ---
-	"width":        fixed(Quantity),
+	"width":        intervalPoint,
 	"lowboundary":  argument(),
 	"highboundary": argument(),
 

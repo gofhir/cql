@@ -87,3 +87,21 @@ Every comparison operator in Appendix B says: "When comparing DateTime values wi
 Both references appear to move the right operand to the left operand's offset. Normalizing to the evaluation request's offset puts the +14:00 value on February 29, and the -12:00 one stays on March 1. Equality ought to be symmetric. Our engine answers null in both orders: it compares the components as written and does not normalize below the hour. Questions:
 1. In `=`, `<` and the other comparisons with no precision, is the comparison precision the coarser of the pair, so offsets are not normalized and the answers above are null? Or is it the finer one, so they are normalized and D185, D186, D165 and D166 are false?
 2. When a DateTime written with no offset takes the evaluation request's offset (Literals; ToDateTime of a Date), does that offset take part in such a comparison when the value is coarser than the hour?
+
+### 6. What is an "integer" Quantity in Successor and Predecessor?
+
+Successor says: "For Quantity values, the successor is equivalent to adding 1 if the quantity is an integer, and the minimum precision value for the Decimal type if the quantity is a decimal. The units are unchanged." Predecessor repeats it with "subtracting". But the value of a Quantity is always a Decimal (the Quantity type has "a decimal value and a unit"), so no Quantity is an integer by its type, and `4 'mg'` and `4.0 'mg'` are the same value. The three readings give different answers:
+
+| Expression | By type (Decimal always) | By value | By the scale written |
+|---|---|---|---|
+| `successor of 4 'mg'` | 4.00000001 'mg' | 5 'mg' | 5 'mg' |
+| `successor of 4.0 'mg'` | 4.00000001 'mg' | 5 'mg' | 4.00000001 'mg' |
+| `predecessor of 1.0 'cm'` | 0.99999999 'cm' | 0 'cm' | 0.99999999 'cm' |
+
+The official test `PredecessorOf1QCM` (`predecessor of 1.0 'cm'`) expects `0.99999999 'cm'`, which rules out the reading by value. The Java engine 5.8.0 steps every Quantity by 1e-8; cql-execution 3.3.2 decides by `Number.isInteger` on a JavaScript number and answers 5 'mg' for `successor of 4.0 'mg'` and 0 'cm' for the official test. Our engine steps by 1e-8, as Java does. Question: is "if the quantity is an integer" meant to cover any Quantity, and if so, which one?
+
+### 7. The point size of a Quantity in Size
+
+Size is "(end of argument – start of argument) + point-size, where point-size is determined by successor of minimum T – minimum T". The minimum of Quantity has "a default unit (1)", so the point size would be `0.00000001 '1'`, which cannot be added to a length. For `Size(Interval[100 'cm', 2 'm'])`, Java 5.8.0 answers `1.00000001 'm'` (the point size added in metres), cql-execution 3.3.2 fails with "different units", and our engine answers `100.00000001 'cm'` (1e-8 in the unit of the width). Questions:
+1. In which unit is the point size of a Quantity added?
+2. Is Size of an interval of Quantities with different units defined?

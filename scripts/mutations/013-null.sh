@@ -78,7 +78,7 @@ mutations = [
     ("start of not stepped within the type",
      (EVAL, START, "\t\t\treturn startOf(iv)\n"), EDGE, "start of Interval(2147483647, null]"),
     ("start of an Integer not certain",
-     (RANGE, "\tcase ast.OpStartOf, ast.OpEndOf:\n", "\tcase ast.OpWidthOf:\n"), EDGE,
+     (RANGE, "\t\treturn e.certainBoundary(x.Operand, x.Operator == ast.OpStartOf, seen)\n", "\t\treturn false\n"), EDGE,
      "start of Interval(2147483647, null] = 2147483648"),
     ("the start of a named interval not certain",
      (RANGE, "\tcase *ast.IdentifierRef:\n\t\tstmt := e.definitionOf(x)\n\t\tif stmt == nil {\n\t\t\treturn false\n\t\t}\n\t\tkey :=",

@@ -106,6 +106,17 @@ func step(v fptypes.Value, delta int) (fptypes.Value, error) {
 		return result, nil
 
 	case fptypes.Quantity:
+		// Always the step of a Decimal. CQL 1.5.3 (Appendix B, Successor) says the
+		// successor of a Quantity "is equivalent to adding 1 if the quantity is an
+		// integer, and the minimum precision value for the Decimal type if the
+		// quantity is a decimal", but the value of a Quantity is always a Decimal
+		// (4 'mg' and 4.0 'mg' are the same value), so there is no Quantity that is
+		// an integer by its type. Reading it by the value would make 4 'mg' step by
+		// 1, which contradicts the official test PredecessorOf1QCM (predecessor of
+		// 1.0 'cm' is 0.99999999 'cm'), and reading it by the scale written is lost
+		// with the first multiplication. The Java engine steps by 1e-8 for every
+		// Quantity; cql-execution decides by Number.isInteger on a JavaScript number,
+		// which does not tell 4 from 4.0 either (plan 033, D1).
 		if delta > 0 {
 			return fptypes.NewQuantityFromDecimal(t.Value().Add(decimalStep), t.Unit()), nil
 		}
