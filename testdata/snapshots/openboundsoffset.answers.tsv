@@ -525,10 +525,10 @@ D570	null
 D571	null
 D572	null
 D573	Interval[DateTime 2020, DateTime 2020]
-D574	Interval[DateTime 2021-01-01, DateTime 2021-01-01]
-D575	Interval[DateTime 2021-01-02, DateTime 2021-01-03)
-D576	Interval[DateTime 2021-01, DateTime 2021-01]
-D577	Interval(DateTime 2020-11, DateTime 2020-12]
+D574	Interval[DateTime 2021-01-01, DateTime 2021-01-02)
+D575	Interval(DateTime 2021-01-01, DateTime 2021-01-03)
+D576	Interval(DateTime 2020-12, DateTime 2021-01]
+D577	Interval(DateTime 2020-11, DateTime 2021-01)
 D578	Interval[DateTime 2021-01-01, DateTime 2021-01-01]
 D579	null
 D58	Boolean false
@@ -749,7 +749,7 @@ D772	Interval[DateTime 2019-02-28T23Z, DateTime 2019-02-28T23Z]
 D773	Boolean false
 D774	Boolean false
 D775	Boolean false
-D776	Interval[DateTime 2019-03-01T00Z, DateTime 2019-03-01T00Z]
+D776	Interval(DateTime 2019-02-28T23Z, DateTime 2019-03-01T00Z]
 D777	Boolean true
 D778	Boolean false
 D779	Boolean false
@@ -807,7 +807,7 @@ D824	Boolean false
 D825	Interval[DateTime 1900-03-01T23Z, DateTime 1900-03-01T23Z]
 D826	Boolean false
 D827	Boolean false
-D828	Interval[DateTime 1900-02-28T23Z, DateTime 1900-02-28T23Z]
+D828	Interval[DateTime 1900-02-28T23Z, DateTime 1900-03-01T00Z)
 D829	Boolean false
 D83	Boolean false
 D830	Interval[DateTime 1900-02-28T23Z, DateTime 1900-02-28T23Z]

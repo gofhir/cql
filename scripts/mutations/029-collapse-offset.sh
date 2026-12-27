@@ -59,7 +59,7 @@ mutations = [
     # Two highs that cannot be ordered as written: the one that may reach further
     # wins (decision of 01-12-2026, plan 029, code review round 1).
     ("greaterHigh keeps the first high when the two cannot be ordered",
-     (X, "\t\treturn !o.legacy && o.compare(endOfHigh(a), endOfHigh(b), HighBoundary, highboundaryOf) > 0\n", "\t\treturn false\n"),
+     (X, "\t\treturn !o.legacy && o.compare(ea, eb, HighBoundary, highboundaryOf) > 0\n", "\t\treturn false\n"),
      REACH, "want"),
     ("a pair that cannot be ordered with the offset is left without an order (D415, D419)",
      (X, "\tcmp, _ := compareVals(complete(a, bare), complete(b, bare)) //nolint:errcheck // best-effort order\n\treturn cmp",
@@ -70,7 +70,7 @@ mutations = [
     ("the guard is always on: every list is read as on main",
      (X, "\treturn collapseOrder{}\n}", "\treturn collapseOrder{legacy: true}\n}"), ENDS, "want"),
     ("a legacy list takes the high that reaches further",
-     (X, "!o.legacy && o.compare(endOfHigh(a), endOfHigh(b), HighBoundary, highboundaryOf) > 0", "o.compare(endOfHigh(a), endOfHigh(b), HighBoundary, highboundaryOf) > 0"), MAINS, "want"),
+     (X, "!o.legacy && o.compare(ea, eb, HighBoundary, highboundaryOf) > 0", "o.compare(ea, eb, HighBoundary, highboundaryOf) > 0"), MAINS, "want"),
     # The model of the property: a model that never joins, and one that joins
     # everything, each have to disagree with the engine.
     ("the model never joins",

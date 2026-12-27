@@ -320,86 +320,6 @@ func (i Interval) includesHigh(other Interval) (bool, error) {
 	return cmp <= 0, nil
 }
 
-// Overlaps checks if two intervals share any points.
-func (i Interval) Overlaps(other Interval) (bool, error) {
-	if i.Low != nil && other.High != nil {
-		cmp, err := compareValues(i.Low, other.High)
-		if err != nil {
-			return false, err
-		}
-		if cmp > 0 || (cmp == 0 && (!i.LowClosed || !other.HighClosed)) {
-			return false, nil
-		}
-		// For integer types, check effective boundaries:
-		// i.Low (open) means effective = i.Low + 1, other.High (open) means effective = other.High - 1
-		// Adjusting an open integer boundary needs integers on both sides. This
-		// asked only about i.Low, and read a non-integer other.High as the
-		// boundary 0 — so `Interval[100, 200] overlaps Interval[150 '1', 250 '1']`
-		// compared 100 against 0, concluded the first starts after the second
-		// ends, and answered false. The same pair the other way round answered
-		// true, because there the type checked was the quantity and the block was
-		// skipped. It was unreachable while a bare number against a quantity
-		// raised an error one line above; teaching the comparison that pair made
-		// it an answer, and a wrong answer is worse than the error it replaced.
-		if cmp == -1 {
-			iLowEff, lowOK := effectiveIntLow(i.Low, i.LowClosed)
-			oHighEff, highOK := effectiveIntHigh(other.High, other.HighClosed)
-			if lowOK && highOK && iLowEff > oHighEff {
-				return false, nil
-			}
-		}
-	}
-	if i.High != nil && other.Low != nil {
-		cmp, err := compareValues(i.High, other.Low)
-		if err != nil {
-			return false, err
-		}
-		if cmp < 0 || (cmp == 0 && (!i.HighClosed || !other.LowClosed)) {
-			return false, nil
-		}
-		// For integer types, check effective boundaries
-		if cmp == 1 {
-			iHighEff, highOK := effectiveIntHigh(i.High, i.HighClosed)
-			oLowEff, lowOK := effectiveIntLow(other.Low, other.LowClosed)
-			if highOK && lowOK && iHighEff < oLowEff {
-				return false, nil
-			}
-		}
-	}
-	return true, nil
-}
-
-// effectiveIntLow is a low boundary with its open end moved in by one, and
-// whether the value was an integer at all.
-//
-// It answered 0 for anything else, which reads as a boundary rather than as "no
-// answer". Overlaps then compared a real boundary against that 0 — see the
-// comment there — so the second return is not decoration: both callers must have
-// two integers before the adjustment means anything.
-func effectiveIntLow(v fptypes.Value, closed bool) (int64, bool) {
-	iv, ok := v.(fptypes.Integer)
-	if !ok {
-		return 0, false
-	}
-	if closed {
-		return iv.Value(), true
-	}
-	return iv.Value() + 1, true
-}
-
-// effectiveIntHigh is effectiveIntLow for a high boundary, moving an open end in
-// the other direction.
-func effectiveIntHigh(v fptypes.Value, closed bool) (int64, bool) {
-	iv, ok := v.(fptypes.Integer)
-	if !ok {
-		return 0, false
-	}
-	if closed {
-		return iv.Value(), true
-	}
-	return iv.Value() - 1, true
-}
-
 // containsBound checks if a boundary point is within this interval.
 func (i Interval) containsBound(val fptypes.Value, closed, isLow bool) (bool, error) {
 	if val == nil {
@@ -581,6 +501,166 @@ func temporalValuesEqual(a, b fptypes.Value) (equal, decided bool) {
 	return TemporalValuesEqual(a, b)
 }
 
-func compareValues(a, b fptypes.Value) (int, error) {
-	return CompareTemporal(a, b)
+// ErrOverlapUnknown is what Overlaps returns where the answer is null: an open null bound
+// or two points that cannot be ordered leave it undecided. It is an undecidable comparison
+// (UndecidableComparison), so a caller that reads null from those reads null from this.
+var ErrOverlapUnknown = fmt.Errorf("overlaps is unknown: %w", fptypes.ErrPrecisionMismatch)
+
+// endpoint is a starting or ending point as Overlaps compares it: a value, or the minimum
+// (inf -1) or maximum (inf +1) of the type that a closed null bound stands for, or unknown
+// (an open null bound, or a bound that cannot be stepped).
+type endpoint struct {
+	value   fptypes.Value
+	inf     int
+	unknown bool
+	null    bool // unknown because the bound is an open null
+}
+
+func (i Interval) endpointOf(end bool) endpoint {
+	bound, closed := i.Low, i.LowClosed
+	if end {
+		bound, closed = i.High, i.HighClosed
+	}
+	switch {
+	case bound == nil && closed && end:
+		return endpoint{inf: 1}
+	case bound == nil && closed:
+		return endpoint{inf: -1}
+	case bound == nil:
+		return endpoint{unknown: true, null: true}
+	}
+	var v fptypes.Value
+	var err error
+	if end {
+		v, err = i.End()
+	} else {
+		v, err = i.Start()
+	}
+	if err != nil || v == nil {
+		return endpoint{unknown: true} // a bound that cannot be stepped is unknown
+	}
+	return endpoint{value: v}
+}
+
+// compareEndpoints is whether x <= y (le) or x >= y as an answer: 1 true, 0 false, -1 unknown.
+func compareEndpoints(x, y endpoint, atMost bool) (int, error) {
+	if x.unknown || y.unknown {
+		return -1, nil
+	}
+	var cmp int
+	switch {
+	case x.inf != 0 || y.inf != 0:
+		cmp = x.inf - y.inf
+	default:
+		var err error
+		if cmp, err = CompareTemporal(x.value, y.value); err != nil {
+			if UndecidableComparison(err) {
+				return -1, nil
+			}
+			return -1, err
+		}
+	}
+	if (atMost && cmp <= 0) || (!atMost && cmp >= 0) {
+		return 1, nil
+	}
+	return 0, nil
+}
+
+func and3(a, b int) int {
+	switch {
+	case a == 0 || b == 0:
+		return 0
+	case a < 0 || b < 0:
+		return -1
+	}
+	return 1
+}
+
+// Overlaps checks if two intervals share any points: the ending point of each at or after the
+// starting point of the other (CQL 1.5.3, Overlaps, over Start and End, with the and of three
+// values), and, where that is unknown, whether the starting or ending point of one is
+// certainly in the other. An answer that stays unknown is returned as ErrOverlapUnknown,
+// which UndecidableComparison reads as null. The operators in funcs answer the same.
+func (i Interval) Overlaps(other Interval) (bool, error) {
+	i, other = promoteIntegers(i, other)
+	var p [4]endpoint // startA, endA, startB, endB
+	for n, iv := range [2]Interval{i, other} {
+		for k, end := range [2]bool{false, true} {
+			p[n*2+k] = iv.endpointOf(end)
+		}
+	}
+	startA, endA, startB, endB := p[0], p[1], p[2], p[3]
+	reaches, err := compareEndpoints(endA, startB, false)
+	if err != nil {
+		return false, err
+	}
+	starts, err := compareEndpoints(startA, endB, true)
+	if err != nil {
+		return false, err
+	}
+	if c := and3(reaches, starts); c >= 0 {
+		return c == 1, nil
+	}
+	for _, w := range [][3]endpoint{{startA, startB, endB}, {endA, startB, endB}, {startB, startA, endA}, {endB, startA, endA}} {
+		lo, hi, err := witnessIn(w[0], w[1], w[2])
+		if err != nil {
+			return false, err
+		}
+		if and3(lo, hi) == 1 {
+			return true, nil
+		}
+	}
+	return false, ErrOverlapUnknown
+}
+
+// witnessIn is whether the point is between first and last, as two answers (1 true, 0 false,
+// -1 unknown). An open null bound is the unknown end of its interval: it holds the point only
+// where the point is the other bound of that same interval, whose known end is in it whatever
+// the unknown one is (plan 034).
+func witnessIn(point, first, last endpoint) (lo, hi int, err error) {
+	switch {
+	case point.unknown:
+		return -1, 1, nil
+	case first.null || last.null:
+		same := first
+		if first.null {
+			same = last
+		}
+		if same.unknown {
+			return -1, 1, nil
+		}
+		if lo, err = compareEndpoints(point, same, true); err != nil {
+			return 0, 0, err
+		}
+		hi, err = compareEndpoints(same, point, true)
+		return lo, hi, err
+	}
+	if lo, err = compareEndpoints(first, point, true); err != nil {
+		return 0, 0, err
+	}
+	hi, err = compareEndpoints(point, last, true)
+	return lo, hi, err
+}
+
+// promoteIntegers writes the Integer bounds of two intervals as Decimals when any bound of
+// either is a Decimal, before any open bound is stepped: the step depends on the type (1 or
+// 1e-8), as the operator's implicit conversion does (CQL 1.5.3, Implicit Conversions).
+func promoteIntegers(a, b Interval) (first, second Interval) {
+	hasDecimal := false
+	for _, v := range [4]fptypes.Value{a.Low, a.High, b.Low, b.High} {
+		if _, ok := v.(fptypes.Decimal); ok {
+			hasDecimal = true
+		}
+	}
+	if !hasDecimal {
+		return a, b
+	}
+	conv := func(v fptypes.Value) fptypes.Value {
+		if n, ok := v.(fptypes.Integer); ok {
+			return fptypes.NewDecimalFromInt(n.Value())
+		}
+		return v
+	}
+	return NewInterval(conv(a.Low), conv(a.High), a.LowClosed, a.HighClosed),
+		NewInterval(conv(b.Low), conv(b.High), b.LowClosed, b.HighClosed)
 }

@@ -26,12 +26,12 @@ D102	Boolean true
 D1020	Boolean false
 D1021	Boolean true
 D1022	Boolean true
-D1023	null
-D1024	null
-D1025	null
-D1026	null
-D1027	null
-D1028	null
+D1023	Interval[Time 10:00:00, Time 11:00:00]
+D1024	Interval[Time 10:00:00, Time 11:00:00]
+D1025	Interval[DateTime 2020-01-01T10:00:00, DateTime 2020-01-01T11:00:00]
+D1026	Interval[DateTime 2020-01-01T10:00:00, DateTime 2020-01-01T11:00:00]
+D1027	Interval[DateTime 2020-01-01T10:00:00-03:00, DateTime 2020-01-01T11:00:00-03:00]
+D1028	Interval[DateTime 2020-01-01T10:00:00-03:00, DateTime 2020-01-01T11:00:00-03:00]
 D1029	null
 D103	Boolean true
 D1030	null

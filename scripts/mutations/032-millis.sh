@@ -107,9 +107,9 @@ mutations = [
     # The amplification: `meets` reads the starting and the ending points, with a direction
     # (CQL 1.5.3, Appendix B, Meets), at the precision each writes.
     ("meets before reads the successor where the text reads the predecessor",
-     (FS, "return intervalMeetsPoints(a, b, false)", "return intervalMeetsPoints(a, b, true)"), MEETS, "want"),
+     (FS, "return intervalMeetsPoints(pr[0], pr[1], false)", "return intervalMeetsPoints(pr[0], pr[1], true)"), MEETS, "want"),
     ("meets after reads the successor of the starting point instead of the ending point",
-     (FS, "return intervalMeetsPoints(b, a, true)", "return intervalMeetsPoints(a, b, true)"), MEETS, "want"),
+     (FS, "return intervalMeetsPoints(pr[1], pr[0], true)", "return intervalMeetsPoints(pr[0], pr[1], true)"), MEETS, "want"),
     ("one undirected helper: before and after both step by the predecessor",
      (FI, "\t\tif successor {\n\t\t\tstep = cqltypes.Successor\n\t\t}\n", ""), MEETS, "want"),
     ("the starting point is the raw low bound, not the first point included",
@@ -154,8 +154,10 @@ mutations = [
     ("a verdict of a reference defect becomes an own defect",
      ("testdata/snapshots/millis.divergences.tsv", "D1\tjava\treference defect", "D1\tjava\town defect"), VERDICTS,
       "an own defect expects an answer other than this engine's"),
+    # millis has no own defect since plan 034 closed D1023; the verdict check is the
+    # same for every area, so the row is one of overlapsunion.
     ("a verdict of an own defect becomes a reference defect",
-     ("testdata/snapshots/millis.divergences.tsv", "D1023\tjs\town defect", "D1023\tjs\treference defect"), VERDICTS,
+     ("testdata/snapshots/overlapsunion.divergences.tsv", "D2172\tjs\town defect", "D2172\tjs\treference defect"), VERDICTS,
       "a reference defect expects this engine's answer"),
     ("a verdict becomes unclassified",
      ("testdata/snapshots/millis.divergences.tsv", "D1\tjava\treference defect", "D1\tjava\tunclassified"), PENDING,

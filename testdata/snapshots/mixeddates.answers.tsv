@@ -182,8 +182,8 @@ D116	List[DateTime 2020-03-01, DateTime 2020-03-01T10:00:00.000]
 D1160	null
 D1161	null
 D1162	null
-D1163	error: CQL evaluation error: temporal values are specified to different precisions
-D1164	error: CQL evaluation error: temporal values are specified to different precisions
+D1163	null
+D1164	null
 D1165	null
 D1166	null
 D1167	null
@@ -1028,7 +1028,7 @@ D676	Boolean false
 D677	Boolean true
 D678	Boolean true
 D679	Boolean false
-D68	error: CQL evaluation error: temporal values are specified to different precisions
+D68	null
 D680	Boolean false
 D681	Boolean false
 D682	Boolean false
@@ -1039,7 +1039,7 @@ D686	Boolean false
 D687	Boolean false
 D688	Boolean false
 D689	Boolean true
-D69	error: CQL evaluation error: temporal values are specified to different precisions
+D69	null
 D690	Boolean true
 D691	Boolean false
 D692	Boolean false
@@ -1252,10 +1252,10 @@ D878	null
 D879	Interval[DateTime 2020-03-01, DateTime 2020-03-05]
 D88	Uncertainty[Integer 6, Integer 29]
 D880	Interval[DateTime 2020-03-01, DateTime 2020-03-05]
-D881	error: CQL evaluation error: temporal values are specified to different precisions
-D882	error: CQL evaluation error: temporal values are specified to different precisions
-D883	error: CQL evaluation error: temporal values are specified to different precisions
-D884	error: CQL evaluation error: temporal values are specified to different precisions
+D881	null
+D882	null
+D883	null
+D884	null
 D885	null
 D886	null
 D887	null

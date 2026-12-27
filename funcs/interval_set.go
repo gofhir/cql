@@ -221,13 +221,15 @@ func IntervalProperlyIncludedIn(a, b cqltypes.Interval) (fptypes.Value, error) {
 // ending point of a is equal to the predecessor of the starting point of b
 // (CQL 1.5.3, Appendix B, Meets, https://cql.hl7.org/N1A/09-b-cqlreference.html#meets).
 func IntervalMeetsBefore(a, b cqltypes.Interval) (fptypes.Value, error) {
-	return intervalMeetsPoints(a, b, false)
+	pr := promoteIntervals(a, b) // as meets: one numeric type before any point is stepped
+	return intervalMeetsPoints(pr[0], pr[1], false)
 }
 
 // IntervalMeetsAfter checks if interval a starts exactly where b ends: the
 // starting point of a is equal to the successor of the ending point of b.
 func IntervalMeetsAfter(a, b cqltypes.Interval) (fptypes.Value, error) {
-	return intervalMeetsPoints(b, a, true)
+	pr := promoteIntervals(a, b)
+	return intervalMeetsPoints(pr[1], pr[0], true)
 }
 
 // expandGetStep extracts the step amount and unit from a per value (Quantity or

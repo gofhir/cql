@@ -23,7 +23,7 @@
 # - the answer is the union, with the original bounds: the low of the first,
 #   the greatest high (a null high is the greatest; two highs that cannot be
 #   ordered as written: the one whose last possible instant is later), a closed
-#   bound winning a tie of values;
+#   bound winning a tie of the ending points (plan 034: [.., 17) and [.., 16] tie);
 # - a list that holds a DateTime coarser than the hour with no offset has no instant
 #   for that bound, and is read as before plan 029 (decision of 01-12-2026): the
 #   highs that cannot be ordered keep the first's, and the oracle declines such a
@@ -359,7 +359,12 @@ def collapse(kind, ivs, per=None, unit="", qunit="", m=RULE):
         if iv.hi is None:
             cur.hi, cur.hc = None, iv.hc
             continue
-        a, b = value_key(cur.hi), value_key(iv.hi)
+        # By the ending points (plan 034): an open high is read at the point before it, so
+        # [.., 17) and [.., 16] tie, and the tie goes to the closed one.
+        if temporal:
+            a, b = value_key(hi_value(cur)), value_key(hi_value(iv))
+        else:
+            a, b = hi_range(cur)[0], hi_range(iv)[0]
         if temporal and (cur.hi.prec != iv.hi.prec):
             # Different precisions: greater only when the whole range is.
             ra, rb = temporal_range(cur.hi, 6 if kind != "Time" else 3), temporal_range(iv.hi, 6 if kind != "Time" else 3)
@@ -376,7 +381,9 @@ def collapse(kind, ivs, per=None, unit="", qunit="", m=RULE):
                 f = 6 if kind != "Time" else 3
                 end_a = cur.hi if cur.hc else (step_in(cur.hi, -1) or cur.hi)
                 end_b = iv.hi if iv.hc else (step_in(iv.hi, -1) or iv.hi)
-                if extend(end_b, f, True).ordinal(f) > extend(end_a, f, True).ordinal(f):
+                last_a, last_b = extend(end_a, f, True).ordinal(f), extend(end_b, f, True).ordinal(f)
+                # A tie of the last instants goes to the closed bound (plan 034).
+                if last_b > last_a or (last_b == last_a and iv.hc and not cur.hc):
                     cur.hi, cur.hc = iv.hi, iv.hc
             continue
         if b > a or (b == a and iv.hc and not cur.hc):
