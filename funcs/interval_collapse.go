@@ -263,6 +263,7 @@ func IntervalCollapse(intervals []cqltypes.Interval, perVal fptypes.Value) ([]cq
 	if len(intervals) == 0 {
 		return nil, nil
 	}
+	intervals = promoteIntervals(intervals...) // one numeric type before any point is taken
 	step := newCollapseStep(intervals, perVal)
 
 	sorted := make([]cqltypes.Interval, len(intervals))
@@ -272,44 +273,109 @@ func IntervalCollapse(intervals []cqltypes.Interval, perVal fptypes.Value) ([]cq
 		return order.lowLess(sorted[i], sorted[j])
 	})
 
-	result := []cqltypes.Interval{sorted[0]}
-	reach := step.end(sorted[0]) // nil: unbounded
-	unionStart := startOfLow(sorted[0])
+	groups := []collapseGroup{step.newGroup(sorted[0])}
 	for _, iv := range sorted[1:] {
-		last := &result[len(result)-1]
-		low := step.start(iv)
-		var joins bool
-		switch {
-		case low == nil || reach == nil:
-			joins = true
-		case sameStart(startOfLow(iv), unionStart):
-			// Two starts that are the same value at the same precision overlap.
-			joins = true
-		case step.mode == collapseMeets:
-			overlaps, _ := last.Overlaps(iv) //nolint:errcheck // best-effort merge
-			joins = overlaps || intervalEndMeetsStart(last.High, last.HighClosed, iv.Low, iv.LowClosed)
-		default:
-			joins = step.reaches(reach, low)
-		}
-		if !joins {
-			result = append(result, iv)
-			reach = step.end(iv)
-			unionStart = startOfLow(iv)
+		last := &groups[len(groups)-1]
+		if step.joins(*last, iv) {
+			last.absorb(order, step.newGroup(iv))
 			continue
 		}
-		if order.greaterHigh(iv, *last) {
-			last.High, last.HighClosed = iv.High, iv.HighClosed
-		}
-		switch end := step.end(iv); {
-		case end == nil:
-			reach = nil
-		case reach != nil:
-			if cmp, err := compareVals(end, reach); err == nil && cmp > 0 {
-				reach = end
-			}
-		}
+		groups = append(groups, step.newGroup(iv))
+	}
+	result := make([]cqltypes.Interval, len(groups))
+	for i, g := range groups {
+		result[i] = g.iv
 	}
 	return result, nil
+}
+
+// collapseGroup is the intervals that have been merged into one: the interval they form, the
+// known reach of the group (the greatest end that is known, or nil), whether it has no end at
+// all, and the starts that later intervals are compared with.
+type collapseGroup struct {
+	iv         cqltypes.Interval
+	reach      fptypes.Value
+	unbounded  bool
+	groupStart fptypes.Value
+	unionStart fptypes.Value
+}
+
+func (s collapseStep) newGroup(iv cqltypes.Interval) collapseGroup {
+	reach, unbounded := s.reachOf(iv)
+	return collapseGroup{iv: iv, reach: reach, unbounded: unbounded, groupStart: s.start(iv), unionStart: startOfLow(iv)}
+}
+
+// joins reports whether the interval is one with the group.
+func (s collapseStep) joins(g collapseGroup, iv cqltypes.Interval) bool {
+	low := s.start(iv)
+	// The known reach of the group: the greatest end that is known, or its start where
+	// none is. An open null high is unknown and adds nothing to it (plan 034).
+	known := g.reach
+	if known == nil {
+		known = g.groupStart
+	}
+	openNullLow := iv.Low == nil && !iv.LowClosed
+	switch {
+	case !openNullLow && (low == nil || g.unbounded) && s.mode != collapseMeets:
+		return true
+	case sameStart(startOfLow(iv), g.unionStart):
+		// Two starts that are the same value at the same precision overlap.
+		return true
+	case (openNullLow || s.mode == collapseMeets) && (g.unbounded || known != nil):
+		// Contact has to be proven: an unknown low (an open null) or an unknown high
+		// joins nothing, whatever the mode. A closed null high is the maximum of the type.
+		var span cqltypes.Interval
+		if g.unbounded {
+			span = cqltypes.NewInterval(g.iv.Low, nil, g.iv.LowClosed, true)
+		} else {
+			span = cqltypes.NewInterval(g.iv.Low, known, g.iv.LowClosed, true)
+		}
+		return isTrueAnswer(intervalOverlapsAt(span, iv)) ||
+			isTrueAnswer(IntervalMeets(span, iv)) || isTrueAnswer(IntervalMeets(iv, span))
+	case known == nil || openNullLow:
+		return false
+	}
+	return s.reaches(known, low)
+}
+
+// absorb merges the group h into g: the high that reaches further, and the greater known
+// reach (equal reaches: the finer unit, plan 034, D1, whatever the order).
+func (g *collapseGroup) absorb(order collapseOrder, h collapseGroup) {
+	if order.greaterHigh(h.iv, g.iv) {
+		g.iv.High, g.iv.HighClosed = h.iv.High, h.iv.HighClosed
+	}
+	if g.iv.Low == nil && !g.iv.LowClosed && h.iv.Low != nil && h.iv.LowClosed && isTypeExtreme(h.iv.Low, false) {
+		// The minimum of the type, written out, is a known low and wins an unknown one (an open
+		// null), as in union (plan 034, review round 3).
+		g.iv.Low, g.iv.LowClosed = h.iv.Low, h.iv.LowClosed
+		g.groupStart, g.unionStart = h.groupStart, h.unionStart
+	}
+	if g.groupStart == nil {
+		g.groupStart = h.groupStart
+	}
+	switch {
+	case h.unbounded:
+		g.unbounded = true
+	case h.reach == nil:
+		// An open null high: unknown, the known reach stays.
+	case g.reach == nil:
+		g.reach = h.reach
+	default:
+		if cmp, err := compareVals(h.reach, g.reach); err == nil && (cmp > 0 || cmp == 0 && finerUnit(h.reach, g.reach)) {
+			g.reach = h.reach
+		}
+	}
+}
+
+// reachOf is the known end an interval starts a group with, and whether it has no end at
+// all: a closed null high is unbounded, and an open one is unknown (nil, not unbounded).
+func (s collapseStep) reachOf(iv cqltypes.Interval) (reach fptypes.Value, unbounded bool) {
+	return s.end(iv), iv.High == nil && iv.HighClosed
+}
+
+// isTrueAnswer reads an answer that failed as not true: a merge is best effort.
+func isTrueAnswer(v fptypes.Value, err error) bool {
+	return err == nil && isTrue(v)
 }
 
 // collapseOrder is how a list is ordered and its highs compared. It is decided
@@ -337,7 +403,15 @@ type collapseOrder struct {
 // cannot be told apart a tie, which is not transitive.
 func (o collapseOrder) lowLess(a, b cqltypes.Interval) bool {
 	if a.Low == nil || b.Low == nil {
-		return a.Low == nil && b.Low != nil
+		if a.Low == nil && b.Low == nil {
+			// A closed null low is the minimum of the type, a known start; an open one is
+			// unknown (plan 034): the known one first, and then by the high.
+			if a.LowClosed != b.LowClosed {
+				return a.LowClosed
+			}
+			return o.highLess(a, b)
+		}
+		return a.Low == nil
 	}
 	if cmp := o.compare(startOfLow(a), startOfLow(b), LowBoundary, lowboundaryOf); cmp != 0 {
 		return cmp < 0
@@ -347,6 +421,9 @@ func (o collapseOrder) lowLess(a, b cqltypes.Interval) bool {
 	}
 	if r := temporalRank(a.Low) - temporalRank(b.Low); r != 0 {
 		return r < 0
+	}
+	if finerUnit(a.Low, b.Low) != finerUnit(b.Low, a.Low) {
+		return finerUnit(a.Low, b.Low)
 	}
 	return o.highLess(a, b)
 }
@@ -363,6 +440,9 @@ func (o collapseOrder) highLess(a, b cqltypes.Interval) bool {
 	}
 	if a.HighClosed != b.HighClosed {
 		return a.HighClosed
+	}
+	if finerUnit(a.High, b.High) != finerUnit(b.High, a.High) {
+		return finerUnit(a.High, b.High)
 	}
 	return temporalRank(a.High) < temporalRank(b.High)
 }
@@ -399,8 +479,8 @@ func startOfLow(iv cqltypes.Interval) fptypes.Value {
 }
 
 // greaterHigh reports whether the high bound of a is the one the union takes over
-// that of b: the greater, the closed one on a tie in value, and a null one over
-// any value. When the two highs cannot be ordered as written (a day against an
+// that of b: the one whose ending point is the greater (Start and End, plan 034), the
+// closed one on a tie, and a null one over any value. When the two highs cannot be ordered as written (a day against an
 // hour with an offset, a DateTime that writes no offset against one that does),
 // the one that may reach further wins: the one whose last possible instant is
 // the later, so no interval it reaches is left outside the union. On a legacy
@@ -410,13 +490,22 @@ func (o collapseOrder) greaterHigh(a, b cqltypes.Interval) bool {
 	case b.High == nil && a.High == nil:
 		return a.HighClosed && !b.HighClosed
 	case b.High == nil:
-		return false
+		// A known maximum, written out, wins an unknown high (an open null), as in union.
+		return !b.HighClosed && isClosedHighExtreme(a)
 	case a.High == nil:
-		return true
+		return a.HighClosed || !isClosedHighExtreme(b)
 	}
-	cmp, err := compareVals(a.High, b.High)
+	// By the ending points: a closed bound ties with an open one a step before it.
+	ea, eb := endOfHigh(a), endOfHigh(b)
+	if o.legacy {
+		ea, eb = a.High, b.High // a legacy list is main's: the bounds as written (plan 029)
+	}
+	cmp, err := compareVals(ea, eb)
 	if err != nil {
-		return !o.legacy && o.compare(endOfHigh(a), endOfHigh(b), HighBoundary, highboundaryOf) > 0
+		return !o.legacy && o.compare(ea, eb, HighBoundary, highboundaryOf) > 0
+	}
+	if cmp == 0 && a.HighClosed == b.HighClosed {
+		return finerUnit(a.High, b.High) // equal ends: the finer unit wins (plan 034, D1)
 	}
 	return cmp > 0 || cmp == 0 && a.HighClosed && !b.HighClosed
 }

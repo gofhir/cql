@@ -696,6 +696,17 @@ func translateTiming(t *ast.TimingExpression) *ExpressionNode {
 		}
 	}
 
+	// `meets before`, `meets after`, `overlaps before` and `overlaps after` are four
+	// ELM operators of their own: written as a plain Meets or Overlaps, the direction
+	// was lost (plan 034).
+	if t.Operator.Kind == ast.TimingMeets || t.Operator.Kind == ast.TimingOverlaps {
+		if t.Operator.Before {
+			name += "Before"
+		} else if t.Operator.After {
+			name += "After"
+		}
+	}
+
 	node := &ExpressionNode{
 		Type:    name,
 		Operand: []*ExpressionNode{TranslateExpression(t.Left), TranslateExpression(t.Right)},

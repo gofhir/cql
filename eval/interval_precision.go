@@ -206,10 +206,19 @@ func (p endpoints) meets(op ast.TimingOp) fptypes.Value {
 // overlaps is the two intervals sharing a point at the precision; `overlaps
 // before` is that and A starting first, and `overlaps after` that and A ending
 // last. The direction is added to the whole overlap, as the specification
-// words it and the Java engine computes it, so an unknown end the overlap
-// depends on leaves the phrase unknown too.
+// words it, so an unknown end the overlap depends on leaves the phrase unknown
+// too, unless the direction is false.
+//
+// The overlap is the crossing: the end of A at or after the start of B and the start of
+// A at or before the end of B. Where that is unknown, the starting or ending point of
+// either interval being with certainty in the other settles it as true (CQL 1.5.3,
+// Overlaps: "if the starting or ending point of either interval is in the other"; plan
+// 034), as in funcs.
 func (p endpoints) overlaps(op ast.TimingOp) fptypes.Value {
 	overlap := ThreeValuedAnd(p.cmp(temporalSameOrBefore, p.startA, p.endB), p.cmp(temporalSameOrAfter, p.endA, p.startB))
+	if overlap == nil {
+		overlap = p.overlapWitness()
+	}
 	switch {
 	case op.Before:
 		return ThreeValuedAnd(p.cmp(temporalBefore, p.startA, p.startB), overlap)
@@ -217,6 +226,23 @@ func (p endpoints) overlaps(op ast.TimingOp) fptypes.Value {
 		return ThreeValuedAnd(p.cmp(temporalAfter, p.endA, p.endB), overlap)
 	}
 	return overlap
+}
+
+// overlapWitness is true where a starting or an ending point of one interval is with
+// certainty in the other, and unknown otherwise.
+func (p endpoints) overlapWitness() fptypes.Value {
+	for _, w := range []struct{ point, first, last fptypes.Value }{
+		{p.startA, p.startB, p.endB},
+		{p.endA, p.startB, p.endB},
+		{p.startB, p.startA, p.endA},
+		{p.endB, p.startA, p.endA},
+	} {
+		in := ThreeValuedAnd(p.cmp(temporalSameOrBefore, w.first, w.point), p.cmp(temporalSameOrBefore, w.point, w.last))
+		if b, ok := in.(fptypes.Boolean); ok && b.Bool() {
+			return in
+		}
+	}
+	return nil
 }
 
 // pointKind names the kind of temporal point every bound of an interval is —

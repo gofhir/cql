@@ -39,15 +39,12 @@ func IntervalIncludedIn(a, b cqltypes.Interval) (fptypes.Value, error) {
 }
 
 // IntervalOverlaps checks if two intervals overlap.
+//
+// CQL 1.5.3, Appendix B, Overlaps (https://cql.hl7.org/N1A/09-b-cqlreference.html):
+// the starting and the ending points decide, not the bounds as written, so
+// `Interval[1.0, 2.0) overlaps Interval(1.99999999, 3.0]` is false (plan 034).
 func IntervalOverlaps(a, b cqltypes.Interval) (fptypes.Value, error) {
-	result, err := a.Overlaps(b)
-	if err != nil {
-		if cqltypes.UndecidableComparison(err) {
-			return nil, nil
-		}
-		return nil, err
-	}
-	return fptypes.NewBoolean(result), nil
+	return intervalOverlapsAt(a, b)
 }
 
 // IntervalStartOf returns the first point an interval includes, which for an
@@ -66,129 +63,64 @@ func IntervalEndOf(interval cqltypes.Interval) (fptypes.Value, error) {
 }
 
 // IntervalUnion returns the union of two intervals.
-// Returns null if the intervals do not overlap or meet.
+//
+// CQL 1.5.3, Appendix B, Union (https://cql.hl7.org/N1A/09-b-cqlreference.html): "the
+// interval that starts at the earliest starting point in either argument, and ends at
+// the latest [ending] point in either argument. If the arguments do not overlap or meet,
+// this operator returns null". They are joined if they overlap or if either order meets,
+// with the or of three values, so that `a union b` and `b union a` are the same where
+// `meets` is not symmetric (seconds against milliseconds, plan 034 D3). The result has
+// the bounds as written of the intervals that win (D1); an open null bound is unknown
+// and stays null (D2), and a closed one is the extreme of the type and wins; two points
+// that cannot be ordered give null.
 func IntervalUnion(a, b cqltypes.Interval) (fptypes.Value, error) {
-	// Check if intervals overlap or are adjacent (meet)
-	overlaps, err := a.Overlaps(b)
+	pr := promoteIntervals(a, b)
+	a, b = pr[0], pr[1]
+	overlaps, err := intervalOverlapsAt(a, b)
 	if err != nil {
-		if cqltypes.UndecidableComparison(err) {
-			return nil, nil
-		}
 		return nil, err
 	}
-	meets := false
-	if !overlaps {
-		meets = intervalEndMeetsStart(a.High, a.HighClosed, b.Low, b.LowClosed) ||
-			intervalEndMeetsStart(b.High, b.HighClosed, a.Low, a.LowClosed)
+	meetsAB, err := IntervalMeets(a, b)
+	if err != nil {
+		return nil, err
 	}
-	if !overlaps && !meets {
-		return nil, nil // Non-overlapping, non-adjacent intervals → null
+	meetsBA, err := IntervalMeets(b, a)
+	if err != nil {
+		return nil, err
 	}
-
-	// Take min low, max high
-	low := a.Low
-	lowClosed := a.LowClosed
-	if a.Low != nil && b.Low != nil {
-		cmp, err := compareVals(a.Low, b.Low)
-		if err != nil {
-			return nil, err
-		}
-		if cmp > 0 {
-			low = b.Low
-			lowClosed = b.LowClosed
-		}
-	} else if a.Low == nil {
-		low = b.Low
-		lowClosed = b.LowClosed
+	if !isTrue(threeValuedOr(threeValuedOr(overlaps, meetsAB), meetsBA)) {
+		return nil, nil // neither overlapping nor adjacent, or unknown
 	}
-	high := a.High
-	highClosed := a.HighClosed
-	if a.High != nil && b.High != nil {
-		cmp, err := compareVals(a.High, b.High)
-		if err != nil {
-			return nil, err
-		}
-		if cmp < 0 {
-			high = b.High
-			highClosed = b.HighClosed
-		}
-	} else if a.High == nil {
-		high = b.High
-		highClosed = b.HighClosed
+	low, high, ok, err := pickBounds(a, b, true)
+	if err != nil || !ok {
+		return nil, err
 	}
-	return cqltypes.NewInterval(low, high, lowClosed, highClosed), nil
+	return cqltypes.NewInterval(low.value, high.value, low.closed, high.closed), nil
 }
 
 // IntervalIntersect returns the intersection of two intervals.
+//
+// CQL 1.5.3, Appendix B, Intersect: "the interval that defines the overlapping portion
+// of the two. If the arguments do not overlap, this operator returns null": null where
+// `overlaps` is false or unknown, and otherwise the greatest starting point to the least
+// ending point, at the bounds as written (plan 034, D1). An open null bound is unknown
+// and stays null: `Interval[1, 10] intersect Interval[5, null)` is `Interval[5, null)`
+// (cql-tests, TestIntersectNull).
 func IntervalIntersect(a, b cqltypes.Interval) (fptypes.Value, error) {
-	// Take max low — if either is null (unknown), result low is null (unknown)
-	low := a.Low
-	lowClosed := a.LowClosed
-	switch {
-	case a.Low != nil && b.Low != nil:
-		cmp, err := compareVals(a.Low, b.Low)
-		if err != nil {
-			if cqltypes.UndecidableComparison(err) {
-				return nil, nil
-			}
-			return nil, err
-		}
-		if cmp < 0 {
-			low = b.Low
-			lowClosed = b.LowClosed
-		}
-	case a.Low == nil:
-		low = nil
-		lowClosed = a.LowClosed
-	default:
-		// b.Low is nil
-		low = nil
-		lowClosed = b.LowClosed
+	pr := promoteIntervals(a, b)
+	a, b = pr[0], pr[1]
+	overlaps, err := intervalOverlapsAt(a, b)
+	if err != nil {
+		return nil, err
 	}
-
-	// Take min high — if either is null (unknown), result high is null (unknown)
-	high := a.High
-	highClosed := a.HighClosed
-	switch {
-	case a.High != nil && b.High != nil:
-		cmp, err := compareVals(a.High, b.High)
-		if err != nil {
-			if cqltypes.UndecidableComparison(err) {
-				return nil, nil
-			}
-			return nil, err
-		}
-		if cmp > 0 {
-			high = b.High
-			highClosed = b.HighClosed
-		}
-	case a.High == nil:
-		high = nil
-		highClosed = a.HighClosed
-	default:
-		// b.High is nil
-		high = nil
-		highClosed = b.HighClosed
-	}
-
-	// Check if result is valid (low <= high)
-	if low != nil && high != nil {
-		cmp, err := compareVals(low, high)
-		if err != nil {
-			if cqltypes.UndecidableComparison(err) {
-				return nil, nil
-			}
-			return nil, err
-		}
-		if cmp > 0 {
-			return nil, nil // empty intersection
-		}
-	}
-	// If both bounds are null, return null
-	if low == nil && high == nil {
+	if !isTrue(overlaps) {
 		return nil, nil
 	}
-	return cqltypes.NewInterval(low, high, lowClosed, highClosed), nil
+	low, high, ok, err := pickBounds(a, b, false)
+	if err != nil || !ok {
+		return nil, err
+	}
+	return cqltypes.NewInterval(low.value, high.value, low.closed, high.closed), nil
 }
 
 // intervalPredecessor and intervalSuccessor are the value one step before and
@@ -243,14 +175,16 @@ func stepOrStay(stepped fptypes.Value, err error, original fptypes.Value) (fptyp
 // `Interval[1, 9] except Interval[1, 8)` is [8, 9], and a closed one is the
 // successor of it, so `Interval[1, 9] except Interval[1, 8]` is [9, 9].
 func IntervalExcept(a, b cqltypes.Interval) (fptypes.Value, error) {
-	overlap, err := a.Overlaps(b)
+	pr := promoteIntervals(a, b)
+	a, b = pr[0], pr[1]
+	overlap, err := intervalOverlapsAt(a, b)
 	if err != nil {
-		if cqltypes.UndecidableComparison(err) {
-			return nil, nil
-		}
 		return nil, err
 	}
-	if !overlap {
+	if overlap == nil {
+		return nil, nil
+	}
+	if !isTrue(overlap) {
 		return a, nil
 	}
 	// If b fully includes a, return null
@@ -264,10 +198,15 @@ func IntervalExcept(a, b cqltypes.Interval) (fptypes.Value, error) {
 	if included {
 		return nil, nil
 	}
+	// The guards read the points: a closed null bound of b is the extreme of its type,
+	// and not "no bound". The first interval of the pair is b.
+	pts, err := intervalPoints(b, a)
+	if err != nil {
+		return nil, err
+	}
 	// If b overlaps the low end of a, return the upper portion
-	if a.Low != nil && b.Low != nil {
-		pb, pa := cqltypes.StartPoints(b, a)
-		cmpLow, err := compareVals(pb, pa)
+	if pts.startA != nil && pts.startB != nil {
+		cmpLow, err := compareVals(pts.startA, pts.startB)
 		if err != nil {
 			if cqltypes.UndecidableComparison(err) {
 				return nil, nil
@@ -281,9 +220,8 @@ func IntervalExcept(a, b cqltypes.Interval) (fptypes.Value, error) {
 		}
 	}
 	// If b overlaps the high end of a, return the lower portion
-	if a.High != nil && b.High != nil {
-		pb, pa := cqltypes.EndPoints(b, a)
-		cmpHigh, err := compareVals(pb, pa)
+	if pts.endA != nil && pts.endB != nil {
+		cmpHigh, err := compareVals(pts.endA, pts.endB)
 		if err != nil {
 			if cqltypes.UndecidableComparison(err) {
 				return nil, nil
@@ -359,38 +297,6 @@ func IntervalAfter(a, b cqltypes.Interval) (fptypes.Value, error) {
 	return fptypes.NewBoolean(cmp > 0), nil
 }
 
-// intervalEndMeetsStart checks if the end of interval a meets the start of interval b.
-// For closed boundaries, the successor of a.High must equal b.Low (e.g., [1,10] meets [11,20] for integers).
-// For open/closed boundaries, equality is checked directly.
-func intervalEndMeetsStart(aHigh fptypes.Value, aHighClosed bool, bLow fptypes.Value, bLowClosed bool) bool {
-	if aHigh == nil || bLow == nil {
-		return false
-	}
-	if aHighClosed && bLowClosed {
-		// Both closed: successor of a.High should equal b.Low
-		succ, ok := intervalSuccessor(aHigh)
-		if ok {
-			return succ.Equal(bLow)
-		}
-		// At the last value of its type there is no point after a.High for b
-		// to start on, so nothing meets it; equal boundaries there overlap.
-		// Only a type without a successor at all is read by equality.
-		if cqltypes.HasSuccessor(aHigh) {
-			return false
-		}
-		return aHigh.Equal(bLow)
-	}
-	if aHighClosed && !bLowClosed {
-		// a.High closed, b.Low open: they meet if a.High == b.Low
-		return aHigh.Equal(bLow)
-	}
-	if !aHighClosed && bLowClosed {
-		// a.High open, b.Low closed: they meet if a.High == b.Low
-		return aHigh.Equal(bLow)
-	}
-	return false
-}
-
 // IntervalMeets checks if interval a meets interval b: a meets before b, or a
 // meets after b, with the `or` of three values.
 //
@@ -400,6 +306,8 @@ func intervalEndMeetsStart(aHigh fptypes.Value, aHighClosed bool, bLow fptypes.V
 // equal to the successor of the ending point of the second". A true half settles
 // the answer even where the other is unknown: true or null is true.
 func IntervalMeets(a, b cqltypes.Interval) (fptypes.Value, error) {
+	pr := promoteIntervals(a, b)
+	a, b = pr[0], pr[1]
 	before, err := intervalMeetsPoints(a, b, false)
 	if err != nil {
 		return nil, err

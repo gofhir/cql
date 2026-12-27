@@ -52,11 +52,6 @@ type millisRow struct {
 	expr, want, want530 string
 	control             bool
 	spec                string
-	// deferred is a row where this engine does not answer as the text does, for
-	// a reason that is not this plan's (see millisDeferredUnion). The row stays in
-	// the area `millis`, where its divergence is an own defect with the answer the
-	// text gives, and the hand tests do not hold the engine to it.
-	deferred string
 	// handOnly is a row the area `millis` does not hold: the answer is a list of
 	// DateTimes with offsets, which the references print another way (the offset
 	// of the evaluation for none, or none at all) and this engine keeps as written.
@@ -249,11 +244,6 @@ func millisSuiteRows() []millisRow {
 		{expr: "@T12:00:00 properly included in Interval[@T11:59:59.999, @T21:59:59.999]", want: "true", control: true, spec: specGuide + ": decided at the second"},
 	}
 }
-
-// millisDeferredUnion says why a `union` row is deferred.
-const millisDeferredUnion = "union joins two intervals that overlap or meet through intervalEndMeetsStart, the " +
-	"reading of the ending and the starting points that `meets` had before the amplification of plan 032, and answers " +
-	"null for two intervals that meet at bounds of two precisions; the text gives their union"
 
 // millisIntervalRows are the interval operators over bounds written to the
 // second and to the millisecond. prefix is "@T" for a Time or "@2020-01-01T" for
@@ -590,7 +580,7 @@ func millisMeetsRows() []millisRow {
 		}
 		// `union` of two intervals that meet at bounds of two precisions: the text
 		// joins them (Union: "If the arguments do not overlap or meet, the result
-		// is null"), the engine does not yet.
+		// is null"), in both orders of the operands (plan 034).
 		both := "Interval" + conv("[10:00:00, 11:00:00]")
 		for _, c := range []struct{ a, b string }{
 			{"[10:00:00, 10:30:00]", "[10:30:00.001, 11:00:00]"},
@@ -598,7 +588,7 @@ func millisMeetsRows() []millisRow {
 		} {
 			rows = append(rows, millisRow{
 				expr: "Interval" + conv(c.a) + " union Interval" + conv(c.b), want: "= " + both,
-				deferred: millisDeferredUnion, spec: f.name + ": Appendix B, Union: the intervals meet (Meets: 10:30:00 is the predecessor of 10:30:00.001), so the result is " + both,
+				spec: f.name + ": Appendix B, Union: the intervals meet (Meets: 10:30:00 is the predecessor of 10:30:00.001), so the result is " + both,
 			})
 		}
 	}
@@ -915,9 +905,6 @@ func millisAt(t *testing.T, offset int, expr string, imported bool) string {
 // checkMillis holds a row to its answer at both offsets.
 func checkMillis(t *testing.T, r millisRow, imported bool) {
 	t.Helper()
-	if r.deferred != "" {
-		return
-	}
 	for _, offset := range []int{minus0300, plus0530} {
 		want := r.want
 		if offset == plus0530 && r.want530 != "" {
@@ -997,11 +984,9 @@ func TestMillisThroughImportedELM(t *testing.T) {
 		{expr: "Tuple { t: @T10:00:00 } = Tuple { t: @T10:00:00.000 }", want: "true"},
 		{expr: "Time(10, 30, 0) = Time(10, 30, 0, 0)", want: "true"},
 		{expr: "@T10:30 = @T10:30:00.000", want: "null"},
-		// Deferred, a defect of the translator and not of this plan: elm/translator.go writes
-		// `meets after` as a plain Meets, without its direction, so the imported library
-		// answers true (the or of the two directions) where the text gives false:
-		// Start(A) = 10:00:00 is not Successor(11:00:00).
-		{expr: "Interval[@T10:00:00, @T10:30:00] meets after Interval[@T10:30:01, @T11:00:00]", want: "false", deferred: "the translator drops the direction of meets before and meets after"},
+		// Start(A) = 10:00:00 is not Successor(11:00:00): the translator writes the direction
+		// of `meets after` (plan 034).
+		{expr: "Interval[@T10:00:00, @T10:30:00] meets after Interval[@T10:30:01, @T11:00:00]", want: "false"},
 	} {
 		r.spec = "imported ELM: " + specGuide
 		checkMillis(t, r, true)

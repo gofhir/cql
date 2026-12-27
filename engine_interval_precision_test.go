@@ -42,10 +42,12 @@ func TestPhrasesAtAPrecisionWhereTheReferencesDisagree(t *testing.T) {
 		// The extreme is the minimum value itself, so it is the same day as a
 		// written minimum DateTime.
 		"Interval[null, @2020-01-05T00:00:00Z] starts day of Interval[@0001-01-01T00:00:00.000Z, @2020-01-05T00:00:00Z]": "true",
-		// overlaps before is overlaps and starting first, so an open end of B
-		// the overlap depends on leaves it unknown; cql-execution answers true.
-		"Interval[@2020-01-01T00:00:00Z, @2020-01-10T00:00:00Z] overlaps before day of Interval[@2020-01-05T00:00:00Z, null)": "null",
-		"Interval[@2020-01-05T00:00:00Z, @2020-01-20T00:00:00Z] overlaps after day of Interval(null, @2020-01-10T00:00:00Z]":  "null",
+		// overlaps before is overlaps and starting first. The overlap is unknown where an
+		// end it depends on is, until the starting or ending point of one interval is
+		// with certainty in the other, which is true (CQL 1.5.3, Overlaps; plan 034):
+		// cql-execution answers true, and the Java engine null.
+		"Interval[@2020-01-01T00:00:00Z, @2020-01-10T00:00:00Z] overlaps before day of Interval[@2020-01-05T00:00:00Z, null)": "true",
+		"Interval[@2020-01-05T00:00:00Z, @2020-01-20T00:00:00Z] overlaps after day of Interval(null, @2020-01-10T00:00:00Z]":  "true",
 	} {
 		src := "library T version '1.0'\ndefine R: " + expr + "\n"
 		v, err := NewEngine().EvaluateExpression(context.Background(), src, "R", nil, nil)

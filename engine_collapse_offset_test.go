@@ -579,7 +579,9 @@ func modelCollapse(list []modelInterval, step int64) (string, bool) {
 		}
 		merged = true
 		last := &out[len(out)-1]
-		if iv.high.at > last.high.at || iv.high.at == last.high.at && iv.high.closed && !last.high.closed {
+		// By the ending points: an open high ties with a closed one a second before it,
+		// and the tie goes to the closed one (plan 034).
+		if iv.end() > last.end() || iv.end() == last.end() && iv.high.closed && !last.high.closed {
 			last.high = iv.high
 		}
 		if highCut > reach {

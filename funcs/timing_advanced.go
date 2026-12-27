@@ -6,66 +6,18 @@ import (
 	cqltypes "github.com/gofhir/cql/types"
 )
 
-// overlapsCompare is a shared helper for OverlapsBefore and OverlapsAfter.
-// It checks overlap, then compares the selected bounds of a and b using the
-// given comparator (cmp < 0 for "before", cmp > 0 for "after").
-// boundA/boundB select which bound to compare; closedA/closedB select which
-// closed flag to use; intAdj adjusts integer effective bounds (+1 for low, -1 for high).
-func overlapsCompare(
-	a, b cqltypes.Interval,
-	boundA, boundB fptypes.Value,
-	closedA, closedB bool,
-	intAdj int64,
-	cmpFunc func(int) bool,
-) (fptypes.Value, error) {
-	overlap, err := a.Overlaps(b)
-	if err != nil {
-		if cqltypes.UndecidableComparison(err) {
-			return nil, nil
-		}
-		return nil, err
-	}
-	if !overlap {
-		return fptypes.NewBoolean(false), nil
-	}
-	if boundA == nil || boundB == nil {
-		return nil, nil
-	}
-	// For integer types, compare effective bounds (accounting for open boundaries)
-	if ai, ok := boundA.(fptypes.Integer); ok {
-		if bi, ok := boundB.(fptypes.Integer); ok {
-			aEff := ai.Value()
-			if !closedA {
-				aEff += intAdj
-			}
-			bEff := bi.Value()
-			if !closedB {
-				bEff += intAdj
-			}
-			return fptypes.NewBoolean(cmpFunc(int(aEff - bEff))), nil
-		}
-	}
-	cmp, err := compareVals(boundA, boundB)
-	if err != nil {
-		if cqltypes.UndecidableComparison(err) {
-			return nil, nil
-		}
-		return nil, err
-	}
-	if cmp == 0 {
-		return fptypes.NewBoolean(closedA && !closedB), nil
-	}
-	return fptypes.NewBoolean(cmpFunc(cmp)), nil
-}
-
-// OverlapsBefore checks if interval a starts before b and overlaps.
+// OverlapsBefore checks if interval a overlaps b and starts before it.
+//
+// CQL 1.5.3, Appendix B, Overlaps Before (https://cql.hl7.org/N1A/09-b-cqlreference.html):
+// the overlap, "and starts before it", over the starting points, with the and of three
+// values (plan 034).
 func OverlapsBefore(a, b cqltypes.Interval) (fptypes.Value, error) {
-	return overlapsCompare(a, b, a.Low, b.Low, a.LowClosed, b.LowClosed, 1, func(d int) bool { return d < 0 })
+	return overlapsDirected(a, b, false)
 }
 
-// OverlapsAfter checks if interval a extends past the end of b and overlaps.
+// OverlapsAfter checks if interval a overlaps b and ends after it, over the ending points.
 func OverlapsAfter(a, b cqltypes.Interval) (fptypes.Value, error) {
-	return overlapsCompare(a, b, a.High, b.High, a.HighClosed, b.HighClosed, -1, func(d int) bool { return d > 0 })
+	return overlapsDirected(a, b, true)
 }
 
 // SameAs checks if two intervals are the same (equal boundaries).
