@@ -122,6 +122,7 @@ func unplacedAnswers(t *testing.T, offset int, lists []string) []string {
 }
 
 func TestCollapseWithAnUnplacedCoarseValueIsMains(t *testing.T) {
+	parallelUnlessRewriting(t)
 	var out strings.Builder
 	type row struct{ offset, expr, want string }
 	var want []row

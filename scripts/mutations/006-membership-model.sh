@@ -30,70 +30,83 @@ def run(*names):
     return ["go", "test", "-count=1", "-run", "^(" + "|".join(names) + ")$", "."]
 
 
-# What the engine answers: the cases written by hand, plan 005's, and the differential.
-ENGINE = run("TestMembershipThroughTheModelFollowsTheSpecification", "TestMembershipWithNullFollowsTheSpecification",
-             "TestMembershipWithNullInAFHIRList", "TestAnswersMatchTheReferences")
-# What the oracle computes: the verdicts, where all agree, and the whole corpus.
-ORACLE_TESTS = run("TestTheFHIRMembershipVerdictsFollowTheOracle", "TestTheFHIRMembershipOracleAgreesWhereAllAgree",
-                   "TestTheFHIRMembershipOracleReadsTheWholeCorpus")
-
 RECORD = "\t\tc.overloads[e] = decided"
+
+
+def only(name, package="."):
+    return ["go", "test", "-count=1", "-run", f"^{name}$", package]
+
 
 # name, (path, old, new), command, text the failure has to hold
 mutations = [
     # The semantic phase.
     ("the semantic phase records no overload",
-     (OVERLOAD, RECORD, "\t\t_ = decided"), ENGINE, "FAIL"),
+     (OVERLOAD, RECORD, "\t\t_ = decided"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "Patient.gender included in { 'male', 'female' } over absent = null, want false (In)"),
     ("every overload recorded is the element one",
-     (OVERLOAD, RECORD, "\t\tc.overloads[e] = ElementOverload"), ENGINE, "FAIL"),
+     (OVERLOAD, RECORD, "\t\tc.overloads[e] = ElementOverload"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "Patient.name.given includes (null as List<String>) over absent = false, want null (Includes)"),
     ("a value reaches a list of it, and a list of one its element",
      (OVERLOAD, "\tif ImplicitlyConverts(from, to) {",
       "\tif l, ok := to.(*List); ok && c.reaches(from, l.Element) {\n\t\treturn true\n\t}\n"
       "\tif l, ok := from.(*List); ok && c.reaches(l.Element, to) {\n\t\treturn true\n\t}\n"
-      "\tif ImplicitlyConverts(from, to) {"), ENGINE, "FAIL"),
+      "\tif ImplicitlyConverts(from, to) {"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "Patient.name.given includes (null as List<String>) over absent = false, want null (Includes)"),
     ("a model conversion is chained with a System one",
      (OVERLOAD, "\t\t\tif Equal(ParseTypeName(mc.To), to) {",
-      "\t\t\tif Equal(ParseTypeName(mc.To), to) || ImplicitlyConverts(ParseTypeName(mc.To), to) {"), ENGINE, "FAIL"),
+      "\t\t\tif Equal(ParseTypeName(mc.To), to) || ImplicitlyConverts(ParseTypeName(mc.To), to) {"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "Patient.birthDate during (null as FHIR.Period) over absent = false, want null (rejected)"),
     ("no model conversion reaches",
-     (OVERLOAD, "\t\t\tif Equal(ParseTypeName(mc.To), to) {", "\t\t\tif false && Equal(ParseTypeName(mc.To), to) {"), ENGINE, "FAIL"),
+     (OVERLOAD, "\t\t\tif Equal(ParseTypeName(mc.To), to) {", "\t\t\tif false && Equal(ParseTypeName(mc.To), to) {"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "Patient.gender included in { 'male', 'female' } over absent = null, want false (In)"),
     ("Any meets every type",
      (OVERLOAD, "\tif ImplicitlyConverts(from, to) {", "\tif ImplicitlyConverts(from, to) || Equal(to, Any) {"),
-     run("TestMembershipWithAnAnyOperandStaysUndecided"), "FAIL"),
+     run("TestMembershipWithAnAnyOperandStaysUndecided"), "{ 1 } includes (null as Any) = false, want null"),
     ("the first branch of a choice decides, not the element one",
-     (OVERLOAD, "o != 0 && (decided == 0 || o == ElementOverload)", "o != 0 && decided == 0"), ENGINE, "FAIL"),
+     (OVERLOAD, "o != 0 && (decided == 0 || o == ElementOverload)", "o != 0 && decided == 0"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "{ 'a', null } includes (null as Choice<List<FHIR.string>, String>) over absent = null, want true (Contains)"),
     ("a choice is not reached by its branches",
-     (OVERLOAD, "\tif choice, ok := to.(*Choice); ok {", "\tif choice, ok := to.(*Choice); false && ok {"), ENGINE, "FAIL"),
+     (OVERLOAD, "\tif choice, ok := to.(*Choice); ok {", "\tif choice, ok := to.(*Choice); false && ok {"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "(null as FHIR.Quantity) included in (null as List<Choice<System.Quantity, String>>) over absent = null, want false (In)"),
     ("a choice reaches by none of its branches",
-     (OVERLOAD, "\t\t\tif c.reaches(branch, to) {", "\t\t\tif false && c.reaches(branch, to) {"), ENGINE, "FAIL"),
+     (OVERLOAD, "\t\t\tif c.reaches(branch, to) {", "\t\t\tif false && c.reaches(branch, to) {"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "(null as System.Quantity) included in (null as List<Choice<FHIR.string, FHIR.Quantity>>) over absent = null, want false (In)"),
     ("an interval does not convert point by point",
-     (OVERLOAD, "\t\treturn ok && c.reaches(f.Point, t.Point)", "\t\treturn ok && Equal(f.Point, t.Point)"), ENGINE, "FAIL"),
+     (OVERLOAD, "\t\treturn ok && c.reaches(f.Point, t.Point)", "\t\treturn ok && Equal(f.Point, t.Point)"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "(null as Interval<Date>) included in (null as List<Interval<DateTime>>) over absent = null, want false (In)"),
     ("a choice container is read whole, not by its branches",
-     (OVERLOAD, "\tfor _, ct := range branches(container) {", "\tfor _, ct := range []Type{container} {"), ENGINE, "FAIL"),
+     (OVERLOAD, "\tfor _, ct := range branches(container) {", "\tfor _, ct := range []Type{container} {"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "First([Observation]).effective includes (null as DateTime) over absent = null, want false (Contains)"),
     ("a definition reached first by a speculative pass keeps none of its findings",
-     (CHECK, "\tc.speculative = 0\n", ""), run("TestMembershipInADefinitionReachedFirstFromACallIsDecided"), "FAIL"),
+     (CHECK, "\tc.speculative = 0\n", ""), run("TestMembershipInADefinitionReachedFirstFromACallIsDecided"), "\"define function F(): Later\\ndefine Entry: F()\\ndefine Later: { 'a' } includes (null as String)\\n\": Entry = null, want false"),
     # The evaluator.
     ("the evaluator ignores the recorded overload",
-     (EVAL, "\to, ok := e.ctx.Plan.OverloadOf(n)", "\to, ok := sema.Overload(0), false"), ENGINE, "FAIL"),
+     (EVAL, "\to, ok := e.ctx.Plan.OverloadOf(n)", "\to, ok := sema.Overload(0), false"),
+     only("TestMembershipThroughTheModelFollowsTheSpecification"), "Patient.gender included in { 'male', 'female' } over absent = null, want false (In)"),
     # The cases written by hand: the node the translator wrote.
     ("a case says the list-list overload is the element one",
      (CASES, "{\"Patient.name.given includes (null as List<String>)\", nodeIncludes,",
       "{\"Patient.name.given includes (null as List<String>)\", nodeContains,"),
-     run("TestMembershipThroughTheModelFollowsTheSpecification"), "FAIL"),
+     run("TestMembershipThroughTheModelFollowsTheSpecification"), "Patient.name.given includes (null as List<String>): the translator writes Includes; the table says Contains"),
     # The oracle.
     ("the oracle: the list-list node is read as the membership one",
      (ORACLE, "\t\tnodes[name] = node", "\t\tnodes[name] = strings.NewReplacer(\"IncludedIn\", \"In\", \"Includes\", \"Contains\").Replace(node)"),
-     ORACLE_TESTS, "FAIL"),
+     only("TestTheFHIRMembershipOracleAgreesWhereAllAgree"), "D111: all three answer \"null\"; the oracle expects \"false\" (a null container and a null element: the null container decides, false (ADR 003, decision 6))"),
     ("the oracle: a list holds no null",
-     (ORACLE, "\tif slices.Contains(c.items, \"null\") {", "\tif false {"), ORACLE_TESTS, "FAIL"),
+     (ORACLE, "\tif slices.Contains(c.items, \"null\") {", "\tif false {"),
+     only("TestTheFHIRMembershipOracleAgreesWhereAllAgree"), "D1: all three answer \"true\"; the oracle expects \"false\" (a null element is not in a list that holds no null element: List In, first argument null, and List Contains, second argument null)"),
     ("the oracle: a Period present is no interval",
-     (ORACLE, "\t\t\treturn field, suffix == \"Period\"", "\t\t\treturn field, false"), ORACLE_TESTS, "FAIL"),
+     (ORACLE, "\t\t\treturn field, suffix == \"Period\"", "\t\t\treturn field, false"),
+     only("TestTheFHIRMembershipOracleAgreesWhereAllAgree"), "D197: all three answer \"null\"; the oracle expects \"false\" (a null element is not in a list that holds no null element: List In, first argument null, and List Contains, second argument null)"),
     ("ADR 003, decision 6, read the other way by the oracle",
      (ORACLE, "return membershipVerdict{\"false\", \"a null container and a null element", "return membershipVerdict{\"null\", \"a null container and a null element"),
-     ORACLE_TESTS, "FAIL"),
+     only("TestTheFHIRMembershipOracleAgreesWhereAllAgree"), "D100: all three answer \"false\"; the oracle expects \"null\" (a null container and a null element: the null container decides, false (ADR 003, decision 6))"),
     ("the oracle: a refused expression is answered",
-     (ORACLE, "return membershipVerdict{\"refused\",", "return membershipVerdict{\"null\","), ORACLE_TESTS, "FAIL"),
+     (ORACLE, "return membershipVerdict{\"refused\",", "return membershipVerdict{\"null\","),
+     only("TestTheFHIRMembershipVerdictsFollowTheOracle"), "D101 java: recorded own defect expecting \"refused\" (fhirmembership oracle:"),
     ("the nodes are not the translator's",
-     (NODES, "D2\trejected", "D2\tIn"), ORACLE_TESTS, "FAIL"),
+     (NODES, "D2\trejected", "D2\tIn"),
+     only("TestTheFHIRMembershipVerdictsFollowTheOracle"), "D2 java: recorded own defect expecting \"refused\" (fhirmembership oracle:"),
 ]
 
 CLEAN_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GITHUB_")}

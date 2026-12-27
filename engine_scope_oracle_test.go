@@ -686,6 +686,7 @@ func TestTheScopeOracleAgreesWithJava(t *testing.T) {
 // as the snapshot the verdicts read records it, to the oracle on every
 // definition.
 func TestTheEngineFollowsTheScopeOracle(t *testing.T) {
+	parallelUnlessRewriting(t)
 	_, _, answers := scopeOracle(t)
 	live := snapshotAnswers(t, "scope")
 	recorded := readSnapshot(t, filepath.Join("testdata", "snapshots", "scope.answers.tsv"))

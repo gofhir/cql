@@ -378,6 +378,7 @@ func differencePairs() []struct {
 // offsets -03:00, +05:45 and +14:00 (a quarter of an hour is where truncating
 // the instant and truncating the wall clock part), to differenceOracle.
 func TestDifferencesAtOtherOffsets(t *testing.T) {
+	parallelUnlessRewriting(t)
 	pairs := differencePairs()
 	for _, frame := range []int{-3 * 60, 5*60 + 45, 14 * 60} {
 		engine := NewEngine(WithEvaluationTimestamp(time.Date(2026, 1, 1, 0, 0, 0, 0, time.FixedZone("", frame*60))))
@@ -436,6 +437,7 @@ func negated(answer string) string {
 // grid: the boundaries from b to a are those from a to b, negated, and an
 // uncertainty is negated and its bounds swapped.
 func TestReversingTheOperandsNegatesTheDifference(t *testing.T) {
+	parallelUnlessRewriting(t)
 	pairs := differencePairs()
 	forward, backward := make([]string, 0, len(pairs)), make([]string, 0, len(pairs))
 	for _, p := range pairs {

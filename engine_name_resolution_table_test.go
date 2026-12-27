@@ -101,6 +101,7 @@ func (c nameResolutionCase) queries(spelling func(string) string) []string {
 
 // TestOneNameOneAnswer is the table.
 func TestOneNameOneAnswer(t *testing.T) {
+	parallelUnlessRewriting(t)
 	const observations = "[Observation]"
 	const conditions = "[Condition]"
 

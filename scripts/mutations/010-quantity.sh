@@ -27,8 +27,6 @@ def run(*names, package="."):
     return ["go", "test", "-count=1", "-run", "^(" + "|".join(names) + ")$", package]
 
 
-SNAPSHOTS = run("TestAnswersMatchTheSnapshots")
-REFERENCES = run("TestAnswersMatchTheReferences")
 CONSISTENT = run("TestTheDivergencesAreConsistent")
 FORMS = run("TestTheQuantityFormsAgree")
 BUDGET = run("TestAQuantityStringOfMillionsOfBytesIsReadInBoundedResources", package="./funcs/")
@@ -43,65 +41,81 @@ PLAN = "docs/plans/010-to-quantity.md"
 MOVED = "answers moved in quantitystrings"
 
 
+def area_test(test, area):
+    return ["go", "test", "-count=1", "-run", f"^{test}$/^{area}$", "."]
+
+
+def snapshots(area):
+    return area_test("TestAnswersMatchTheSnapshots", area)
+
+
+def references(area):
+    return area_test("TestAnswersMatchTheReferences", area)
+
+
 # name, (path, old, new), command, text the failure has to hold
 mutations = [
     # The number.
     ("'.5' read again",
      (NUMBER, '\tif p.whole == "" {\n', '\tif p.whole == "" && (j >= len(s) || s[j] != \'.\') {\n'),
-     SNAPSHOTS, "answers moved in decimalstrings"),
+     snapshots("decimalstrings"), "answers moved in decimalstrings"),
     ("the exponent not read",
      (NUMBER, "\tif j < len(s) && (s[j] == 'e' || s[j] == 'E') {", "\tif false && j < len(s) && (s[j] == 'e' || s[j] == 'E') {"),
-     SNAPSHOTS, MOVED),
+     snapshots("quantitystrings"), MOVED),
     ("the Quantity brought to the Decimal scale",
      (READ, "return decimal.NewFromBigInt(coefficient, int32(written)), true",
-      "return ScaleDecimal(decimal.NewFromBigInt(coefficient, int32(written))), true"), SNAPSHOTS, MOVED),
+      "return ScaleDecimal(decimal.NewFromBigInt(coefficient, int32(written))), true"),
+     snapshots("quantitystrings"), MOVED),
     ("the range not applied",
-     (READ, "if lead >= maxDecimalDigitsBeforePoint || ", "if "), SNAPSHOTS, MOVED),
+     (READ, "if lead >= maxDecimalDigitsBeforePoint || ", "if "), snapshots("quantitystrings"), MOVED),
     ("the precision not applied",
      (READ, " || max(lead+1, 0)+places > maxDecimalPrecision {", " {"), BUDGET,
-     "--- FAIL: TestAQuantityStringOfMillionsOfBytesIsReadInBoundedResources"),
+     "one written with ten million zeros did not return in 5s"),
     ("a zero's places not bounded",
      (READ, "\t\tif places > maxDecimalPrecision {\n\t\t\treturn decimal.Decimal{}, false", "\t\tif false {\n\t\t\treturn decimal.Decimal{}, false"),
      GIVEN, "want null"),
     # The whitespace.
     ("a line break not trimmed",
-     (READ, "\\x08\\t\\n\\x0b\\x0c\\r", "\\x08\\t\\x0b\\x0c"), SNAPSHOTS, MOVED),
+     (READ, "\\x08\\t\\n\\x0b\\x0c\\r", "\\x08\\t\\x0b\\x0c"), snapshots("quantitystrings"), MOVED),
     ("a line break between the number and the unit",
-     (READ, 'unitSeparator = " \\t"', 'unitSeparator = " \\t\\n"'), SNAPSHOTS, MOVED),
+     (READ, 'unitSeparator = " \\t"', 'unitSeparator = " \\t\\n"'), snapshots("quantitystrings"), MOVED),
     ("a space required before the unit",
      (READ, "\trest := strings.TrimLeft(s[end:], unitSeparator)\n",
       "\trest := strings.TrimLeft(s[end:], unitSeparator)\n\tif len(rest) == len(s[end:]) && rest != \"\" {\n\t\treturn nil, nil\n\t}\n"),
-     SNAPSHOTS, MOVED),
+     snapshots("quantitystrings"), MOVED),
     # The unit.
     ("the default unit lost",
      (READ, 'return fptypes.NewQuantityFromDecimal(value, "1"), nil', 'return fptypes.NewQuantityFromDecimal(value, ""), nil'),
-     SNAPSHOTS, MOVED),
+     snapshots("quantitystrings"), MOVED),
     ("an unquoted unit read",
      (READ, "\t// A string literal: a quote, the unit, and the closing quote last.\n",
       "\tif rest[0] != '\\'' {\n\t\treturn fptypes.NewQuantityFromDecimal(value, rest), nil\n\t}\n"),
-     SNAPSHOTS, MOVED),
+     snapshots("quantitystrings"), MOVED),
     ("what follows the closing quote ignored",
      (READ, "strings.IndexByte(rest[1:], '\\'') != len(rest)-2 {\n\t\treturn nil, nil\n\t}\n\tunit := rest[1 : len(rest)-1]",
       "strings.IndexByte(rest[1:], '\\'') < 0 {\n\t\treturn nil, nil\n\t}\n\tunit := rest[1 : 1+strings.IndexByte(rest[1:], '\\'')]"),
-     SNAPSHOTS, MOVED),
+     snapshots("quantitystrings"), MOVED),
     ("the unit kept as a slice of the string",
      (READ, "\tunit = strings.Clone(unit)\n", ""), run("TestAQuantityDoesNotKeepTheStringItWasReadFrom", package="./funcs/"),
      "from strings of ten million bytes keep"),
     ("the unit not validated",
-     (READ, "if service.Validate(unit) != nil {", "if false && service.Validate(unit) != nil {"), SNAPSHOTS, MOVED),
+     (READ, "if service.Validate(unit) != nil {", "if false && service.Validate(unit) != nil {"),
+     snapshots("quantitystrings"), MOVED),
     ("a calendar keyword left out",
      ("types/calendar_sum.go", '"millisecond": true, ', ""), KEYWORDS, "and the grammar has it"),
     ("a keyword read case-insensitively",
      (READ, "if !cqltypes.IsCalendarKeyword(unit) {", "if !cqltypes.IsCalendarKeyword(strings.ToLower(unit)) {"),
-     SNAPSHOTS, MOVED),
+     snapshots("quantitystrings"), MOVED),
     # The overloads and the forms.
     ("an Integer without the default unit",
-     ("funcs/type_ops.go", 'decimal.NewFromInt(val.Value()), "1")', 'decimal.NewFromInt(val.Value()), "")'), SNAPSHOTS, MOVED),
+     ("funcs/type_ops.go", 'decimal.NewFromInt(val.Value()), "1")', 'decimal.NewFromInt(val.Value()), "")'),
+     snapshots("quantitystrings"), MOVED),
     ("a Decimal without the default unit",
-     ("funcs/type_ops.go", 'NewQuantityFromDecimal(val.Value(), "1")', 'NewQuantityFromDecimal(val.Value(), "")'), SNAPSHOTS, MOVED),
+     ("funcs/type_ops.go", 'NewQuantityFromDecimal(val.Value(), "1")', 'NewQuantityFromDecimal(val.Value(), "")'),
+     snapshots("quantitystrings"), MOVED),
     ("convert fails again",
      (EVAL, 'if strings.EqualFold(nt.Name, "Quantity") &&', 'if false && strings.EqualFold(nt.Name, "Quantity") &&'),
-     SNAPSHOTS, MOVED),
+     snapshots("quantitystrings"), MOVED),
     ("a type with no overload converted to null",
      ("funcs/type_ops.go", '\treturn nil, fmt.Errorf("cannot convert %s to Quantity", v.Type())', "\treturn nil, nil"),
      run("TestConvertToQuantityKeepsItsOverloads"),
@@ -109,7 +123,7 @@ mutations = [
     ("convert to Quantity in the cast too",
      (EVAL, "\tcase \"quantity\":\n\t\tif q, ok := v.(fptypes.Quantity); ok {\n\t\t\treturn q, nil\n\t\t}\n",
       "\tcase \"quantity\":\n\t\treturn funcs.ToQuantity(v)\n"),
-     SNAPSHOTS, "answers moved in"),
+     snapshots("types"), "answers moved in types"),
     ("ConvertsToQuantity true of a null",
      (EVAL, "funcs.ToQuantity(src)\n\t\treturn fptypes.NewBoolean(convErr == nil && result != nil)",
       "funcs.ToQuantity(src)\n\t\treturn fptypes.NewBoolean(convErr == nil && (result != nil || true))"), FORMS,
@@ -129,7 +143,8 @@ mutations = [
      (ORACLE, '\tunit := "1"\n\tif m[5] != "" {', '\tunit := "1"\n\tif false {'), GIVEN, "QuantityFromString("),
     # The area.
     ("a deliberate divergence dropped from its file",
-     (QS, "\nD6\tjava\tdeliberate\t", "\nD6-gone\tjava\tdeliberate\t"), REFERENCES, "are not the ones recorded"),
+     (QS, "\nD6\tjava\tdeliberate\t", "\nD6-gone\tjava\tdeliberate\t"),
+     references("quantitystrings"), "are not the ones recorded"),
     ("a deliberate divergence the plan does not name",
      (PLAN, "D336, D337, D338", "D336, D338"), CONSISTENT, "does not name D337"),
     # D851 became deliberate in plan 011; the oracle is held on D39 of decimalliterals.
@@ -141,7 +156,8 @@ mutations = [
      ("engine_snapshot_test.go", '\t{"quantitystrings", 894, true},\n', ""), run("TestEveryCorpusIsInTheManifest"),
      "quantitystrings.cql is not in snapshotAreas"),
     ("the area with another number of definitions",
-     ("engine_snapshot_test.go", '{"quantitystrings", 894, true},', '{"quantitystrings", 893, true},'), SNAPSHOTS,
+     ("engine_snapshot_test.go", '{"quantitystrings", 894, true},', '{"quantitystrings", 893, true},'),
+     snapshots("quantitystrings"),
      "the manifest says 893"),
 ]
 

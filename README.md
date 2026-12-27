@@ -95,6 +95,10 @@ race-enabled tests, six time zones and the oracle mutations):
 make check
 ```
 
+It checks a copy of the content, so editing may go on meanwhile. CI does not run
+the mutations: `make install-hooks` makes git refuse to push content that has not
+passed `make check`, and check formatting and `go vet` before each commit.
+
 ## Features
 
 - Full CQL parsing via ANTLR4 grammar

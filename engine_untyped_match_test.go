@@ -78,6 +78,7 @@ func TestAnUntypedMatchWithNoOracleIsAProblem(t *testing.T) {
 // left 16 divergences without a verdict until the harness wrote Code,
 // Concept and cql-execution's values of no type.
 func TestTheReferencesHoldNothingUnencoded(t *testing.T) {
+	parallelUnlessRewriting(t)
 	var files []string
 	for _, pattern := range []string{"testdata/snapshots/*.json", "testdata/reference/*.json"} {
 		m, err := filepath.Glob(pattern)

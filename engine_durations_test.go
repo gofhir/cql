@@ -326,6 +326,7 @@ func dateGrid(firstDay int) []string {
 // engine's own `+`, which makes it a consistency check, not a proof the rule is
 // the specification's: the answers of the references are in the durations area.
 func TestTheCountsHoldTheirDefinitionOverTheGrid(t *testing.T) {
+	parallelUnlessRewriting(t)
 	type span struct{ low, high string }
 	var spans []span
 	lows, highs := dateGrid(28), dateGrid(27)

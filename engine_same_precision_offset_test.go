@@ -156,6 +156,7 @@ func TestDifferentOffsetsAreReadInTheEvaluationOffset(t *testing.T) {
 // here, for each phrase. {l:hh:mm:ss} is a time of the left operand, {r:…} one
 // of the right.
 func TestEveryPhraseWithAPrecisionReadsTheHourInTheEvaluationOffset(t *testing.T) {
+	parallelUnlessRewriting(t)
 	for _, tt := range []struct{ tpl, want string }{
 		{"{l:00:20:00} same hour as {r:00:50:00}", "true"},
 		{"{l:00:50:00} same hour as {r:01:10:00}", "false"},

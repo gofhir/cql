@@ -49,6 +49,7 @@ func expectAtTheFourOffsets(t *testing.T, expr string, wants [4]string) {
 // offset of the left operand, and answer the hour its first instant is in, so
 // they differ from these on the spread cases (a deliberate difference of plan 025).
 func TestAnHourCutByAnOffsetIsItsSpan(t *testing.T) {
+	parallelUnlessRewriting(t)
 	for _, tt := range []struct {
 		expr  string
 		wants [4]string

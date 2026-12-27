@@ -157,6 +157,7 @@ func evaluateCases(t *testing.T, engine *Engine, cases []uncertainCase) {
 // what to expect. An uncertainty is a point of unknown value, not an interval
 // of points: `U between a and b` asks about each value it could be.
 func TestAnUncertaintyIsAnsweredByItsEndpoints(t *testing.T) {
+	parallelUnlessRewriting(t)
 	var cases []uncertainCase
 	add := func(expr, want string) { cases = append(cases, uncertainCase{expr, want}) }
 
@@ -434,6 +435,7 @@ func TestTheOperatorsOfAnUncertaintyByHand(t *testing.T) {
 // internal coherence check: it reads the engine against itself, and the oracle
 // above is the proof the answers are right.
 func TestBetweenIsTheTwoComparisons(t *testing.T) {
+	parallelUnlessRewriting(t)
 	var cases []uncertainCase
 	for _, u := range uncertainOperands(0, 1) {
 		for _, a := range uniq(u.low-1, u.low, u.high) {

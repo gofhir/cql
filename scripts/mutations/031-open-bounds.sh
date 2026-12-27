@@ -36,9 +36,11 @@ AREA = ["go", "test", "-count=1", "-failfast", "-run", "^TestAnswersMatchTheSnap
 # the script has to be written out before the test reads them.
 # The verdicts of the divergences are written by the same script: a mutation of its
 # classifier has to leave a divergence unexplained or move a verdict.
-VERDICTS = ["sh", "-c", "for a in openbounds openboundsoffset; do cp testdata/snapshots/$a.divergences.tsv /tmp/$a.orig.$$ && "
-            "python3 -I scripts/openbounds-area.py --area $a --verdicts testdata/snapshots/$a.divergences.tsv "
-            "&& cmp testdata/snapshots/$a.divergences.tsv /tmp/$a.orig.$$ || { echo 'verdicts moved: unexplained'; exit 1; }; done"]
+# Only a difference cmp finds says the verdicts moved: a step that fails on its own,
+# which ends the command with its status, detects nothing.
+VERDICTS = ["sh", "-c", "for a in openbounds openboundsoffset; do f=testdata/snapshots/$a.divergences.tsv; "
+            "cp $f $f.orig && python3 -I scripts/openbounds-area.py --area $a --verdicts $f || exit; "
+            "cmp $f $f.orig; r=$?; [ $r -ne 1 ] || echo 'verdicts moved: unexplained'; [ $r -eq 0 ] || exit $r; done"]
 FROM_SCRIPT = ["sh", "-c", "python3 -I scripts/openbounds-area.py --oracle > testdata/openbounds/oracle.tsv && "
                "python3 -I scripts/openbounds-area.py --area openboundsoffset --oracle > testdata/openbounds/oracle-offset.tsv && "
                "go test -count=1 -failfast -run '^TestTheOpenBoundsAreTheirOracle$' ."]
@@ -116,17 +118,17 @@ mutations = [
     ("the oracle gives a row of the interval kind another interval",
      ("testdata/openbounds/oracle.tsv", "\nD35\tcql:Interval[20, 22]", "\nD35\tcql:Interval[20, 23]"), ORACLE, "the oracle gives"),
     ("the classifier tells two intervals equal by their written bounds",
-     (PYS, "return cmp(sa, sb) == 0 and cmp(ea, eb) == 0", "return a.cql() == b.cql()"), VERDICTS, "selftest"),
+     (PYS, "return cmp(sa, sb) == 0 and cmp(ea, eb) == 0", "return a.cql() == b.cql()"), VERDICTS, "selftest: the equality of the classifier is wrong: Interval(0, 5] and Interval[1, 5]: False, want True"),
     ("the classifier tells any two intervals equal",
-     (PYS, "return cmp(sa, sb) == 0 and cmp(ea, eb) == 0", "return True"), VERDICTS, "selftest"),
+     (PYS, "return cmp(sa, sb) == 0 and cmp(ea, eb) == 0", "return True"), VERDICTS, "selftest: the equality of the classifier is wrong: Interval[1, 5] and Interval[1, 6]: True, want False"),
     ("the classifier explains a Long error of cql-execution by any error",
-     (PYS, 'refans.startswith("error: Encountered unexpected error during execution") \\\n', "True \\\n"), VERDICTS, "selftest"),
+     (PYS, 'refans.startswith("error: Encountered unexpected error during execution") \\\n', "True \\\n"), VERDICTS, "selftest: D293 js is explained with an answer that is an unrelated error"),
     ("the classifier explains the hour cut by an offset without looking at the reference's answer",
-     (PYS, 'and model_agrees(op, a, b, {"instants"}, refans):', ":"), VERDICTS, "selftest"),
+     (PYS, 'and model_agrees(op, a, b, {"instants"}, refans):', ":"), VERDICTS, "selftest: D1331 java is explained with an answer that is an unrelated error"),
     ("the classifier explains the hour cut by an offset where no offset cuts it",
      (PYS, "overlapping(a, b) and cut_by_offset(a, b) \\\n", "overlapping(a, b) \\\n"), VERDICTS, "verdicts moved"),
     ("the classifier explains an except of mixed precisions by any error of Java",
-     (PYS, 'if refans.startswith(UNDEFINED) and eng == "null"', 'if refans.startswith("error:") and eng == "null"'), VERDICTS, "selftest"),
+     (PYS, 'if refans.startswith(UNDEFINED) and eng == "null"', 'if refans.startswith("error:") and eng == "null"'), VERDICTS, "selftest: D1585 java is explained with an answer that is an unrelated error"),
     # Finding 1 of round 2: a quirk measured on cql-execution explains no answer of Java.
     ("the classifier explains Java by a quirk of cql-execution",
      (PYS, 'if ref != "js" and JS_ONLY.intersection(feats):', 'if False:'), VERDICTS, "verdicts moved"),

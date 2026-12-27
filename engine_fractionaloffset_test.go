@@ -21,6 +21,7 @@ import (
 // the variable would carry -03:00, and the area would have compared this engine
 // at +05:30 with answers given at -03:00.
 func TestEachAreaIsEvaluatedAtItsOffset(t *testing.T) {
+	parallelUnlessRewriting(t)
 	for _, a := range snapshotAreas {
 		for _, engine := range []string{"java", "js"} {
 			raw, err := os.ReadFile(filepath.Join("testdata", "snapshots", a.area+"."+engine+".json"))

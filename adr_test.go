@@ -225,7 +225,9 @@ var adrVerificationTargets = map[string]bool{"evidence": true, "conformance-prov
 // ciWorkflowHeader is the CI workflow from its first line to its jobs, word
 // for word: the job runs only as this header triggers it, and an `on:` that
 // does not trigger it on a pull request, or a `paths-ignore`, a top-level
-// `env:` or `defaults:`, would leave the job intact and not run.
+// `env:` or `defaults:`, would leave the job intact and not run. Its
+// concurrency only cancels the run of a pull request that a newer push to it
+// replaces, which runs the job in its place; main is never canceled.
 const ciWorkflowHeader = `name: CI
 
 on:
@@ -236,6 +238,12 @@ on:
   # while the PR itself showed mergeable and clean, which reads exactly like a
   # PR that passed. Two of four open PRs were in that state.
   pull_request:
+
+# A new push to a pull request cancels its earlier run. A run of main has no
+# pull request number, so its group is its own run: never canceled, never queued.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 env:
   GO_VERSION: "1.27"

@@ -82,7 +82,7 @@ mutations = [
     ("the components combine the millisecond with a precision stated (the hand controls)",
      (EV, "secondOrFiner := !explicitPrecision &&", "secondOrFiner :="), HAND, "want"),
     ("the components combine the millisecond with a precision stated (the suite controls)",
-     (EV, "secondOrFiner := !explicitPrecision &&", "secondOrFiner :="), CONF, "FAIL"),
+     (EV, "secondOrFiner := !explicitPrecision &&", "secondOrFiner :="), CONF, "expression: @T12:00:00 properly included in millisecond of Interval[@T12:00:00.001, @T21:59:59.999]\n                    got:  false"),
     ("an absent millisecond is .999 in the components",
      (EV, "\t\tlMaxPrec, rMaxPrec = precisionIndex(\"millisecond\"), precisionIndex(\"millisecond\")\n",
       "\t\tif lMaxPrec == 5 {\n\t\t\tlComps[6] = 999\n\t\t}\n\t\tif rMaxPrec == 5 {\n\t\t\trComps[6] = 999\n\t\t}\n"

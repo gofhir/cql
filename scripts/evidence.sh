@@ -1,15 +1,15 @@
 #!/bin/sh
 # Writes docs/evidence/<date>.md: what the ADRs' verification ran (RUN, PASS,
-# SKIP, FAIL per named test, from go test -json), the divergences still
-# unclassified per area, and the result of every oracle mutation script. The
-# increment records link the report instead of copying its numbers (NUCLEO.md §3).
+# SKIP, FAIL per named test, from go test -json) and the divergences still
+# unclassified per area. The increment records link the report instead of
+# copying its numbers (NUCLEO.md §3). The oracle mutations are not part of it:
+# make check runs them.
 set -eu
 repo=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repo"
-python3 -I - "$repo" <<'PY'
+exec python3 -I - <<'PY'
 import collections, datetime, glob, json, os, re, subprocess, sys
 
-repo = sys.argv[1]
 date = datetime.date.today().isoformat()
 head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 dirty = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.strip()
@@ -74,22 +74,13 @@ for path in sorted(glob.glob("testdata/snapshots/*.divergences.tsv")):
     out.append(f"| {os.path.basename(path).split('.')[0]} | {cells} | {len(rows)} |")
 out.append("")
 
-out += ["## Oracle mutations", ""]
-# A mutation of the evidence itself runs this script without the mutations,
-# which would otherwise run inside their own copies again.
-scripts = [] if os.environ.get("CQL_EVIDENCE_NO_MUTATIONS") else sorted(glob.glob("scripts/mutations/*.sh"))
-for script in scripts:
-    r = subprocess.run(["sh", script], capture_output=True, text=True)
-    out += [f"### {os.path.basename(script)} (exit {r.returncode})", "", "```", (r.stdout + r.stderr).strip(), "```", ""]
-
-failed_mutations = [l for l in out if l.startswith("### ") and "(exit 0)" not in l]
 os.makedirs("docs/evidence", exist_ok=True)
 path = f"docs/evidence/{date}.md"
 open(path, "w").write("\n".join(out))
 print(path)
 # The report is written either way, so that what failed can be read in it.
-if problems or failed_mutations:
-    for p in problems + failed_mutations:
+if problems:
+    for p in problems:
         print("problem:", p.splitlines()[0])
     sys.exit(1)
 PY

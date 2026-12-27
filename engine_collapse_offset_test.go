@@ -630,6 +630,7 @@ func (iv modelInterval) cql(noneLow, noneHigh bool) string {
 // rejected interval nor an error, a null or a difference passes: the count of
 // what was drawn and what was rejected is reported.
 func TestCollapseMatchesAnInstantModel(t *testing.T) {
+	parallelUnlessRewriting(t)
 	const (
 		seed       = 20261130
 		perOffset  = 1500

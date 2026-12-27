@@ -313,6 +313,7 @@ func ageGrid() (births, asOfs []ageDate) {
 // A Date beside a DateTime is converted by the age with ToDateTime and left to
 // plan 018 in `between`, so the second check leaves it out.
 func TestAnAgeIsAnsweredByItsOracle(t *testing.T) {
+	parallelUnlessRewriting(t)
 	engine := NewEngine(WithEvaluationTimestamp(time.Date(2026, 1, 1, 0, 0, 0, 0, time.FixedZone("", -3*3600))))
 	ask := func(expr string) string {
 		v, err := engine.EvaluateExpression(context.Background(), "library T version '1.0'\ndefine R: "+expr+"\n", "R", nil, nil)

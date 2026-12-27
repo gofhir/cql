@@ -1,0 +1,19 @@
+#!/bin/sh
+# Only what is quick (make install-hooks): gofmt of the Go files as they are
+# staged, and go vet.
+set -eu
+# The names come between NULs, as they may hold anything. A link holds the path
+# it points to, not Go.
+unformatted=$(git diff --cached --name-only --diff-filter=ACMR -z -- '*.go' |
+    xargs -0 -n 1 sh -c '
+        [ $# -eq 1 ] || exit 0
+        case $(git ls-files -s -- ":(literal)$1") in 120000*) exit 0 ;; esac
+        out=$(git show ":$1" | gofmt -l) && [ -z "$out" ] || printf "%s\n" "$1"
+    ' sh)
+if [ -n "$unformatted" ]; then
+    echo "pre-commit: gofmt:" >&2
+    printf '%s\n' "$unformatted" >&2
+    exit 1
+fi
+# The parser ANTLR generates has unreachable code, which make lint reports elsewhere.
+go vet -unreachable=false ./...
