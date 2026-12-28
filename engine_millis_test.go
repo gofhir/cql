@@ -926,6 +926,7 @@ func checkMillis(t *testing.T, r millisRow, imported bool) {
 // rows and the controls are separate subtests, so a run says how many of each
 // the engine got right.
 func TestMillisByHand(t *testing.T) {
+	parallelUnlessRewriting(t)
 	for _, kind := range []struct {
 		name    string
 		control bool

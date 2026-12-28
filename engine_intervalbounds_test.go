@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -87,6 +88,7 @@ func TestIntervalBoundsByHand(t *testing.T) {
 // I`, over a grid of intervals, in every unit valid for the type, compiled and
 // through the ELM (Author's Guide, Interval Operators).
 func TestDurationOfAnIntervalIsBetweenItsStartAndEnd(t *testing.T) {
+	parallelUnlessRewriting(t)
 	dateUnits := []string{"years", "months", "weeks", "days"}
 	timeUnits := []string{"hours", "minutes", "seconds", "milliseconds"}
 	type kind struct {
@@ -110,46 +112,52 @@ func TestDurationOfAnIntervalIsBetweenItsStartAndEnd(t *testing.T) {
 	}
 	closedLow := []string{"[", "(", "[", "("}
 	closedHigh := []string{"]", ")", "]", ")"}
-	checked := 0
-	for _, k := range kinds {
-		for _, lo := range k.values {
-			for _, hi := range k.values {
-				for i := range forms {
-					for j := range forms {
-						l, lNull := forms[i](lo)
-						h, hNull := forms[j](hi)
-						if lNull && hNull {
-							continue
-						}
-						if lNull && lo != k.values[0] && lo != k.values[3] || hNull && hi != k.values[0] && hi != k.values[3] {
-							continue // a null bound does not depend on the value dropped
-						}
-						iv := closedLow[i] + l + ", " + h + closedHigh[j]
-						ivs := "Interval" + iv
-						for _, u := range k.units {
-							for _, form := range []struct{ of, between string }{
-								{"duration in " + u + " of ", u + " between "},
-								{"difference in " + u + " of ", "difference in " + u + " between "},
-							} {
-								of := form.of + ivs
-								between := form.between + "start of " + ivs + " and end of " + ivs
-								for _, imported := range []bool{false, true} {
-									a := snapshotErrorPosition.ReplaceAllString(differenceAt(t, of, -3*60, imported), "")
-									b := snapshotErrorPosition.ReplaceAllString(differenceAt(t, between, -3*60, imported), "")
-									if a != b {
-										t.Errorf("imported=%v: %s = %s, but %s = %s", imported, of, a, between, b)
+	var checked atomic.Int32
+	// The group returns when its parallel subtests have, and then the count is whole.
+	t.Run("values", func(t *testing.T) {
+		for _, k := range kinds {
+			for _, lo := range k.values {
+				t.Run(k.name+" from "+lo, func(t *testing.T) {
+					parallelUnlessRewriting(t)
+					for _, hi := range k.values {
+						for i := range forms {
+							for j := range forms {
+								l, lNull := forms[i](lo)
+								h, hNull := forms[j](hi)
+								if lNull && hNull {
+									continue
+								}
+								if lNull && lo != k.values[0] && lo != k.values[3] || hNull && hi != k.values[0] && hi != k.values[3] {
+									continue // a null bound does not depend on the value dropped
+								}
+								iv := closedLow[i] + l + ", " + h + closedHigh[j]
+								ivs := "Interval" + iv
+								for _, u := range k.units {
+									for _, form := range []struct{ of, between string }{
+										{"duration in " + u + " of ", u + " between "},
+										{"difference in " + u + " of ", "difference in " + u + " between "},
+									} {
+										of := form.of + ivs
+										between := form.between + "start of " + ivs + " and end of " + ivs
+										for _, imported := range []bool{false, true} {
+											a := snapshotErrorPosition.ReplaceAllString(differenceAt(t, of, -3*60, imported), "")
+											b := snapshotErrorPosition.ReplaceAllString(differenceAt(t, between, -3*60, imported), "")
+											if a != b {
+												t.Errorf("imported=%v: %s = %s, but %s = %s", imported, of, a, between, b)
+											}
+											checked.Add(1)
+										}
 									}
-									checked++
 								}
 							}
 						}
 					}
-				}
+				})
 			}
 		}
-	}
-	if checked < 20000 {
-		t.Fatalf("only %d comparisons were made", checked)
+	})
+	if n := checked.Load(); n < 20000 {
+		t.Fatalf("only %d comparisons were made", n)
 	}
 }
 

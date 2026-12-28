@@ -442,6 +442,7 @@ func TestOneFrameAcrossEveryComponentReader(t *testing.T) {
 // reached by several paths, fixed in one of them. So the test asks all four rather
 // than one and trusting the rest.
 func TestOneMembershipAcrossEverySpelling(t *testing.T) {
+	parallelUnlessRewriting(t)
 	const iv = "Interval[DateTime(2020,1,1), DateTime(2020,1,3)]"
 
 	spellings := func(point string) []string {

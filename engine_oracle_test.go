@@ -43,6 +43,8 @@ var updateDivergences = flag.Bool("update-divergences", false,
 func TestAnswersMatchTheReferences(t *testing.T) {
 	for _, a := range snapshotAreas {
 		t.Run(a.area, func(t *testing.T) {
+			// Each area reads its own files and builds its own engine.
+			parallelUnlessRewriting(t)
 			got, untyped := referenceDivergences(t, a.area, a.exact)
 			if problems := unconfirmedUntypedMatches(t, a.area, untyped); len(problems) > 0 {
 				t.Errorf("%d answers of %s match a reference that does not write their type, and no oracle "+
@@ -334,6 +336,7 @@ func pinnedDecimal(pin string) (answers.Answer, bool) {
 // cites the decision that made it; an undecided one records its two readings;
 // and anything but the debt says what its evidence is.
 func TestTheDivergencesAreConsistent(t *testing.T) {
+	parallelUnlessRewriting(t)
 	// A decision is a file of the repository, named whole: an ADR, or the plan
 	// whose approval made it. A prefix like "docs/plans/003" named a plan that
 	// decides nothing, and a name that does not exist passed.

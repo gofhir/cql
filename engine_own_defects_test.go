@@ -48,6 +48,7 @@ var ownDefectAreas = []struct {
 // engine's, the row goes and the defect with it (plan 007, fhir D240); this
 // file keeps it. -update-own-defects rewrites the files.
 func TestTheEngineFollowsTheOracles(t *testing.T) {
+	parallelUnlessRewriting(t)
 	for _, a := range ownDefectAreas {
 		t.Run(a.area, func(t *testing.T) {
 			found, decided := a.find(t)

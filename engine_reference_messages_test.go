@@ -37,6 +37,7 @@ func TestJavaIdentityReadsOnlyAnIdentity(t *testing.T) {
 // which would make the file differ from one run to the next and a verdict
 // pinned to it unreproducible (plan 007).
 func TestTheReferenceMessagesAreOfTheAnswer(t *testing.T) {
+	parallelUnlessRewriting(t)
 	var files []string
 	for _, pattern := range []string{
 		"testdata/snapshots/*.java.json", "testdata/snapshots/*.js.json",

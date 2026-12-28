@@ -1,6 +1,7 @@
 package conformance
 
 import (
+	"strconv"
 	"testing"
 	"time"
 
@@ -37,8 +38,20 @@ func TestParseExpectedOutput(t *testing.T) {
 		if !ok {
 			t.Fatalf("expected a Code, got %T", v)
 		}
-		if cqltypes.Deref(c.Code) != "x" || c.System != nil || c.Display == nil || *c.Display != "" || cqltypes.Deref(c.Version) != "2" {
-			t.Errorf("got code %v, system %v, display %v, version %v", c.Code, c.System, c.Display, c.Version)
+		// Each element is said by name and value, so that a failure tells which.
+		shown := func(s *string) string {
+			if s == nil {
+				return "null"
+			}
+			return strconv.Quote(*s)
+		}
+		for _, e := range []struct{ name, got, want string }{
+			{"code", shown(c.Code), `"x"`}, {"system", shown(c.System), "null"},
+			{"display", shown(c.Display), `""`}, {"version", shown(c.Version), `"2"`},
+		} {
+			if e.got != e.want {
+				t.Errorf("%s = %s, want %s", e.name, e.got, e.want)
+			}
 		}
 	})
 

@@ -1,14 +1,24 @@
 # check is what has to pass before a change is done: the same as CI, plus the
 # zones CI does not run and the oracle mutations of the open increments.
+# make install-hooks makes git ask for it before a push.
 # references reruns the reference engines in Docker; it is separate because it
 # needs Docker and the harness's dependencies (internal/referenceharness/README.md).
 
 GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
 ZONES := UTC America/Santiago Asia/Kathmandu Pacific/Kiritimati Pacific/Midway Australia/Lord_Howe
 
-.PHONY: check fmt lint test zones mutations references references-write conformance-provenance evidence
+.PHONY: check check-steps fmt lint test zones mutations mutations-affected references references-write conformance-provenance evidence install-hooks
 
-check: fmt lint test zones mutations
+# It runs on a copy of the content as it is at the start, so editing may go on,
+# and records what passed, which the pre-push hook asks for.
+check:
+	@sh scripts/checked.sh run
+
+# check-steps is check's own: checked.sh runs it on a copy of the content.
+check-steps: fmt lint test zones mutations
+
+install-hooks:
+	git config core.hooksPath scripts/hooks
 
 fmt:
 	@out=$$(gofmt -l .); if [ -n "$$out" ]; then echo "gofmt:"; echo "$$out"; exit 1; fi
@@ -22,8 +32,14 @@ test:
 zones:
 	@for z in $(ZONES); do echo "TZ=$$z"; TZ=$$z go test -count=1 ./... >/dev/null || exit 1; done
 
+# mutations runs every script, several at once (MUTATION_JOBS; see the runner).
 mutations:
-	@for s in scripts/mutations/*.sh; do echo "== $$s"; sh $$s || exit 1; done
+	python3 -I scripts/run-mutations.py
+
+# mutations-affected is for the development cycle: only the scripts that the
+# changes since main affect, all of them when in doubt.
+mutations-affected:
+	python3 -I scripts/mutations-affected.py
 
 # conformance-provenance needs network: it compares conformance/testdata/SOURCE.tsv
 # with the git tree of cqframework/cql-tests at the recorded commit, and runs the

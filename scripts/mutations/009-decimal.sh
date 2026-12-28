@@ -26,8 +26,6 @@ def run(*names):
     return ["go", "test", "-count=1", "-run", "^(" + "|".join(names) + ")$", "."]
 
 
-SNAPSHOTS = run("TestAnswersMatchTheSnapshots")
-REFERENCES = run("TestAnswersMatchTheReferences")
 CONSISTENT = run("TestTheDivergencesAreConsistent")
 BUDGET = ["go", "test", "-count=1", "-run", "^TestAStringOfMillionsOfDigitsIsReadInBoundedResources$", "./funcs/"]
 READ = "funcs/decimal_scale.go"
@@ -36,66 +34,85 @@ PLAN = "docs/plans/009-decimal-1-6.md"
 MOVED = "answers moved in decimalstrings"
 
 
+def area_test(test, area):
+    return ["go", "test", "-count=1", "-run", f"^{test}$/^{area}$", "."]
+
+
+def snapshots(area):
+    return area_test("TestAnswersMatchTheSnapshots", area)
+
+
+def references(area):
+    return area_test("TestAnswersMatchTheReferences", area)
+
+
 # name, (path, old, new), command, text the failure has to hold
 mutations = [
     # The grammar.
     ("a Unicode minus read as a sign",
-     (READ, "splitDecimal(s)\n", "splitDecimal(strings.Replace(s, \"\\u2212\", \"-\", 1))\n"), SNAPSHOTS, MOVED),
+     (READ, "splitDecimal(s)\n", "splitDecimal(strings.Replace(s, \"\\u2212\", \"-\", 1))\n"),
+     snapshots("decimalstrings"), MOVED),
     ("a fullwidth digit read as its ASCII one",
-     (READ, "splitDecimal(s)\n", "splitDecimal(strings.ReplaceAll(s, \"\\uff11\", \"1\"))\n"), SNAPSHOTS, MOVED),
+     (READ, "splitDecimal(s)\n", "splitDecimal(strings.ReplaceAll(s, \"\\uff11\", \"1\"))\n"),
+     snapshots("decimalstrings"), MOVED),
     ("a sign after the point",
      (READ, "\t\tk := digitsFrom(s, j+1)\n\t\tp.fraction = s[j+1 : k]",
       "\t\tk := j + 1\n\t\tif k < len(s) && (s[k] == '+' || s[k] == '-') {\n\t\t\tk++\n\t\t}\n\t\tk = digitsFrom(s, k)\n\t\tp.fraction = s[j+1 : k]"),
      # '5.-5' (plan 010): with a digit required before the point, only quantitystrings has one.
-     SNAPSHOTS, "answers moved in quantitystrings"),
+     snapshots("quantitystrings"), "answers moved in quantitystrings"),
     ("an exponent with no digits",
-     (READ, "\t\tif end == k {\n", "\t\tif false && end == k {\n"), SNAPSHOTS, MOVED),
+     (READ, "\t\tif end == k {\n", "\t\tif false && end == k {\n"), snapshots("decimalstrings"), MOVED),
     ("something left after the exponent",
-     (READ, "p.exponent, ok && end == len(s)", "p.exponent, ok && (end == len(s) || true)"), SNAPSHOTS, MOVED),
+     (READ, "p.exponent, ok && end == len(s)", "p.exponent, ok && (end == len(s) || true)"),
+     snapshots("decimalstrings"), MOVED),
     ("the exponent read in 64 bits",
-     (READ, "strconv.ParseInt(sign+\"0\"+text, 10, 32)", "strconv.ParseInt(sign+\"0\"+text, 10, 64)"), SNAPSHOTS, MOVED),
+     (READ, "strconv.ParseInt(sign+\"0\"+text, 10, 32)", "strconv.ParseInt(sign+\"0\"+text, 10, 64)"),
+     snapshots("decimalstrings"), MOVED),
     ("the exponent read whole, leading zeros and all",
      (READ, "\ttext = strings.TrimLeft(text, \"0\")\n\tif len(text) > 10 {\n\t\treturn 0, false\n\t}\n", ""), BUDGET,
-     "--- FAIL: TestAStringOfMillionsOfDigitsIsReadInBoundedResources"),
+     "an exponent of ten million digits allocated"),
     # The magnitude.
     ("the value read by the decimal library first",
      (READ, "\tnegative, whole, fraction, exponentText, ok := ",
       "\tif _, err := decimal.NewFromString(s); err != nil {\n\t\treturn nil, err\n\t}\n\tnegative, whole, fraction, exponentText, ok := "),
-     SNAPSHOTS, MOVED),
+     snapshots("decimalstrings"), MOVED),
     ("the last digit kept at the opposite power",
      (READ, "decimal.NewFromBigInt(coefficient, int32(power))", "decimal.NewFromBigInt(coefficient, int32(-power))"),
-     SNAPSHOTS, MOVED),
+     snapshots("decimalstrings"), MOVED),
     ("the rest past the scale ignored",
-     (READ, "rest = nonZeroFrom(", "rest = false && nonZeroFrom("), SNAPSHOTS, MOVED),
+     (READ, "rest = nonZeroFrom(", "rest = false && nonZeroFrom("), snapshots("decimalstrings"), MOVED),
     ("the rest told by the last digit alone",
      (READ, "rest = nonZeroFrom(whole, fraction, max(first, last+1))",
-      "rest = digit(count-1) != '0' && nonZeroFrom(whole, fraction, max(first, last+1))"), SNAPSHOTS, MOVED),
+      "rest = digit(count-1) != '0' && nonZeroFrom(whole, fraction, max(first, last+1))"),
+     snapshots("decimalstrings"), MOVED),
     ("a negative floored by no step",
-     (READ, "d = d.Sub(decimal.New(1, -DecimalScale))", "d = d.Sub(decimal.New(0, -DecimalScale))"), SNAPSHOTS, MOVED),
+     (READ, "d = d.Sub(decimal.New(1, -DecimalScale))", "d = d.Sub(decimal.New(0, -DecimalScale))"),
+     snapshots("decimalstrings"), MOVED),
     ("the largest Decimal with a rest past it",
      (READ, "if d.GreaterThan(maxDecimal) || (d.Equal(maxDecimal) && rest) {", "if d.GreaterThan(maxDecimal) {"),
-     SNAPSHOTS, MOVED),
+     snapshots("decimalstrings"), MOVED),
     ("a zero written with a place",
-     (READ, 'return fptypes.NewDecimal("0")', 'return fptypes.NewDecimal("0.0")'), SNAPSHOTS, MOVED),
+     (READ, 'return fptypes.NewDecimal("0")', 'return fptypes.NewDecimal("0.0")'), snapshots("decimalstrings"), MOVED),
     ("every digit of the mantissa kept",
      (READ, "\tif written < -DecimalScale {", "\tif false && written < -DecimalScale {"), BUDGET,
-     "--- FAIL: TestAStringOfMillionsOfDigitsIsReadInBoundedResources"),
+     "one written with ten million zeros did not return in 5s"),
     # A string that is no Decimal.
     ("convert fails on a string that is no Decimal",
      ("eval/evaluator.go", "\t\t\tif errors.Is(err, funcs.ErrNotADecimal) {\n\t\t\t\treturn nil, nil // as ToDecimal",
       "\t\t\tif false && errors.Is(err, funcs.ErrNotADecimal) {\n\t\t\t\treturn nil, nil // as ToDecimal"),
-     SNAPSHOTS, MOVED),
+     snapshots("decimalstrings"), MOVED),
     ("ToDecimal fails on a string that is no Decimal",
      ("eval/evaluator.go", "\t\t\tif errors.Is(err, funcs.ErrNotADecimal) {\n\t\t\t\treturn nil, nil // see",
       "\t\t\tif false && errors.Is(err, funcs.ErrNotADecimal) {\n\t\t\t\treturn nil, nil // see"),
-     SNAPSHOTS, MOVED),
+     snapshots("decimalstrings"), MOVED),
     ("cast of a string that is no Decimal answers null",
      (READ, "splitDecimal(s)\n\tif !ok {\n\t\treturn nil, fmt.Errorf(\"%w: %.40s\", ErrNotADecimal, s)\n\t}",
       "splitDecimal(s)\n\tif !ok {\n\t\treturn nil, nil\n\t}"),
-     SNAPSHOTS, "answers moved in types"),
+     snapshots("types"), "answers moved in types"),
     # The area.
     ("a deliberate divergence dropped from its file",
-     (DS, "\nD51\tjava\tdeliberate\t", "\nD51-gone\tjava\tdeliberate\t"), REFERENCES, "are not the ones recorded"),
+     (DS, "\nD51\tjava\tdeliberate\t", "\nD51-gone\tjava\tdeliberate\t"),
+     references("decimalstrings"), "are not the ones recorded"),
     ("a deliberate divergence the plan does not name",
      (PLAN, "D51, D53, D54, D56, D57 y D59 (Java)", "D51, D54, D56, D57 y D59 (Java)"), CONSISTENT, "does not name D53"),
     ("a reference defect expected as the reference answers",
@@ -105,7 +122,8 @@ mutations = [
      ("engine_snapshot_test.go", '\t{"decimalstrings", 216, true},\n', ""), run("TestEveryCorpusIsInTheManifest"),
      "decimalstrings.cql is not in snapshotAreas"),
     ("the area with another number of definitions",
-     ("engine_snapshot_test.go", '{"decimalstrings", 216, true},', '{"decimalstrings", 215, true},'), SNAPSHOTS,
+     ("engine_snapshot_test.go", '{"decimalstrings", 216, true},', '{"decimalstrings", 215, true},'),
+     snapshots("decimalstrings"),
      "the manifest says 215"),
 ]
 

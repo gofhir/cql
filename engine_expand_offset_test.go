@@ -451,6 +451,7 @@ func xModel(list []xInterval, unit, step int64, points bool) string {
 // six for four, including a list of one and the interval overload of one. Every
 // list is valid by construction; what is drawn and what is left out is reported.
 func TestExpandMatchesAnInstantModel(t *testing.T) {
+	parallelUnlessRewriting(t)
 	const (
 		seed      = 20261202
 		perOffset = 800

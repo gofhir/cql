@@ -1,0 +1,15 @@
+#!/bin/sh
+# Lets a commit be pushed only if its content is the one make check passed
+# (make install-hooks). It does not run the check: a connection held open for
+# that long may be cut. git gives the refs on stdin.
+set -eu
+while read -r _ commit remote_ref _; do
+    case $commit in *[!0]*) ;; *) continue ;; esac # a deletion
+    case $remote_ref in refs/tags/*) continue ;; esac
+    id=$(sh scripts/checked.sh id "$commit")
+    if ! sh scripts/checked.sh passed "$id"; then
+        echo "pre-push: make check has not passed with the content of $remote_ref: run make check" >&2
+        echo "pre-push: git push --no-verify skips this" >&2
+        exit 1
+    fi
+done

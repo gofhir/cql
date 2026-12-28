@@ -1331,6 +1331,7 @@ func TestTheScalePolicyIsConformant(t *testing.T) {
 // the snapshot, which tolerates a float's last digits: on every definition,
 // this engine follows the policy now exactly where the snapshot does.
 func TestTheEngineFollowsTheScalePolicy(t *testing.T) {
+	parallelUnlessRewriting(t)
 	defs := arithmeticDefinitions(t)
 	recorded := arithmeticEngineAnswers(t)
 	engine := snapshotAnswers(t, "arithmetic")

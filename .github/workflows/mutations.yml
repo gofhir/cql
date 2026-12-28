@@ -1,0 +1,29 @@
+name: Mutations
+
+# The oracle mutations take too long for every push: make check runs them on the
+# developer's machine, and this runs them here only when asked.
+on:
+  workflow_dispatch:
+
+env:
+  GO_VERSION: "1.27"
+
+jobs:
+  mutations:
+    name: Mutations
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          # 002-adr.sh reads the history of the repository.
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Run the mutations
+        run: make mutations

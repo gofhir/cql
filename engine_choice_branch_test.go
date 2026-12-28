@@ -79,6 +79,7 @@ var branchCases = []struct{ name, field, value, literal string }{
 // evaluation the question has no answer, which is why it is asked of the phase
 // that typed the operand instead.
 func TestAComparisonAsksAboutOneBranchOfAChoice(t *testing.T) {
+	parallelUnlessRewriting(t)
 	for _, b := range branchCases {
 		for _, other := range branchCases {
 			for _, op := range []string{"=", "!=", ">=", "<="} {

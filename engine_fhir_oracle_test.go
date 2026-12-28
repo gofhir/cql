@@ -1158,6 +1158,7 @@ func classifiedByFHIROracle(key string, d divergence, v fhirVerdict, engine stri
 // what the oracle computes for its definition: its class, its expected
 // answer and its evidence. -classify-fhir rewrites them.
 func TestTheFHIRVerdictsFollowTheOracle(t *testing.T) {
+	parallelUnlessRewriting(t)
 	defs := fhirDefinitions(t)
 	c := readFHIRCorpus(t)
 	engine := fhirEngineAnswers(t, defs)
@@ -1214,6 +1215,7 @@ var fhirHiddenByTheComparison = map[string]string{
 // reaches. This engine is held to it too, but for the definitions of
 // fhirHiddenByTheComparison, each with the answer it gives.
 func TestTheFHIROracleAgreesWithTheReferencesWhereAllAgree(t *testing.T) {
+	parallelUnlessRewriting(t)
 	defs := fhirDefinitions(t)
 	c := readFHIRCorpus(t)
 	engine := fhirEngineAnswers(t, defs)

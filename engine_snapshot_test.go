@@ -170,6 +170,8 @@ var snapshotAreas = []struct {
 func TestAnswersMatchTheSnapshots(t *testing.T) {
 	for _, a := range snapshotAreas {
 		t.Run(a.area, func(t *testing.T) {
+			// Each area reads its own files and builds its own engine.
+			parallelUnlessRewriting(t)
 			got := snapshotAnswers(t, a.area)
 			if len(got) != a.definitions {
 				t.Fatalf("%s has %d definitions; the manifest says %d", a.area, len(got), a.definitions)
@@ -509,6 +511,7 @@ func TestEveryAreaIsRunByTheReferences(t *testing.T) {
 // every one the translator accepted. A missing file fails rather than skips,
 // so that the comparison cannot quietly lose its oracle.
 func TestTheReferencesAreOfTheirCorpus(t *testing.T) {
+	parallelUnlessRewriting(t)
 	for _, a := range snapshotAreas {
 		t.Run(a.area, func(t *testing.T) {
 			corpus, err := os.ReadFile(filepath.Join("testdata", "snapshots", a.area+".cql"))

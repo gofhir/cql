@@ -209,7 +209,7 @@ mutations = [
       ("conformance/conformance_test.go", "func TestConformance(t *testing.T) {\n",
        "func TestConformance(t *testing.T) {\n\tskipThroughAHelper(t)\n"),
       ("conformance/conformance_test.go", APPEND, "\nfunc skipThroughAHelper(t *testing.T) { t.Helper(); t.Skip(\"mutation\") }\n")],
-     ["env", "CQL_EVIDENCE_NO_MUTATIONS=1", "sh", "scripts/evidence.sh"], "`TestConformance` skipped"),
+     ["sh", "scripts/evidence.sh"], "`TestConformance` skipped"),
     ("a byte of a vendored file changed",
      [("conformance/testdata/CqlTypesTest.xml", APPEND, "\n")], CONF, "CqlTypesTest.xml: git blob"),
     ("a file added to the suite",
@@ -251,7 +251,7 @@ mutations = [
      [("conformance/conformance_test.go", "func TestConformance(t *testing.T) {\n",
        "func TestConformance(t *testing.T) {\n\tskipThroughAHelper(t)\n"),
       ("conformance/conformance_test.go", APPEND, "\nfunc skipThroughAHelper(t *testing.T) { t.Helper(); t.Skip(\"mutation\") }\n")],
-     ["env", "CQL_EVIDENCE_NO_MUTATIONS=1", "sh", "scripts/evidence.sh"], "`TestConformance` skipped"),
+     ["sh", "scripts/evidence.sh"], "`TestConformance` skipped"),
 ]
 
 
