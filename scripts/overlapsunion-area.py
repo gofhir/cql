@@ -387,19 +387,45 @@ def intersect(a, b):
     return combine(a, b, False)
 
 
+def point_range(iv, high):
+    """The starting (or ending) point as the range it may be: an open null bound is unknown, between the
+    other bound and the minimum or the maximum of the type (CQL 1.5.3, Interval Values; plan 036)."""
+    pt = end(iv) if high else start(iv)
+    bound, closed = (iv.hi, iv.hc) if high else (iv.lo, iv.lc)
+    if bound is not None or closed:
+        return pt, pt
+    other = start(iv) if high else end(iv)
+
+    def extreme(sign):
+        like = iv.lo or iv.hi
+        return P("qty", None, unit="1", sign=sign, lit="qext") if like is not None and like.kind == "qty" else ext(sign)
+
+    near = other if other is not None else extreme(-1 if high else 1)
+    return (near, extreme(1)) if high else (extreme(-1), near)
+
+
+def at_or_before(x, y):
+    if c3(x[1], y[0], lambda c: c <= 0) is True:
+        return True
+    return False if c3(x[0], y[1], lambda c: c > 0) is True else None
+
+
 def includes(outer, inner):
-    """Includes as plan 031 reads it, over the points; a null bound is included only by a null bound."""
-    def low():
-        if inner.lo is None or outer.lo is None:
-            return inner.lo is not None or outer.lo is None
+    """Includes as plan 031 reads it, over the points; an open null bound is unknown (plan 036), and a
+    closed one is included only by a null bound."""
+    def half(high):
+        o, i = (outer.hi, inner.hi) if high else (outer.lo, inner.lo)
+        oc, ic = (outer.hc, inner.hc) if high else (outer.lc, inner.lc)
+        if (o is None and not oc) or (i is None and not ic):
+            x, y = (inner, outer) if high else (outer, inner)
+            return at_or_before(point_range(x, high), point_range(y, high))
+        if o is None or i is None:
+            return i is not None or o is None
+        if high:
+            return c3(end(inner), end(outer), lambda c: c <= 0)
         return c3(start(outer), start(inner), lambda c: c <= 0)
 
-    def high():
-        if inner.hi is None or outer.hi is None:
-            return inner.hi is not None or outer.hi is None
-        return c3(end(inner), end(outer), lambda c: c <= 0)
-
-    return and3(low(), high())
+    return and3(half(False), half(True))
 
 
 def low_after(b):

@@ -166,6 +166,11 @@ func (i Interval) IsEmpty() bool {
 }
 
 // Contains checks if a point value is within the interval.
+//
+// The two bounds are the two arguments of And, as in Includes. An open null
+// bound is unknown (see errUnknownBound): `Interval[1, null) contains 100` is
+// that error, which the caller turns into null, and `contains 1` is true, since
+// the end is never before the start.
 func (i Interval) Contains(point fptypes.Value) (bool, error) {
 	if point == nil {
 		return false, nil
@@ -174,31 +179,42 @@ func (i Interval) Contains(point fptypes.Value) (bool, error) {
 	if !ok {
 		return false, fmt.Errorf("cannot compare %s", point.Type())
 	}
-	if i.Low != nil {
-		cmp, err := CompareTemporal(comp, i.Low)
-		if err != nil {
-			return false, err
-		}
-		if i.LowClosed && cmp < 0 {
-			return false, nil
-		}
-		if !i.LowClosed && cmp <= 0 {
-			return false, nil
-		}
+	lowOk, lowErr := i.lowAdmits(comp)
+	if lowErr != nil && !UndecidableComparison(lowErr) || lowErr == nil && !lowOk {
+		return false, lowErr
 	}
-	if i.High != nil {
-		cmp, err := CompareTemporal(comp, i.High)
-		if err != nil {
-			return false, err
+	highOk, highErr := i.highAdmits(comp)
+	return AndOfComparisons(lowOk, lowErr, highOk, highErr)
+}
+
+// lowAdmits is whether the point is not before the interval.
+func (i Interval) lowAdmits(point fptypes.Comparable) (bool, error) {
+	if i.Low == nil {
+		if i.LowClosed {
+			return true, nil
 		}
-		if i.HighClosed && cmp > 0 {
-			return false, nil
-		}
-		if !i.HighClosed && cmp >= 0 {
-			return false, nil
-		}
+		return atOrBefore(i.startRange(), exactly(endpoint{value: point}))
 	}
-	return true, nil
+	cmp, err := CompareTemporal(point, i.Low)
+	if err != nil {
+		return false, err
+	}
+	return cmp > 0 || cmp == 0 && i.LowClosed, nil
+}
+
+// highAdmits is whether the point is not after the interval.
+func (i Interval) highAdmits(point fptypes.Comparable) (bool, error) {
+	if i.High == nil {
+		if i.HighClosed {
+			return true, nil
+		}
+		return atOrBefore(exactly(endpoint{value: point}), i.endRange())
+	}
+	cmp, err := CompareTemporal(point, i.High)
+	if err != nil {
+		return false, err
+	}
+	return cmp < 0 || cmp == 0 && i.HighClosed, nil
 }
 
 // Includes checks if this interval includes another interval entirely.
@@ -218,7 +234,8 @@ func (i Interval) Contains(point fptypes.Value) (bool, error) {
 // cannot be decided next to one that is false is false, and next to true it is
 // the undecidable error the caller turns into null.
 //
-// A null bound keeps its rule: it is included only by a null bound. Where the
+// An open null bound of either interval is unknown (see errUnknownBound). A
+// closed one keeps its rule: it is included only by a null bound. Where the
 // successor or the predecessor of a bound does not exist, at the limit of its
 // type, Start and End fail by an earlier decision and the bounds are compared as
 // written, which is a known non-conformance (CQL 1.5.3, Successor: "If the
@@ -230,6 +247,39 @@ func (i Interval) Includes(other Interval) (bool, error) {
 	}
 	highOk, highErr := i.includesHigh(other)
 	return AndOfComparisons(lowOk, lowErr, highOk, highErr)
+}
+
+// ProperlyIncludes is Includes and "they are not the same interval" (CQL 1.5.3,
+// Properly Includes), the two as the arguments of And: i starts before other or
+// ends after it. Over an open null that is not known from equality, which takes
+// two unknown bounds for the same one.
+func (i Interval) ProperlyIncludes(other Interval) (bool, error) {
+	included, err := i.Includes(other)
+	if err != nil && !UndecidableComparison(err) {
+		return false, err
+	}
+	earlier, earlierErr := i.startsBefore(other)
+	later, laterErr := other.endsBefore(i)
+	// Larger is the Or of the two: the negation of the And of their negations.
+	same, sameErr := AndOfComparisons(!earlier, earlierErr, !later, laterErr)
+	return AndOfComparisons(included, err, !same, sameErr)
+}
+
+// startsBefore is whether i starts before other, asked of an interval that
+// includes it: over known bounds, that their starting points are not the same.
+func (i Interval) startsBefore(other Interval) (bool, error) {
+	if i.openNullLow() || other.openNullLow() {
+		return before(i.startRange(), other.startRange())
+	}
+	return !samePoint(i.Low, i.LowClosed, other.Low, other.LowClosed, Successor, valuesEqual), nil
+}
+
+// endsBefore is startsBefore for the ending points.
+func (i Interval) endsBefore(other Interval) (bool, error) {
+	if i.openNullHigh() || other.openNullHigh() {
+		return before(i.endRange(), other.endRange())
+	}
+	return !samePoint(i.High, i.HighClosed, other.High, other.HighClosed, Predecessor, valuesEqual), nil
 }
 
 // AndOfComparisons is the And of two comparisons, each of which is true, false
@@ -282,6 +332,9 @@ func EndPoints(a, b Interval) (first, second fptypes.Value) {
 
 // includesLow is whether the starting point of i is at or before that of other.
 func (i Interval) includesLow(other Interval) (bool, error) {
+	if i.openNullLow() || other.openNullLow() {
+		return atOrBefore(i.startRange(), other.startRange())
+	}
 	if other.Low == nil || i.Low == nil {
 		return other.Low != nil || i.Low == nil, nil
 	}
@@ -302,6 +355,9 @@ func (i Interval) includesLow(other Interval) (bool, error) {
 
 // includesHigh is whether the ending point of other is at or before that of i.
 func (i Interval) includesHigh(other Interval) (bool, error) {
+	if i.openNullHigh() || other.openNullHigh() {
+		return atOrBefore(other.endRange(), i.endRange())
+	}
 	if other.High == nil || i.High == nil {
 		return other.High != nil || i.High == nil, nil
 	}

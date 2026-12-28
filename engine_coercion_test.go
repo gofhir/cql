@@ -208,7 +208,10 @@ define StartOf: start of First([Encounter]).period
 	for _, tt := range []struct{ name, body, during, start string }{
 		{"complete", `{"resourceType":"Encounter","id":"e","period":{"start":"2020-03-01","end":"2020-03-05"}}`, "true", "2020-03-01"},
 		{"no end", `{"resourceType":"Encounter","id":"e","period":{"start":"2020-03-01"}}`, "false", "2020-03-01"},
-		{"no start", `{"resourceType":"Encounter","id":"e","period":{"end":"2020-03-05"}}`, "false", "null"},
+		// The start of a Period with none is unknown, not unbounded, so whether
+		// it is within MP is not known (CQL 1.5.3, Author's Guide, Interval
+		// Values; plan 036).
+		{"no start", `{"resourceType":"Encounter","id":"e","period":{"end":"2020-03-05"}}`, "null", "null"},
 		{"empty period", `{"resourceType":"Encounter","id":"e","period":{}}`, "null", "null"},
 		{"no period", `{"resourceType":"Encounter","id":"e"}`, "null", "null"},
 		{"with time", `{"resourceType":"Encounter","id":"e","period":{"start":"2020-03-01T10:00:00Z","end":"2020-03-05T18:30:00Z"}}`, "true", "2020-03-01T10:00:00Z"},

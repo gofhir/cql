@@ -155,7 +155,7 @@ D1136	Boolean false
 D1137	Boolean false
 D1138	Boolean false
 D1139	Interval[Decimal 1.0, Decimal 6]
-D114	Interval(null, Integer 7]
+D114	null
 D1140	null
 D1141	Interval[Decimal 5, Decimal 6]
 D1142	Boolean true
@@ -455,7 +455,7 @@ D1406	Boolean false
 D1407	Boolean false
 D1408	Boolean false
 D1409	Interval[Quantity 1.00000000 'mg', Quantity 1.00000004 'mg']
-D141	Interval[Integer 2147483647, null)
+D141	null
 D1410	null
 D1411	Interval[Quantity 1.00000000 'mg', Quantity 1.00000003 'mg']
 D1412	Boolean false
@@ -1218,7 +1218,7 @@ D2093	null
 D2094	Boolean false
 D2095	Interval(null, Date 2020-06]
 D2096	Interval(null, Date 2020-04)
-D2097	Interval(null, Date 2020-02]
+D2097	null
 D2098	Boolean false
 D2099	Boolean false
 D21	Boolean false
@@ -1398,7 +1398,7 @@ D2255	Boolean false
 D2256	null
 D2257	Interval[DateTime 2020-01-01T10:00:00, null)
 D2258	Interval(DateTime 2020-01-01T10:00:02, null)
-D2259	Interval[DateTime 2020-01-01T10:00:59, null)
+D2259	null
 D226	Interval[Integer 6, Integer 8)
 D2260	Boolean true
 D2261	Boolean false
@@ -2017,7 +2017,7 @@ D2812	Interval(null, Integer 6]
 D2813	Interval(null, Integer 6]
 D2814	Interval(null, Integer 5]
 D2815	Interval(null, Integer 5]
-D2816	Interval(null, Integer 3]
+D2816	null
 D2817	null
 D2818	null
 D2819	null
@@ -2058,7 +2058,7 @@ D285	Interval[Integer 9223372036854775806, Integer 9223372036854775807]
 D2850	Interval[Integer 5, null)
 D2851	Interval[Integer 5, null)
 D2852	null
-D2853	Interval[Integer 11, null)
+D2853	null
 D2854	Boolean true
 D2855	Boolean true
 D2856	Boolean true
@@ -2266,7 +2266,7 @@ D3036	Boolean true
 D3037	Boolean false
 D3038	Boolean true
 D3039	null
-D304	Interval(null, Integer 9223372036854775805]
+D304	null
 D3040	null
 D3041	Interval[Integer 6, Integer 10]
 D3042	Interval[Time 10:00:00, Time 10:30:00)
@@ -2637,7 +2637,7 @@ D451	null
 D452	Boolean false
 D453	Interval(null, Decimal 1.00000007]
 D454	Interval(null, Decimal 1.00000006]
-D455	Interval(null, Decimal 1.00000000]
+D455	null
 D456	List[Interval(Decimal 1.00000003, null]]
 D457	List[Interval[Decimal 1.00000002, Decimal 1.00000007]]
 D458	List[Interval[Decimal 1.00000000, Decimal 1.00000002], Interval(Decimal 1.00000005, Decimal 1.00000007)]

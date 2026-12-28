@@ -407,6 +407,12 @@ var knownMismatches = map[string]string{
 		"exactly the system the resource uses. Its two siblings each carry the condition " +
 		"matching their group (denomexcl1 a myocardial infarction, denomexcl3 a diabetes " +
 		"plus an LDL of 95) and both match. No reading of this data produces this report.",
+	"FHIR347/denomexcpt2-EXM347": "the fixture takes an unknown end for no end. Its condition " +
+		"has an onset and neither a clinicalStatus nor an abatement, so `Prevalence Period` " +
+		"leaves the end open: `Interval[@2018-05-05T08:30:00, null) overlaps \"Measurement Period\"`. " +
+		"An open null is unknown (CQL 1.5.3, Author's Guide, Interval Values), the overlap is " +
+		"null, and the exception does not apply. The Java engine and cql-execution answer null " +
+		"to the same expression (plan 036).",
 }
 
 // knownNonEvaluable are cases without an oracle that this harness cannot run.

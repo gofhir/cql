@@ -14,7 +14,7 @@ import collections, glob, os, shutil, signal, subprocess, sys, tempfile, time
 # script that is not here runs before all of these: nothing is known of it.
 ORDER = [
     "003-evidence.sh", "034-overlaps-union.sh", "024-same-precision-offset.sh", "008-fhirpath.sh",
-    "022-duration-out-of-range.sh", "004-code-fields.sh", "023-interval-start-end.sh", "010-quantity.sh",
+    "022-duration-out-of-range.sh", "036-open-null.sh", "004-code-fields.sh", "023-interval-start-end.sh", "010-quantity.sh",
     "032-millis.sh", "025-hour-spread.sh", "015-durations.sh", "013-null.sh", "019-date-promotion.sh",
     "016-uncertainty.sh", "014-conversions.sh", "017-ages.sh", "033-quantity-step.sh", "002-adr.sh",
     "031-open-bounds.sh", "027-collapse-per.sh", "009-decimal.sh", "026-expand-truncates.sh", "030-expand-instant.sh",

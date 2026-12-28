@@ -28,12 +28,13 @@ import (
 // reason it was unreachable is that every door a DateTime comes through now
 // places it, and a gap that depends on that staying true is a gap.
 //
-// Three reasons, one predicate. What each caller does with the answer is still
-// the caller's: list membership has no null to hold and keeps two values, and a
-// sort key retries at a shared precision, so those ask the narrower question
-// instead. See the comment on eval.isAmbiguousTemporalComparison.
+// An open null bound is one more reason (see errUnknownBound). One predicate for
+// all of them. What each caller does with the answer is still the caller's: list
+// membership has no null to hold and keeps two values, and a sort key retries at
+// a shared precision, so those ask the narrower question instead. See the
+// comment on eval.isAmbiguousTemporalComparison.
 func UndecidableComparison(err error) bool {
-	return AmbiguousTemporalComparison(err) || IncompatibleUnits(err)
+	return AmbiguousTemporalComparison(err) || IncompatibleUnits(err) || errors.Is(err, errUnknownBound)
 }
 
 // AmbiguousTemporalComparison reports the temporal half: two values that cannot
