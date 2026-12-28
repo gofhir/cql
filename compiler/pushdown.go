@@ -57,7 +57,7 @@ func pushDownIntoQuery(query *ast.Query) {
 	}
 	for _, term := range conjuncts(query.Where) {
 		path, rng, precision, ok := dateFilter(term, source.Alias)
-		if !ok {
+		if !ok || namesLet(rng, query.Let) {
 			continue
 		}
 		retrieve.DatePath = path
@@ -65,6 +65,17 @@ func pushDownIntoQuery(query *ast.Query) {
 		retrieve.DatePrecision = precision
 		return
 	}
+}
+
+// namesLet reports whether an expression may read a `let` of the query, which
+// is bound row by row, after the retrieve has run.
+func namesLet(expr ast.Expression, lets []*ast.LetClause) bool {
+	for _, let := range lets {
+		if !isAliasFree(expr, let.Identifier) {
+			return true
+		}
+	}
+	return false
 }
 
 // conjuncts splits a where clause into the terms that are and-ed together at
@@ -126,6 +137,9 @@ func dateFilter(term ast.Expression, alias string) (path string, rng ast.Express
 		// evaluator widens it first. See widenForPrecision.
 		precision = t.Operator.Precision
 		left, right = t.Left, t.Right
+		if t.Operator.Kind != ast.TimingOverlaps {
+			left, _ = boundaryOperand(left)
+		}
 	case *ast.MembershipExpression:
 		// `in` is membership of any kind, and most of what it tests is not a
 		// date: `C.code in "Diabetes"` asks a terminology question about a
@@ -133,13 +147,19 @@ func dateFilter(term ast.Expression, alias string) (path string, rng ast.Express
 		// outright, because the value set name is not an expression the
 		// evaluator can resolve where the interval is evaluated.
 		//
-		// A temporal `in` says so in the syntax: it names an interval, or it
-		// carries a date-time precision. Nothing else qualifies.
-		if t.Operator != "in" || !isTemporalMembership(t) {
+		// A temporal `in` says so in the syntax: it names an interval, it
+		// carries a date-time precision, or it asks about the start or the end
+		// of an element, which `starts during` and `ends during` are. Nothing
+		// else qualifies.
+		//
+		// An interval that starts or ends inside the range overlaps it, so the
+		// element of `start of E.period` is narrowed as E.period is.
+		element, isBoundary := boundaryOperand(t.Left)
+		if t.Operator != "in" || !isBoundary && !isTemporalMembership(t) {
 			return "", nil, "", false
 		}
 		precision = t.Precision
-		left, right = t.Left, t.Right
+		left, right = element, t.Right
 	default:
 		return "", nil, "", false
 	}
@@ -154,6 +174,15 @@ func dateFilter(term ast.Expression, alias string) (path string, rng ast.Express
 		return "", nil, "", false
 	}
 	return path, right, precision, true
+}
+
+// boundaryOperand is the operand of a `start of` or an `end of`, and reports
+// whether expr is one of them; any other expression is returned as it is.
+func boundaryOperand(expr ast.Expression) (ast.Expression, bool) {
+	if u, ok := expr.(*ast.UnaryExpression); ok && (u.Operator == ast.OpStartOf || u.Operator == ast.OpEndOf) {
+		return u.Operand, true
+	}
+	return expr, false
 }
 
 // isTemporalMembership reports whether an `in` is asking about an interval

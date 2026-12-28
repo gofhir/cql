@@ -58,6 +58,10 @@ type RetrieveRequest struct {
 	// or a key; DatePrecision says when it was widened.
 	//
 	// A pushed-down range is a request, not a promise about what comes back.
+	// A row counts if its element overlaps the range: `during` and `overlaps`
+	// ask for no more, and `start of E.period during X` asks only that the
+	// period start in it. A search by containment would drop rows.
+	//
 	// The query's where clause is still applied to whatever the provider
 	// returns, so ignoring this costs work and nothing else — and returning
 	// more than it asks for, which a FHIR date search does when it answers with

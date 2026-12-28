@@ -42,7 +42,7 @@ PLAN = "docs/plans/013-null-donde-va-null.md"
 NULLED = "\tif errors.Is(err, cqltypes.ErrPastRange) {\n\t\treturn nil, nil\n\t}\n"
 DECIMAL = "\tcase fptypes.Decimal:\n\t\tif !funcs.WithinDecimal(x.Value()) {\n\t\t\treturn nil, nil\n\t\t}\n"
 QUANTITY = "\tcase fptypes.Quantity:\n\t\tif !funcs.WithinDecimal(x.Value()) {\n\t\t\treturn nil, nil\n\t\t}\n"
-START = "\t\t\tv, err := startOf(iv)\n\t\t\treturn e.stepWithinItsType(n, v, err)\n"
+START = "\t\t\tv, err := startOf(iv)\n\t\t\treturn e.boundaryWithinItsType(n, iv.Low, v, err)\n"
 EXP_RANGE = "\tif !WithinDecimal(exp) {\n\t\treturn nil, nil\n\t}\n"
 LN = "\tif d.Sign() <= 0 {\n\t\treturn nil, nil\n\t}\n"
 QDIV = "\t\t\tif rd.IsZero() {\n\t\t\t\treturn nil, nil\n\t\t\t}\n\t\t\treturn lq.Divide(rd)\n"
@@ -79,11 +79,11 @@ mutations = [
      (EVAL, START, "\t\t\treturn startOf(iv)\n"), EDGE, "start of Interval(2147483647, null]"),
     ("start of an Integer not certain",
      (RANGE, "\t\treturn e.certainBoundary(x.Operand, x.Operator == ast.OpStartOf, seen)\n", "\t\treturn false\n"), EDGE,
-     "start of Interval(2147483647, null] = 2147483648"),
+     'successor of "low of I", with'),
     ("the start of a named interval not certain",
      (RANGE, "\tcase *ast.IdentifierRef:\n\t\tstmt := e.definitionOf(x)\n\t\tif stmt == nil {\n\t\t\treturn false\n\t\t}\n\t\tkey :=",
       "\tcase *ast.IdentifierRef:\n\t\tstmt := e.definitionOf(x)\n\t\tif stmt == nil || true {\n\t\t\treturn false\n\t\t}\n\t\tkey :="),
-     EDGE, "start of I, with"),
+     EDGE, 'successor of "low of I", with'),
     ("a boundary settled under a definition's name",
      (RANGE, "\t\t\tkey = settled{settledLow, x.Name}\n", "\t\t\tkey = settled{settledInteger, \"low of \" + x.Name}\n"),
      EDGE, 'successor of "low of I"'),

@@ -114,8 +114,8 @@ mutations = [
      "want false"),
     # Code review, round 1: the spellings of membership against a point.
     ("includes a point reads it as an interval",
-     (EV, "\tif n.Operator.Precision != \"\" && !n.Operator.Properly && n.Operator.Boundary == \"\" {",
-      "\tif false && n.Operator.Precision != \"\" && !n.Operator.Properly && n.Operator.Boundary == \"\" {"), SPELLINGS,
+     (EV, "\tif n.Operator.Precision != \"\" && !n.Operator.Properly {",
+      "\tif false && n.Operator.Precision != \"\" && !n.Operator.Properly {"), SPELLINGS,
      "want false"),
     ("an open start against a point compares inclusive at the hour only",
      (EV, "\tcompare := temporalBefore\n\tif iv.LowClosed {", "\tcompare := temporalBefore\n\tif iv.LowClosed || precision == \"hour\" {"), SPELLINGS,

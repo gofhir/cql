@@ -383,7 +383,7 @@ func ImportExpression(node *ExpressionNode) ast.Expression {
 	case "SameAs", "Includes", "IncludedIn", "Before", "After",
 		"SameOrBefore", "SameOrAfter", "Meets", "MeetsBefore", "MeetsAfter",
 		"Overlaps", "OverlapsBefore", "OverlapsAfter", "Starts", "Ends",
-		"ProperIncludes", "ProperIncludedIn":
+		"ProperIncludes", "ProperIncludedIn", "ProperContains", "ProperIn":
 		return importTiming(node)
 
 	// Interval
@@ -651,6 +651,10 @@ var elmTimingKinds = map[string]struct {
 	"Ends":             {kind: ast.TimingEnds},
 	"ProperIncludes":   {kind: ast.TimingIncludes, properly: true},
 	"ProperIncludedIn": {kind: ast.TimingIncludedIn, properly: true},
+	// With a point, which is only read where it is a Start or an End: see
+	// importTiming.
+	"ProperContains": {kind: ast.TimingIncludes, properly: true},
+	"ProperIn":       {kind: ast.TimingIncludedIn, properly: true},
 }
 
 func importTiming(node *ExpressionNode) ast.Expression {
@@ -663,6 +667,12 @@ func importTiming(node *ExpressionNode) ast.Expression {
 	if len(ops) >= 2 {
 		left = ops[0]
 		right = ops[1]
+	}
+	// The point of ProperContains and ProperIn is read only as a Start or an
+	// End: an element that is itself a list cannot be told from a list without
+	// the static types (backlog 1c75).
+	if node.Type == "ProperContains" && !isBoundary(right) || node.Type == "ProperIn" && !isBoundary(left) {
+		return &ast.Literal{ValueType: ast.LiteralNull}
 	}
 	return &ast.TimingExpression{
 		Left:  left,

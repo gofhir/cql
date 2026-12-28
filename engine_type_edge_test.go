@@ -119,15 +119,16 @@ func TestTheStartOfABoundaryAtTheEdgeIsNull(t *testing.T) {
 // TestTheStartOfANamedIntervalAtTheEdgeIsNull covers the 32-bit edge of an
 // interval held by a definition of the library, which is an Integer's for
 // certain as one written in place is (review 1 of plan 013: it answered
-// 2147483648). An operand of a function is not: a Long can stand behind it,
-// so there the 64-bit edge is all there is, a known loss of plan 013.
+// 2147483648). So is an operand of a function declared Interval<Integer>: plan
+// 013 left it at 2147483648 as a limitation of its walk, not as a rule, and the
+// declared type decides it (plan 037, code review 2).
 func TestTheStartOfANamedIntervalAtTheEdgeIsNull(t *testing.T) {
 	for _, tt := range []struct{ defs, expr, want string }{
 		{"define I: Interval(2147483647, null]\n", "start of I", "null"},
 		{"define I: Interval[null, -2147483648)\n", "end of I", "null"},
 		{"define I: Interval(2147483647, null]\ndefine J: I\n", "start of J", "null"},
 		{"define I: Interval(2147483646, null]\n", "start of I", "2147483647"},
-		{"define function F(i Interval<Integer>): start of i\n", "F(Interval(2147483647, null])", "2147483648"},
+		{"define function F(i Interval<Integer>): start of i\n", "F(Interval(2147483647, null])", "null"},
 		// A definition may be named as the walk names what it settles about
 		// another: "low of I" is the name of a definition here, not the low
 		// boundary of I (review 2 of plan 013).

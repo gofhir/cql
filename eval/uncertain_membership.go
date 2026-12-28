@@ -180,7 +180,7 @@ func uncertainTiming(op ast.TimingOp, left, right fptypes.Value) (fptypes.Value,
 	if left == nil || right == nil || (!holdsUncertainty(left) && !holdsUncertainty(right)) {
 		return nil, false, nil
 	}
-	if op.Precision != "" || op.Boundary != "" || op.Offset != "" {
+	if op.Precision != "" || op.Offset != "" {
 		return nil, false, nil
 	}
 	switch op.Kind {

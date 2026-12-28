@@ -1049,16 +1049,26 @@ func (b *builder) VisitImpliesExpression(ctx *grammar.ImpliesExpressionContext) 
 	}
 }
 
-// timingBoundaryWord reads the `starts | ends | occurs` a timing phrase may open
-// with, which names the end of the left operand the phrase compares.
-func timingBoundaryWord(text string) string {
-	switch head := strings.ToLower(text); {
-	case strings.HasPrefix(head, "starts"):
-		return "starts"
-	case strings.HasPrefix(head, "ends"):
-		return "ends"
-	case strings.HasPrefix(head, "occurs"):
-		return "occurs"
+// boundaryOf wraps an operand of a timing phrase in the operator the word next
+// to it names: `starts` and `start` are `start of`, `ends` and `end` are `end
+// of`. `occurs` and no word leave it as it is (CQL 1.5.3, Timing Phrases: "The
+// occurs keyword is both optional and ignored by CQL", and each phrase is
+// equivalent to the comparison written with those operators).
+func boundaryOf(word string, x ast.Expression) ast.Expression {
+	switch word {
+	case "starts", "start":
+		return &ast.UnaryExpression{Operator: ast.OpStartOf, Operand: x}
+	case "ends", "end":
+		return &ast.UnaryExpression{Operator: ast.OpEndOf, Operand: x}
+	}
+	return x
+}
+
+// terminalText is the text of the keyword at a position of a phrase, and empty
+// where that child is a rule of its own.
+func terminalText(phrase antlr.ParserRuleContext, i int) string {
+	if t, ok := phrase.GetChild(i).(antlr.TerminalNode); ok {
+		return t.GetText()
 	}
 	return ""
 }
@@ -1072,10 +1082,18 @@ func (b *builder) VisitTimingExpression(ctx *grammar.TimingExpressionContext) in
 	right := b.visitExpression(exprs[1])
 
 	op := ast.TimingOp{Kind: ast.TimingSameAs}
+	// The words next to the operands: the leading `starts` or `ends` of a phrase
+	// that admits one, and the trailing `start` or `end`.
+	var leading, trailing string
 
 	// Parse the IntervalOperatorPhrase to determine the actual operator
 	iop := ctx.IntervalOperatorPhrase()
 	if iop != nil {
+		// The `starts` and `ends` phrases end in their operator, which is no
+		// word of an operand.
+		if word := terminalText(iop, iop.GetChildCount()-1); word == "start" || word == "end" {
+			trailing = word
+		}
 		switch phrase := iop.(type) {
 		case *grammar.ConcurrentWithIntervalOperatorPhraseContext:
 			// 'same [precision] (as | or before | or after)'
@@ -1083,9 +1101,7 @@ func (b *builder) VisitTimingExpression(ctx *grammar.TimingExpressionContext) in
 			if dtp := phrase.DateTimePrecision(); dtp != nil {
 				op.Precision = strings.ToLower(dtp.GetText())
 			}
-			// `starts same or before X` names an end just as `starts before X`
-			// does; the word was only being read on the other phrase.
-			op.Boundary = timingBoundaryWord(phrase.GetText())
+			leading = terminalText(phrase, 0)
 			if rq := phrase.RelativeQualifier(); rq != nil {
 				text := strings.ToLower(rq.GetText())
 				if strings.Contains(text, "before") {
@@ -1095,6 +1111,7 @@ func (b *builder) VisitTimingExpression(ctx *grammar.TimingExpressionContext) in
 				}
 			}
 		case *grammar.BeforeOrAfterIntervalOperatorPhraseContext:
+			leading = terminalText(phrase, 0)
 			// '[starts|ends|occurs] [quantityOffset] temporalRelationship [dateTimePrecisionSpecifier]'
 			// temporalRelationship: ['on or'] ('before'|'after') | ('before'|'after') ['or on']
 			if tr := phrase.TemporalRelationship(); tr != nil {
@@ -1120,9 +1137,8 @@ func (b *builder) VisitTimingExpression(ctx *grammar.TimingExpressionContext) in
 				}
 			}
 			op.Precision = phrasePrecision(phrase.DateTimePrecisionSpecifier())
-			// The quantity offset and the boundary the phrase reads. Both were
-			// dropped, which left `ends 10 years or less on or before X` meaning
-			// nothing more than `on or before X`.
+			// The quantity offset, without which `ends 10 years or less on or
+			// before X` meant nothing more than `on or before X`.
 			if qo := phrase.QuantityOffset(); qo != nil {
 				if q := qo.Quantity(); q != nil {
 					op.Offset = q.GetText()
@@ -1144,7 +1160,6 @@ func (b *builder) VisitTimingExpression(ctx *grammar.TimingExpressionContext) in
 					}
 				}
 			}
-			op.Boundary = timingBoundaryWord(phrase.GetText())
 		case *grammar.IncludesIntervalOperatorPhraseContext:
 			op.Kind = ast.TimingIncludes
 			text := strings.ToLower(phrase.GetText())
@@ -1153,7 +1168,7 @@ func (b *builder) VisitTimingExpression(ctx *grammar.TimingExpressionContext) in
 			}
 			op.Precision = phrasePrecision(phrase.DateTimePrecisionSpecifier())
 		case *grammar.IncludedInIntervalOperatorPhraseContext:
-			op.Boundary = timingBoundaryWord(phrase.GetText())
+			leading = terminalText(phrase, 0)
 			op.Kind = ast.TimingIncludedIn
 			text := strings.ToLower(phrase.GetText())
 			if strings.Contains(text, "properly") {
@@ -1185,7 +1200,7 @@ func (b *builder) VisitTimingExpression(ctx *grammar.TimingExpressionContext) in
 			op.Kind = ast.TimingEnds
 			op.Precision = phrasePrecision(phrase.DateTimePrecisionSpecifier())
 		case *grammar.WithinIntervalOperatorPhraseContext:
-			op.Boundary = timingBoundaryWord(phrase.GetText())
+			leading = terminalText(phrase, 0)
 			op.Kind = ast.TimingWithin
 			// `within 3 days of X` states its range in a Quantity of its own rather
 			// than in a quantityOffset, so it needs reading here — and it was not
@@ -1194,26 +1209,22 @@ func (b *builder) VisitTimingExpression(ctx *grammar.TimingExpressionContext) in
 			if q := phrase.Quantity(); q != nil {
 				op.Offset = q.GetText()
 			}
-			// The rest of what the rule declares, which a first pass also left
-			// unread:
-			//
-			//	('starts'|'ends'|'occurs')? 'properly'? 'within' quantity 'of' ('start'|'end')?
-			//
-			// `properly` is strict here as everywhere, and the trailing word names
-			// which end of the right operand the range is measured from — which is
-			// the specification's own example, `X starts within 3 days of start Y`.
-			//
-			// The parse tree runs the tokens together, so the text arrives as
-			// "startsproperlywithin3daysofstart" and is read the way
-			// timingBoundaryWord already reads the leading word.
-			text := strings.ToLower(phrase.GetText())
-			op.Properly = strings.Contains(text, "properly")
-			switch {
-			case strings.HasSuffix(text, "ofstart"):
-				op.RightBoundary = "start"
-			case strings.HasSuffix(text, "ofend"):
-				op.RightBoundary = "end"
-			}
+			// `properly` is strict here as everywhere.
+			op.Properly = strings.Contains(strings.ToLower(phrase.GetText()), "properly")
+		}
+	}
+	left, right = boundaryOf(leading, left), boundaryOf(trailing, right)
+
+	// `starts during X`, `ends included in X` and `includes start X` are `in`
+	// and `contains`, and are built as them, as the Java translator does, so
+	// that CQL and ELM answer alike. With `properly` they stay timing phrases,
+	// which ELM writes as ProperIn and ProperContains.
+	if !op.Properly {
+		switch {
+		case op.Kind == ast.TimingIncludedIn && (leading == "starts" || leading == "ends"):
+			return &ast.MembershipExpression{Left: left, Right: right, Operator: "in", Precision: op.Precision}
+		case op.Kind == ast.TimingIncludes && (trailing == "start" || trailing == "end"):
+			return &ast.MembershipExpression{Left: left, Right: right, Operator: "contains", Precision: op.Precision}
 		}
 	}
 

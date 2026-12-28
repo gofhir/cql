@@ -77,7 +77,7 @@ mutations = [
      (EV, "membershipAtPrecision(e.evaluationFrame(), iv, point, n.Precision)", "membershipAtPrecision(time.UTC, iv, point, n.Precision)"), PHRASES,
      "in hour of"),
     ("`starts … during` at a precision passes UTC",
-     (EV, "membershipAtPrecision(e.evaluationFrame(), rightIv, point, n.Operator.Precision)", "membershipAtPrecision(time.UTC, rightIv, point, n.Operator.Precision)"), PHRASES,
+     (EV, "membershipAtPrecision(e.evaluationFrame(), iv, point, n.Precision)", "membershipAtPrecision(time.UTC, iv, point, n.Precision)"), PHRASES,
      "starts during hour of"),
     ("`includes` at a precision passes UTC",
      (EV, "return intervalIncludesAtPrecision(e.evaluationFrame(), leftIv, rightIv, n.Operator.Precision, n.Operator.Properly)",

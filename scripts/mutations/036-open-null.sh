@@ -28,6 +28,7 @@ EV = "eval/evaluator.go"
 UM = "eval/uncertain_membership.go"
 FS = "funcs/interval_set.go"
 IM = "elm/importer.go"
+BU = "compiler/builder.go"
 
 
 def test(name):
@@ -159,15 +160,12 @@ mutations = [
      (UM, "\tif err != nil || !isTrue(res) {", "\tif err != nil {"),
      [BY_HAND]),
     # eval: starts during and ends during.
-    ("starts during with an unknown start is in nothing",
-     (EV, "(b == \"starts\" && unknownLow(leftIv) || b == \"ends\" && unknownHigh(leftIv))", "(b == \"ends\" && unknownHigh(leftIv))"),
-     [BY_HAND, MOVED]),
-    ("ends during with an unknown end is in nothing",
-     (EV, "(b == \"starts\" && unknownLow(leftIv) || b == \"ends\" && unknownHigh(leftIv))", "(b == \"starts\" && unknownLow(leftIv))"),
-     [BY_HAND, MOVED]),
+    ("starts and ends during with an unknown point is in nothing",
+     (EV, "return nil, nil // CQL: null in Interval → null", "return fptypes.NewBoolean(false), nil"),
+     [BY_HAND]),
     ("properly is ignored in starts and ends during",
-     (EV, "\t\t\tif n.Operator.Properly && point != nil {", "\t\t\tif false && point != nil {"),
-     [BY_HAND, MOVED]),
+     (BU, "if !op.Properly {\n\t\tswitch {", "if true {\n\t\tswitch {"),
+     [BY_HAND]),
     # the ELM.
     ("the importer drops the precision of in and contains",
      (IM, "if node.Precision != \"\" && (op == ast.OpIn || op == ast.OpContains) {", "if false {"),

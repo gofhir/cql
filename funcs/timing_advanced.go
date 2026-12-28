@@ -25,34 +25,14 @@ func SameAs(a, b cqltypes.Interval) fptypes.Value {
 	return fptypes.NewBoolean(a.Equal(b))
 }
 
-// SameOrBefore checks if interval a ends on or before interval b starts.
+// SameOrBefore checks if interval a ends on or before the start of interval b.
 func SameOrBefore(a, b cqltypes.Interval) (fptypes.Value, error) {
-	if a.High == nil || b.Low == nil {
-		return nil, nil
-	}
-	cmp, err := compareVals(a.High, b.Low)
-	if err != nil {
-		if cqltypes.UndecidableComparison(err) {
-			return nil, nil
-		}
-		return nil, err
-	}
-	return fptypes.NewBoolean(cmp <= 0), nil
+	return compareFacing(a, b, false, func(c int) bool { return c <= 0 })
 }
 
 // SameOrAfter checks if interval a starts on or after interval b ends.
 func SameOrAfter(a, b cqltypes.Interval) (fptypes.Value, error) {
-	if a.Low == nil || b.High == nil {
-		return nil, nil
-	}
-	cmp, err := compareVals(a.Low, b.High)
-	if err != nil {
-		if cqltypes.UndecidableComparison(err) {
-			return nil, nil
-		}
-		return nil, err
-	}
-	return fptypes.NewBoolean(cmp >= 0), nil
+	return compareFacing(a, b, true, func(c int) bool { return c >= 0 })
 }
 
 // Starts checks if interval a starts interval b (a starts at same point as b, a ends within b).
