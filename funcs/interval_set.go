@@ -199,17 +199,14 @@ func IntervalPointFrom(interval cqltypes.Interval) (fptypes.Value, error) {
 
 // IntervalProperlyIncludes checks if a properly includes b (includes but not equal).
 func IntervalProperlyIncludes(a, b cqltypes.Interval) (fptypes.Value, error) {
-	includes, err := a.Includes(b)
+	result, err := a.ProperlyIncludes(b)
 	if err != nil {
 		if cqltypes.UndecidableComparison(err) {
 			return nil, nil
 		}
 		return nil, err
 	}
-	if !includes {
-		return fptypes.NewBoolean(false), nil
-	}
-	return fptypes.NewBoolean(!a.Equal(b)), nil
+	return fptypes.NewBoolean(result), nil
 }
 
 // IntervalProperlyIncludedIn checks if a is properly included in b.

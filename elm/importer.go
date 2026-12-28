@@ -567,6 +567,16 @@ func importBinary(node *ExpressionNode) ast.Expression {
 	if len(ops) < 2 {
 		return &ast.BinaryExpression{Operator: op}
 	}
+	// `in` and `contains` at a precision are the membership node the parser
+	// builds; a binary expression has nowhere to keep it.
+	if node.Precision != "" && (op == ast.OpIn || op == ast.OpContains) {
+		return &ast.MembershipExpression{
+			Left:      ops[0],
+			Right:     ops[1],
+			Operator:  strings.ToLower(node.Type),
+			Precision: node.Precision,
+		}
+	}
 	return &ast.BinaryExpression{
 		Operator: op,
 		Left:     ops[0],

@@ -219,6 +219,6 @@ El usuario aprobó el 27-12-2026 corregir los seis y cerrar sin cuarta ronda.
 - `adrVerificationJob` y el job `adr-verification` no cambian.
 - El paquete principal con `-race` y 4 núcleos bajó de 324 a 164 s (medido por Sonnet, con la máquina cargada).
 
-**Falta medir en el PR** el criterio de salida: `ADR verification` en 5 minutos o menos y `Test` en 7 o menos.
+**Medido en el PR #193:** `ADR verification` en 30 s (criterio: 5 minutos o menos) y `Test` en 6 min 54 s (criterio: 7 o menos).
 
 Al hacer el commit, el hook `pre-commit` falló: `go vet` marca código inalcanzable en el parser que genera ANTLR, y el hook solo se había probado en repos de juguete. Pasa a correr con `-unreachable=false`; `make lint` revisa eso en el resto del código. `make check` se repitió completo con ese cambio.

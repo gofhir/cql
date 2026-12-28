@@ -55,34 +55,58 @@ func allOfThree(parts ...fptypes.Value) fptypes.Value {
 }
 
 // uncertainWithin answers whether a point or an uncertainty is in an interval,
-// asking it of each bound with the closure the bound has. A null bound is
-// unbounded, as it is for a point. properly asks for the interior: both bounds
-// strict.
+// asking it of each bound with the closure the bound has. A closed null bound
+// is unbounded, as it is for a point, and an open one is unknown (see
+// uncertainBeyond). properly asks for the interior: both bounds strict.
 func uncertainWithin(x fptypes.Value, iv cqltypes.Interval, properly bool) (fptypes.Value, error) {
-	var parts []fptypes.Value
-	if iv.Low != nil {
-		op := ast.OpGreaterOrEqual
-		if !iv.LowClosed || properly {
-			op = ast.OpGreater
-		}
-		part, err := uncertainCompare(x, iv.Low, op)
-		if err != nil {
-			return nil, err
-		}
-		parts = append(parts, part)
+	after, notBefore := ast.OpGreater, ast.OpGreaterOrEqual
+	before, notAfter := ast.OpLess, ast.OpLessOrEqual
+	if properly {
+		notBefore, notAfter = after, before
 	}
-	if iv.High != nil {
-		op := ast.OpLessOrEqual
-		if !iv.HighClosed || properly {
-			op = ast.OpLess
-		}
-		part, err := uncertainCompare(x, iv.High, op)
-		if err != nil {
-			return nil, err
-		}
+	var parts []fptypes.Value
+	add := func(part fptypes.Value, err error) error {
 		parts = append(parts, part)
+		return err
+	}
+	var err error
+	switch {
+	case iv.Low != nil && iv.LowClosed:
+		err = add(uncertainCompare(x, iv.Low, notBefore))
+	case iv.Low != nil:
+		err = add(uncertainCompare(x, iv.Low, after))
+	case !iv.LowClosed:
+		err = add(uncertainBeyond(x, effectiveEnd(iv), notBefore))
+	}
+	if err != nil {
+		return nil, err
+	}
+	switch {
+	case iv.High != nil && iv.HighClosed:
+		err = add(uncertainCompare(x, iv.High, notAfter))
+	case iv.High != nil:
+		err = add(uncertainCompare(x, iv.High, before))
+	case !iv.HighClosed:
+		err = add(uncertainBeyond(x, effectiveStart(iv), notAfter))
+	}
+	if err != nil {
+		return nil, err
 	}
 	return allOfThree(parts...), nil
+}
+
+// uncertainBeyond compares x with an open null bound, which is unknown and no
+// further than the other bound of the interval: x is on the right side of it
+// where it is on that side of the other bound, and otherwise it is not known.
+func uncertainBeyond(x, other fptypes.Value, op ast.BinaryOp) (fptypes.Value, error) {
+	if other == nil {
+		return nil, nil
+	}
+	res, err := uncertainCompare(x, other, op)
+	if err != nil || !isTrue(res) {
+		return nil, err
+	}
+	return res, nil
 }
 
 // uncertainInList answers membership of a list by equality with each element: an

@@ -7294,6 +7294,16 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 			if perr != nil {
 				return nil, perr
 			}
+			// An open null end of the left interval is a point not known, not a
+			// null that is in nothing.
+			if point == nil && (b == "starts" && unknownLow(leftIv) || b == "ends" && unknownHigh(leftIv)) {
+				return nil, nil
+			}
+			// `starts properly during` asks the point to be properly in the
+			// right interval.
+			if n.Operator.Properly && point != nil {
+				return evalIntervalProperlyContainsPoint(e.evaluationFrame(), rightIv, point, n.Operator.Precision)
+			}
 			if n.Operator.Precision != "" {
 				if res, handled := membershipAtPrecision(e.evaluationFrame(), rightIv, point, n.Operator.Precision); handled {
 					return res, nil
@@ -7377,11 +7387,13 @@ func intervalIncludesAtPrecision(frame *time.Location, outer, inner cqltypes.Int
 		return nil, nil
 	}
 
-	low, err := boundsCompare(temporalSameOrBefore, frame, effectiveStart(outer), effectiveStart(inner), precision)
+	outerStart, outerEnd := startRange(outer), endRange(outer)
+	innerStart, innerEnd := startRange(inner), endRange(inner)
+	low, err := rangeCompare(temporalSameOrBefore, frame, outerStart, innerStart, precision)
 	if err != nil {
 		return nil, err
 	}
-	high, err := boundsCompare(temporalSameOrBefore, frame, effectiveEnd(inner), effectiveEnd(outer), precision)
+	high, err := rangeCompare(temporalSameOrBefore, frame, innerEnd, outerEnd, precision)
 	if err != nil {
 		return nil, err
 	}
@@ -7400,11 +7412,11 @@ func intervalIncludesAtPrecision(frame *time.Location, outer, inner cqltypes.Int
 	// round 2, finding 1). The two parts combine as `and` does: an inclusion
 	// that is unknown next to a size that is not larger is false (round 3,
 	// finding 1).
-	earlier, err := boundsCompare(temporalBefore, frame, effectiveStart(outer), effectiveStart(inner), precision)
+	earlier, err := rangeCompare(temporalBefore, frame, outerStart, innerStart, precision)
 	if err != nil {
 		return nil, err
 	}
-	later, err := boundsCompare(temporalBefore, frame, effectiveEnd(inner), effectiveEnd(outer), precision)
+	later, err := rangeCompare(temporalBefore, frame, innerEnd, outerEnd, precision)
 	if err != nil {
 		return nil, err
 	}
@@ -7419,6 +7431,83 @@ func boundsCompare(compare func(*time.Location, fptypes.Value, fptypes.Value, st
 		return nil, nil
 	}
 	return compare(frame, a, b, precision)
+}
+
+// limit is one end of what is known of a point. side is -1 where it is the
+// minimum of the point type and +1 where it is the maximum. The limit of an
+// unknown point has a side and no value: the extreme of the type is not a date
+// written at an offset. A closed null has both.
+type limit struct {
+	value fptypes.Value
+	side  int
+}
+
+// boundRange is what is known of a starting or ending point: it is one from min
+// to max. A known point is both.
+type boundRange struct{ min, max limit }
+
+func exactly(value fptypes.Value, side int) boundRange {
+	return boundRange{min: limit{value, side}, max: limit{value, side}}
+}
+
+// unknownLow and unknownHigh report an open null bound, which is unknown (CQL
+// 1.5.3, Author's Guide, Interval Values).
+func unknownLow(iv cqltypes.Interval) bool  { return iv.Low == nil && !iv.LowClosed }
+func unknownHigh(iv cqltypes.Interval) bool { return iv.High == nil && !iv.HighClosed }
+
+// startRange is the starting point of an interval. An unknown one is between the
+// minimum of the point type and the end of the interval (CQL 1.5.3, ELM,
+// Interval).
+func startRange(iv cqltypes.Interval) boundRange {
+	switch {
+	case unknownLow(iv):
+		return boundRange{min: limit{side: -1}, max: endRange(iv).max}
+	case iv.Low == nil:
+		return exactly(effectiveStart(iv), -1)
+	}
+	return exactly(effectiveStart(iv), 0)
+}
+
+// endRange is startRange for the ending point.
+func endRange(iv cqltypes.Interval) boundRange {
+	switch {
+	case unknownHigh(iv) && unknownLow(iv):
+		return boundRange{min: limit{side: -1}, max: limit{side: 1}}
+	case unknownHigh(iv):
+		return boundRange{min: startRange(iv).min, max: limit{side: 1}}
+	case iv.High == nil:
+		return exactly(effectiveEnd(iv), 1)
+	}
+	return exactly(effectiveEnd(iv), 0)
+}
+
+// limitCompare compares two limits. The limit of an unknown point against a
+// closed null of the same side is the same point, the extreme of the type;
+// against any other point it decides nothing.
+func limitCompare(compare func(*time.Location, fptypes.Value, fptypes.Value, string) (fptypes.Value, error), frame *time.Location, a, b limit, precision string) (fptypes.Value, error) {
+	if a.side != 0 && a.side == b.side {
+		if a.value == nil {
+			a.value = b.value
+		}
+		if b.value == nil {
+			b.value = a.value
+		}
+	}
+	return boundsCompare(compare, frame, a.value, b.value, precision)
+}
+
+// rangeCompare is a comparison of two points that may not be known: true if it
+// holds for every point the two could be, false if for none, and null otherwise.
+func rangeCompare(compare func(*time.Location, fptypes.Value, fptypes.Value, string) (fptypes.Value, error), frame *time.Location, x, y boundRange, precision string) (fptypes.Value, error) {
+	always, err := limitCompare(compare, frame, x.max, y.min, precision)
+	if err != nil || isTrue(always) {
+		return always, err
+	}
+	ever, err := limitCompare(compare, frame, x.min, y.max, precision)
+	if err != nil || !isFalse(ever) {
+		return nil, err
+	}
+	return ever, nil
 }
 
 // effectiveStart and effectiveEnd are the first and last point an interval
@@ -7473,6 +7562,19 @@ func pointInIntervalAtPrecision(frame *time.Location, iv cqltypes.Interval, poin
 	if err != nil {
 		return nil, err
 	}
+	// An unknown bound holds the point where the other bound of the interval
+	// does, and otherwise it is not known.
+	at := exactly(point, 0)
+	if unknownLow(iv) {
+		if low, err = rangeCompare(temporalSameOrBefore, frame, startRange(iv), at, precision); err != nil {
+			return nil, err
+		}
+	}
+	if unknownHigh(iv) {
+		if high, err = rangeCompare(temporalSameOrBefore, frame, at, endRange(iv), precision); err != nil {
+			return nil, err
+		}
+	}
 	return ThreeValuedAnd(low, high), nil
 }
 
@@ -7514,6 +7616,11 @@ func evalIntervalProperlyContainsPoint(frame *time.Location, iv cqltypes.Interva
 	}
 	if iv.High != nil && iv.HighClosed && point.Equal(iv.High) {
 		return fptypes.NewBoolean(false), nil
+	}
+	// Properly on the side of an unknown bound: the point is strictly before an
+	// unknown end, or after an unknown start, which is never known.
+	if unknownLow(iv) || unknownHigh(iv) {
+		return nil, nil
 	}
 	return fptypes.NewBoolean(true), nil
 }
