@@ -263,38 +263,74 @@ func highBefore(b cqltypes.Interval) (fptypes.Value, bool) {
 	return b.Low, false
 }
 
-// IntervalBefore checks if interval a ends before interval b starts.
+// IntervalBefore reports whether a ends before b starts.
+//
+// CQL 1.5.3, Appendix B, Before (https://cql.hl7.org/N1A/09-b-cqlreference.html):
+// the ending point of the first interval is less than the starting point of the
+// second, by the semantics of the Start and End operators.
 func IntervalBefore(a, b cqltypes.Interval) (fptypes.Value, error) {
-	if a.High == nil || b.Low == nil {
-		return nil, nil
-	}
-	cmp, err := compareVals(a.High, b.Low)
-	if err != nil {
-		// These two had no guard at all, where every operator around them has
-		// one: `Interval[1 'cm', 2 'cm'] before Interval[1 's', 2 's']` raised an
-		// error while `starts before` and `overlaps before` on the same pair
-		// answered null, and so did the scalar `1 'cm' before 1 's'`.
-		if cqltypes.UndecidableComparison(err) {
-			return nil, nil
-		}
-		return nil, err
-	}
-	return fptypes.NewBoolean(cmp < 0), nil
+	return compareFacing(a, b, false, func(c int) bool { return c < 0 })
 }
 
-// IntervalAfter checks if interval a starts after interval b ends.
+// IntervalAfter reports whether a starts after b ends.
 func IntervalAfter(a, b cqltypes.Interval) (fptypes.Value, error) {
-	if a.Low == nil || b.High == nil {
-		return nil, nil
-	}
-	cmp, err := compareVals(a.Low, b.High)
+	return compareFacing(a, b, true, func(c int) bool { return c > 0 })
+}
+
+// compareFacing compares the point of a that faces b with the point of b that
+// faces a: the end of a and the start of b, or, for after, the start of a and
+// the end of b. Where either is unknown, so is the answer.
+func compareFacing(a, b cqltypes.Interval, after bool, holds func(int) bool) (fptypes.Value, error) {
+	x, err := facingPoint(a, !after)
 	if err != nil {
+		return nil, err
+	}
+	y, err := facingPoint(b, after)
+	if err != nil || x == nil || y == nil {
+		return nil, err
+	}
+	cmp, err := compareVals(x, y)
+	if err != nil {
+		// Points that cannot be ordered, such as `1 'cm'` and `1 's'`.
 		if cqltypes.UndecidableComparison(err) {
 			return nil, nil
 		}
 		return nil, err
 	}
-	return fptypes.NewBoolean(cmp > 0), nil
+	return fptypes.NewBoolean(holds(cmp)), nil
+}
+
+// facingPoint is the starting or the ending point of an interval as the
+// comparisons read it, by Start and End: an open bound stepped inwards, and a
+// closed null temporal bound the extreme of its type. It is nil where the point
+// is unknown: an open null, a numeric closed null (backlog 1c65), and a step
+// past the range of the type, the Decimal's too.
+func facingPoint(iv cqltypes.Interval, end bool) (fptypes.Value, error) {
+	bound, closed, other, step := iv.Low, iv.LowClosed, iv.High, iv.Start
+	if end {
+		bound, closed, other, step = iv.High, iv.HighClosed, iv.Low, iv.End
+	}
+	if bound == nil {
+		if closed {
+			return cqltypes.ExtremeLike(other, end), nil
+		}
+		return nil, nil
+	}
+	point, err := pointOrUnknown(step())
+	if err != nil || closed {
+		return point, err
+	}
+	switch x := point.(type) {
+	case fptypes.Decimal:
+		if !WithinDecimal(x.Value()) {
+			return nil, nil
+		}
+	case fptypes.Quantity:
+		if !WithinDecimal(x.Value()) {
+			return nil, nil
+		}
+	}
+	return point, nil
 }
 
 // IntervalMeets checks if interval a meets interval b: a meets before b, or a

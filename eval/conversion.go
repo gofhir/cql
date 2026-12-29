@@ -6,6 +6,7 @@ import (
 	fptypes "github.com/gofhir/fhirpath/types"
 
 	"github.com/gofhir/cql/ast"
+	"github.com/gofhir/cql/model"
 	cqltypes "github.com/gofhir/cql/types"
 )
 
@@ -60,6 +61,41 @@ func (e *Evaluator) coerceToSystem(v fptypes.Value) (fptypes.Value, error) {
 		return v, nil
 	}
 	return converted, nil
+}
+
+// convertsToScalar reports whether v is a FHIR value the model declares
+// conversions for, none of them to an interval, as a FHIR.Quantity: where a
+// container is wanted it is none, and it is not converted to find that out,
+// since the conversion can fail on its own (a Quantity with a comparator).
+func (e *Evaluator) convertsToScalar(v fptypes.Value) bool {
+	obj, ok := v.(*fptypes.ObjectValue)
+	if !ok || obj == nil {
+		return false
+	}
+	lister, ok := e.ctx.ModelInfo.(interface {
+		ConversionsFrom(from string) []model.Conversion
+	})
+	if !ok {
+		return false
+	}
+	conversions := lister.ConversionsFrom("FHIR." + obj.Type())
+	for _, c := range conversions {
+		if strings.HasPrefix(c.To, "Interval<") {
+			return false
+		}
+	}
+	return len(conversions) > 0
+}
+
+// coerceContainer converts the value of expr, the container of a membership. A
+// scalar is left as it is where its type does not say it is a container: a
+// choice, which notAContainerOf then answers, and imported ELM, which has no
+// static types and is answered by evalInContains.
+func (e *Evaluator) coerceContainer(expr ast.Expression, v fptypes.Value) (fptypes.Value, error) {
+	if e.convertsToScalar(v) && (e.ctx.Plan == nil || e.isChoice(expr)) {
+		return v, nil
+	}
+	return e.coerceToSystem(v)
 }
 
 // asIntervals reports both operands as intervals when both can be, converting

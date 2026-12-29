@@ -25,7 +25,7 @@ trap 'rm -rf "$work"' EXIT
 java_image=maven:3.10.0-eclipse-temurin-25
 node_image=node:24.22.3
 
-areas="arithmetic integer scope types fhir codes codesets membership fhirmembership division units temporal crossmodel decimalstrings quantitystrings decimalliterals suitegaps limits limitsexp conversions durations uncertainty ages differences durationrange intervalbounds mixeddates fractionaloffset expansions expansionsoffset collapses openbounds openboundsoffset millis quantitysteps overlapsunion opennull"
+areas="arithmetic integer scope types fhir codes codesets membership fhirmembership division units temporal crossmodel decimalstrings quantitystrings decimalliterals suitegaps limits limitsexp conversions durations uncertainty ages differences durationrange intervalbounds mixeddates fractionaloffset expansions expansionsoffset collapses openbounds openboundsoffset millis quantitysteps overlapsunion opennull timingwords"
 
 # The areas evaluated at an offset other than -03:00, each with the offset the
 # harness is told through CQL_EVALUATION_OFFSET, and only for that area: one
@@ -58,10 +58,11 @@ docker run --rm -v "$harness":/w -v "$work/examples":/x -w /w "$java_image" \
 generate() {
 	out=$1
 	mkdir -p "$out/in/lib" "$out/elm" "$out/testdata/snapshots" "$out/testdata/reference" \
-		"$out/testdata/membership" "$out/testdata/membershipmodel" "$out/testdata/ages" "$out/testdata/mixeddates" "$out/testdata/quantitysteps" "$out/testdata/overlapsunion"
+		"$out/testdata/membership" "$out/testdata/membershipmodel" "$out/testdata/ages" "$out/testdata/mixeddates" "$out/testdata/quantitysteps" "$out/testdata/overlapsunion" "$out/testdata/timingwords"
 	cp "$repo/fhirhelpers/FHIRHelpers-4.0.1.cql" "$out/in/lib/"
 	cp -R "$repo/testdata/snapshots" "$repo/testdata/reference" "$repo/testdata/membership" \
-		"$repo/testdata/membershipmodel" "$repo/testdata/ages" "$repo/testdata/mixeddates" "$repo/testdata/quantitysteps" "$repo/testdata/overlapsunion" "$out/in/"
+		"$repo/testdata/membershipmodel" "$repo/testdata/ages" "$repo/testdata/mixeddates" "$repo/testdata/quantitysteps" "$repo/testdata/overlapsunion" \
+		"$repo/testdata/timingwords" "$out/in/"
 	cp "$repo/fhirhelpers/FHIRHelpers-4.0.1.cql" "$out/in/reference/"
 	docker run --rm -v "$harness":/w -v "$out":/o -w /w -e "AREAS=$areas" -e "OFFSETS=$offsets" "$java_image" sh -ec '
 		java -cp "out:lib/*" Translate /o/in/lib/FHIRHelpers-4.0.1.cql /o/in/lib > /o/elm/FHIRHelpers.elm.json
@@ -87,6 +88,7 @@ generate() {
 		java -cp "out:lib/*" Translate /o/in/mixeddates/cases.cql /o/in/lib > /o/testdata/mixeddates/cases.elm.json
 		java -cp "out:lib/*" Translate /o/in/quantitysteps/cases.cql /o/in/lib > /o/testdata/quantitysteps/cases.elm.json
 		java -cp "out:lib/*" Translate /o/in/overlapsunion/cases.cql /o/in/lib > /o/testdata/overlapsunion/cases.elm.json
+		java -cp "out:lib/*" Translate /o/in/timingwords/cases.cql /o/in/lib > /o/testdata/timingwords/cases.elm.json
 		for d in absent present; do
 			java -cp "out:lib/*" Evaluate -each /o/in/membershipmodel/cases.cql /o/in/lib /o/in/membershipmodel/$d.json \
 				/o/testdata/membershipmodel/cases.elm.json > /o/testdata/membershipmodel/$d.java.json
@@ -131,7 +133,7 @@ for f in $(cd "$work/a" && find testdata -type f | sort); do
 done
 # A reference in the repository the harness no longer writes is stale too.
 for f in $(cd "$repo" && ls testdata/snapshots/*.java.json testdata/snapshots/*.js.json testdata/snapshots/*.nodes.tsv testdata/snapshots/*.promotions.tsv testdata/mixeddates/*.elm.json \
-	testdata/reference/*.java.json testdata/reference/*.expected*.json testdata/membership/*.elm.json testdata/ages/*.elm.json testdata/quantitysteps/*.elm.json testdata/overlapsunion/*.elm.json \
+	testdata/reference/*.java.json testdata/reference/*.expected*.json testdata/membership/*.elm.json testdata/ages/*.elm.json testdata/quantitysteps/*.elm.json testdata/overlapsunion/*.elm.json testdata/timingwords/*.elm.json \
 	testdata/membershipmodel/*.elm.json testdata/membershipmodel/*.java.json); do
 	if [ ! -f "$work/a/$f" ]; then
 		echo "not written by the harness: $f"

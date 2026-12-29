@@ -793,6 +793,34 @@ func (c *checker) inferIntervalOperand(expr, at ast.Expression) Type {
 	if iv, ok := t.(*Interval); ok {
 		return iv.Point
 	}
+	// A choice element with an interval branch, such as Observation.effective,
+	// is one once the model's conversion is applied to that branch. A value of
+	// another branch is null at evaluation, as the Java translator has it.
+	if choice, ok := t.(*Choice); ok {
+		branches := make([]Type, len(choice.Types))
+		onlyIntervals := true
+		for i, branch := range choice.Types {
+			branches[i] = branch
+			if _, ok := branch.(*Interval); ok {
+				continue
+			}
+			onlyIntervals = false
+			if iv, ok := c.containerForm(branch).(*Interval); ok {
+				branches[i] = iv
+			}
+		}
+		t = NewChoice(branches)
+		// `width of` is not defined for a temporal interval, and a choice that
+		// only the conversion makes one is not taken as an interval there.
+		if u, ok := at.(*ast.UnaryExpression); ok && u.Operator == ast.OpWidthOf && !onlyIntervals && temporalBranches(branches) {
+			c.reportf(at, SeverityError, "expected an interval, got %s", choice)
+			return Unknown
+		}
+		// The branches may all be one interval once converted.
+		if iv, ok := t.(*Interval); ok {
+			return iv.Point
+		}
+	}
 	// A choice every branch of which is an interval is an interval as far as
 	// this operator is concerned, and its point type is the choice of theirs.
 	// FHIR reaches this constantly: Condition.onset is a choice, so a helper
@@ -809,9 +837,21 @@ func (c *checker) inferIntervalOperand(expr, at ast.Expression) Type {
 	return Unknown
 }
 
-// intervalPointsOfChoice reports the point types of a choice of intervals, and
-// nothing when any branch is something else — a choice that is only sometimes an
-// interval is a genuine mistake at an operator that always needs one.
+// temporalBranches reports whether every interval among the branches is one of
+// Date, DateTime or Time.
+func temporalBranches(branches []Type) bool {
+	for _, branch := range branches {
+		iv, ok := branch.(*Interval)
+		if ok && !Equal(iv.Point, Date) && !Equal(iv.Point, DateTime) && !Equal(iv.Point, Time) {
+			return false
+		}
+	}
+	return true
+}
+
+// intervalPointsOfChoice reports the point types of the interval branches of a
+// choice, and nothing when it has none: an operator that needs an interval is a
+// mistake on a choice that never is one.
 func intervalPointsOfChoice(t Type) (Type, bool) {
 	choice, ok := t.(*Choice)
 	if !ok {
@@ -821,7 +861,7 @@ func intervalPointsOfChoice(t Type) (Type, bool) {
 	for _, branch := range choice.Types {
 		iv, ok := branch.(*Interval)
 		if !ok {
-			return nil, false
+			continue
 		}
 		points = append(points, iv.Point)
 	}
@@ -847,6 +887,17 @@ func (c *checker) inferMembership(e *ast.MembershipExpression) Type {
 	element := e.Left
 	if e.Operator == "contains" {
 		element = e.Right
+	}
+	// A choice is a container where a branch is one once converted, as
+	// Observation.effective is by its Period. No branch is chosen here: the
+	// value says which it is (see evalMembership). With one container among the
+	// branches, the element is typed against it as against a plain container.
+	if choice, ok := right.(*Choice); ok {
+		if forms := c.containerBranches(choice, e.Precision == ""); len(forms) == 1 {
+			right = forms[0]
+		} else if len(forms) > 1 {
+			right = Unknown
+		}
 	}
 	// Only for an interval. The specification splits the two containers on exactly
 	// this point:
@@ -892,6 +943,23 @@ func (c *checker) inferMembership(e *ast.MembershipExpression) Type {
 	}
 	c.reportf(e, SeverityError, "%s is not something a value can be in", right)
 	return Boolean
+}
+
+// containerBranches are the branches of a choice that are containers once
+// converted: an interval, or a list where no precision is stated.
+func (c *checker) containerBranches(choice *Choice, lists bool) []Type {
+	var forms []Type
+	for _, branch := range choice.Types {
+		switch form := c.containerForm(branch).(type) {
+		case *Interval:
+			forms = append(forms, form)
+		case *List:
+			if lists {
+				forms = append(forms, form)
+			}
+		}
+	}
+	return forms
 }
 
 // inferComponentFrom types `year from x` and its siblings.

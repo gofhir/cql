@@ -96,6 +96,31 @@ func pastInteger32(v fptypes.Value) bool {
 	return false
 }
 
+// stepsPastInteger reports whether the end, or the start, of an interval is a
+// step off the 32 bits of an Integer, where there is no such value: `end of
+// Interval[1, 2)` steps from a bound, and from -2147483648 it leaves the type.
+// Only an interval whose static point type is Long holds such a step; with no
+// static type, as for imported ELM, it is null too (plan 037, resolution a). A
+// bound already past the 32 bits is a Long's, and is stepped as one.
+func (e *Evaluator) stepsPastInteger(expr ast.Expression, iv cqltypes.Interval, end bool) bool {
+	bound, closed, step := iv.Low, iv.LowClosed, iv.Start
+	if end {
+		bound, closed, step = iv.High, iv.HighClosed, iv.End
+	}
+	if closed || bound == nil || pastInteger32(bound) {
+		return false
+	}
+	point, err := step()
+	if err != nil || !pastInteger32(point) {
+		return false
+	}
+	if e.ctx.Plan == nil {
+		return true
+	}
+	t, ok := e.ctx.Plan.TypeOf(expr).(*sema.Interval)
+	return !ok || !isNamedType(t.Point, sema.Long)
+}
+
 // certainty is what a walk has settled about each definition it met: a
 // definition used twice is walked once, and one that refers to itself is not
 // certain.
@@ -224,9 +249,12 @@ func (e *Evaluator) certainBoundary(expr ast.Expression, low bool, seen certaint
 	return false
 }
 
-func isIntegerType(t sema.Type) bool {
+func isIntegerType(t sema.Type) bool { return isNamedType(t, sema.Integer) }
+
+// isNamedType reports whether t is the named type want.
+func isNamedType(t sema.Type, want *sema.Named) bool {
 	n, ok := t.(*sema.Named)
-	return ok && n.Model == sema.Integer.Model && n.Name == sema.Integer.Name
+	return ok && n.Model == want.Model && n.Name == want.Name
 }
 
 // definitionOf is the definition of this library a name refers to, or nil:
@@ -318,6 +346,22 @@ func (e *Evaluator) withinInteger(node ast.Expression, v fptypes.Value, err erro
 		return v, err
 	}
 	return nil, nil
+}
+
+// boundaryWithinItsType is stepWithinItsType for `start of` and `end of`, whose
+// result is also null where the step from a bound inside the 32 bits leaves them
+// and the operand is known to be an Interval<Integer>. A bound already past them
+// is a Long's even there: the overload of a function is chosen at evaluation.
+// With no static type, as for imported ELM, the value stands: it may be a Long's.
+func (e *Evaluator) boundaryWithinItsType(node *ast.UnaryExpression, bound, v fptypes.Value, err error) (fptypes.Value, error) {
+	v, err = e.stepWithinItsType(node, v, err)
+	if err != nil || pastInteger32(bound) || e.ctx.Plan == nil || !pastInteger32(v) {
+		return v, err
+	}
+	if t, ok := e.ctx.Plan.TypeOf(node.Operand).(*sema.Interval); ok && isIntegerType(t.Point) {
+		return nil, nil
+	}
+	return v, nil
 }
 
 // stepWithinItsType is the result of a step — successor of, predecessor of,

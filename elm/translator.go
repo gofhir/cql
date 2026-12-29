@@ -676,6 +676,14 @@ func translateTiming(t *ast.TimingExpression) *ExpressionNode {
 
 	if t.Operator.Properly {
 		name = "Proper" + name
+		// A start or an end is a point, and ELM names the properly forms with a
+		// point apart.
+		switch {
+		case t.Operator.Kind == ast.TimingIncludes && isBoundary(t.Right):
+			name = "ProperContains"
+		case (t.Operator.Kind == ast.TimingIncludedIn || t.Operator.Kind == ast.TimingDuring) && isBoundary(t.Left):
+			name = "ProperIn"
+		}
 	}
 
 	// Handle Before/After direction
@@ -715,6 +723,12 @@ func translateTiming(t *ast.TimingExpression) *ExpressionNode {
 		node.Precision = t.Operator.Precision
 	}
 	return node
+}
+
+// isBoundary reports whether x is a `start of` or an `end of`.
+func isBoundary(x ast.Expression) bool {
+	u, ok := x.(*ast.UnaryExpression)
+	return ok && (u.Operator == ast.OpStartOf || u.Operator == ast.OpEndOf)
 }
 
 func translateMembership(m *ast.MembershipExpression) *ExpressionNode {

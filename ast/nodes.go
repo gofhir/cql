@@ -594,23 +594,16 @@ type TimingOp struct {
 	// "" where the phrase states none. Comparator says how it bounds the distance
 	// between the two points — "less" and "more" for `or less` / `or more`, which
 	// admit the bound itself, "lessThan" and "moreThan" for the strict forms, and
-	// "" for an offset that has to be met exactly. Boundary is which end of the
-	// left operand the phrase reads: "starts", "ends", "occurs", or "" for the
-	// operand itself.
+	// "" for an offset that has to be met exactly.
+	//
+	// The words `starts`, `ends`, `start` and `end` are not here: the builder
+	// writes them as `start of` and `end of` on the operand.
 	//
 	// Without these the phrase was read as its direction alone, so `ends 10 years
 	// or less on or before end of "Measurement Period"` accepted a value from
 	// twenty years ago.
 	Offset     string
 	Comparator string
-	Boundary   string
-
-	// RightBoundary is the end of the *right* operand a `within` phrase names:
-	// "start", "end", or "" for the operand itself. Only `within` has it —
-	// `A within 3 days of start B` is the specification's own example of the
-	// phrase — and it was read as though the word were not there, so the range
-	// was measured from whichever end each direction reached.
-	RightBoundary string
 }
 
 // TimingKind enumerates the kinds of timing operators.

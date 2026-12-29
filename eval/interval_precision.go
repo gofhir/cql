@@ -1,6 +1,7 @@
 package eval
 
 import (
+	"errors"
 	"time"
 
 	fptypes "github.com/gofhir/fhirpath/types"
@@ -138,16 +139,17 @@ type endpoints struct {
 func endpointsOf(frame *time.Location, a, b cqltypes.Interval, precision string) (endpoints, error) {
 	pts := endpoints{precision: precision, frame: frame}
 	var err error
-	if pts.startA, err = startOf(a); err != nil {
-		return pts, err
+	// A step past the range of the type is a point that is not known.
+	point := func(of func(cqltypes.Interval) (fptypes.Value, error), iv cqltypes.Interval) fptypes.Value {
+		v, perr := of(iv)
+		if errors.Is(perr, cqltypes.ErrPastRange) {
+			return nil
+		}
+		err = errors.Join(err, perr)
+		return v
 	}
-	if pts.endA, err = endOf(a); err != nil {
-		return pts, err
-	}
-	if pts.startB, err = startOf(b); err != nil {
-		return pts, err
-	}
-	pts.endB, err = endOf(b)
+	pts.startA, pts.endA = point(startOf, a), point(endOf, a)
+	pts.startB, pts.endB = point(startOf, b), point(endOf, b)
 	return pts, err
 }
 

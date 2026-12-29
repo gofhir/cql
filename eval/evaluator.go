@@ -2541,6 +2541,14 @@ func isNumber(v fptypes.Value) bool {
 	return false
 }
 
+// isAmount reports whether v is a number or a quantity.
+func isAmount(v fptypes.Value) bool {
+	if _, ok := v.(fptypes.Quantity); ok {
+		return true
+	}
+	return isNumber(v)
+}
+
 // containsSameValue reports whether c holds a value sameValue matches with v.
 func containsSameValue(c []fptypes.Value, v fptypes.Value) bool {
 	for _, item := range c {
@@ -2798,7 +2806,83 @@ func (e *Evaluator) nullMembership(n *ast.TimingExpression, left, right fptypes.
 	return v, true, err
 }
 
+// notAContainerOf reports whether the value of a choice, whose type does not say
+// whether it is a container, is none of the element: neither an interval nor a
+// list, a list where a precision is stated, or an interval whose points do not
+// order against the element. A null is read as any null container, and an
+// operand of one type keeps its errors.
+func (e *Evaluator) notAContainerOf(expr ast.Expression, container, element fptypes.Value, precision string) bool {
+	if container == nil || !e.isChoice(expr) {
+		return false
+	}
+	switch c := container.(type) {
+	case cqltypes.List:
+		return precision != ""
+	case cqltypes.Interval:
+		return !ordersAgainst(element, c)
+	}
+	return true
+}
+
+// isChoice reports whether the static type of expr is a choice.
+func (e *Evaluator) isChoice(expr ast.Expression) bool {
+	if e.ctx.Plan == nil {
+		return false
+	}
+	_, ok := e.ctx.Plan.TypeOf(expr).(*sema.Choice)
+	return ok
+}
+
+// ordersAgainst reports whether x, or each bound of an interval x, can be
+// compared with the bounds of iv: an error that is not an unknown order is one
+// between types that have none.
+func ordersAgainst(x fptypes.Value, iv cqltypes.Interval) bool {
+	points := []fptypes.Value{x}
+	if v, ok := x.(cqltypes.Interval); ok {
+		points = []fptypes.Value{v.Low, v.High}
+	}
+	// An uncertainty is asked by a value of it, which has its type.
+	valueOf := func(v fptypes.Value) fptypes.Value {
+		if u, ok := v.(cqltypes.Uncertainty); ok {
+			return u.Low
+		}
+		return v
+	}
+	for _, point := range points {
+		for _, bound := range []fptypes.Value{iv.Low, iv.High} {
+			point, bound = valueOf(point), valueOf(bound)
+			if point == nil || bound == nil {
+				continue
+			}
+			if _, err := cqltypes.CompareTemporal(point, bound); err != nil && !cqltypes.UndecidableComparison(err) {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 func (e *Evaluator) evalInContains(op ast.BinaryOp, left, right fptypes.Value) (fptypes.Value, error) {
+	// A FHIR container, as a Period, is asked through the interval the model
+	// converts it to, and the element converted with it. The `in` and `contains`
+	// of imported ELM come here unconverted; a list is left as it is.
+	outer, inner := &right, &left
+	if op == ast.OpContains {
+		outer, inner = &left, &right
+	}
+	if e.convertsToScalar(*outer) {
+		return nil, nil
+	}
+	converted, err := e.coerceToSystem(*outer)
+	if err != nil {
+		return nil, err
+	}
+	if _, ok := converted.(cqltypes.Interval); ok {
+		*outer = converted
+		if *inner, err = e.coerceToSystem(*inner); err != nil {
+			return nil, err
+		}
+	}
 	// An uncertainty is a point of unknown value, asked about each bound of an
 	// interval or each element of a list (plan 016).
 	x, container := left, right
@@ -2886,6 +2970,10 @@ func (e *Evaluator) evalUnary(n *ast.UnaryExpression) (fptypes.Value, error) {
 	// The interval operators want an interval, so a FHIR type reaching one is
 	// converted the way the model says: `start of encounter.period` is asking
 	// about an Interval<DateTime>, not about a FHIR.Period.
+	// A scalar of a choice, as a FHIR.Quantity, has no start or end.
+	if (n.Operator == ast.OpStartOf || n.Operator == ast.OpEndOf) && e.convertsToScalar(operand) {
+		return nil, nil
+	}
 	switch n.Operator {
 	case ast.OpStartOf, ast.OpEndOf, ast.OpWidthOf, ast.OpPointFrom, ast.OpSuccessorOf, ast.OpPredecessorOf:
 		operand, err = e.coerceToSystem(operand)
@@ -2951,13 +3039,13 @@ func (e *Evaluator) evalUnary(n *ast.UnaryExpression) (fptypes.Value, error) {
 		// equality needs the same answer, which is why it lives on the type.
 		if iv, ok := operand.(cqltypes.Interval); ok {
 			v, err := startOf(iv)
-			return e.stepWithinItsType(n, v, err)
+			return e.boundaryWithinItsType(n, iv.Low, v, err)
 		}
 		return nil, nil
 	case ast.OpEndOf:
 		if iv, ok := operand.(cqltypes.Interval); ok {
 			v, err := endOf(iv)
-			return e.stepWithinItsType(n, v, err)
+			return e.boundaryWithinItsType(n, iv.High, v, err)
 		}
 		return nil, nil
 	case ast.OpWidthOf:
@@ -5504,7 +5592,11 @@ func (e *Evaluator) evalRetrieve(n *ast.Retrieve) (fptypes.Value, error) {
 		if err != nil {
 			return nil, fmt.Errorf("retrieve [%s] date range eval: %w", resourceType, err)
 		}
-		dateRange = widenForPrecision(val, n.DatePrecision)
+		// Only an interval is a range: a list on the right of `during` is a
+		// membership question.
+		if _, isInterval := val.(cqltypes.Interval); isInterval {
+			dateRange = widenForPrecision(val, n.DatePrecision)
+		}
 	}
 	// `[Condition: "Diabetes"]` says which codes to filter by but not which
 	// element carries them. That is the model's primary code path, and it was
@@ -6373,7 +6465,12 @@ func (e *Evaluator) evalMembership(n *ast.MembershipExpression) (fptypes.Value, 
 	// The same conversion the timing operators need: `encounter.period in MP`
 	// is the more common spelling of `during`, and was failing where `during`
 	// worked.
-	if left, err = e.coerceToSystem(left); err != nil {
+	if n.Operator == "in" {
+		left, err = e.coerceToSystem(left)
+	} else {
+		left, err = e.coerceContainer(n.Left, left)
+	}
+	if err != nil {
 		return nil, err
 	}
 	if n.Operator == "in" {
@@ -6408,9 +6505,21 @@ func (e *Evaluator) evalMembership(n *ast.MembershipExpression) (fptypes.Value, 
 	// A list is a membership question, not a conversion one — only convert the
 	// operand that is not the collection being searched.
 	if _, isList := right.(cqltypes.List); !isList {
-		if right, err = e.coerceToSystem(right); err != nil {
+		if n.Operator == "in" {
+			right, err = e.coerceContainer(n.Right, right)
+		} else {
+			right, err = e.coerceToSystem(right)
+		}
+		if err != nil {
 			return nil, err
 		}
+	}
+	container, element, expr := right, left, n.Right
+	if n.Operator != "in" {
+		container, element, expr = left, right, n.Left
+	}
+	if e.notAContainerOf(expr, container, element, n.Precision) {
+		return nil, nil
 	}
 	// `x in day of I` is the membership spelling of `x during day of I`, and the
 	// precision has to reach the comparison for either of them to answer.
@@ -6624,26 +6733,23 @@ var timingUnits = map[string]string{
 }
 
 // timingOffsetPoint picks the point of an operand that a phrase with an offset
-// compares from.
-//
-// `starts` and `ends` name a boundary outright. Without one the operand is read
-// as a whole, which for an interval means the end that faces the other operand:
-// `A before B` is A's end against B's start.
-func timingOffsetPoint(v fptypes.Value, boundary string, facingEnd bool) (fptypes.Value, error) {
+// compares from: a point is itself, and an interval is read at the end that
+// faces the other operand, `A before B` being A's end against B's start. A
+// boundary word makes the operand a point before it gets here. A step past the
+// calendar is no point, and nil.
+func timingOffsetPoint(v fptypes.Value, facingEnd bool) (fptypes.Value, error) {
 	iv, isInterval := v.(cqltypes.Interval)
 	if !isInterval {
 		return v, nil
 	}
-	switch boundary {
-	case "starts":
-		return iv.Start()
-	case "ends":
-		return iv.End()
-	}
+	point, err := iv.Start()
 	if facingEnd {
-		return iv.End()
+		point, err = iv.End()
 	}
-	return iv.Start()
+	if errors.Is(err, cqltypes.ErrPastRange) {
+		return nil, nil
+	}
+	return point, err
 }
 
 // unitFitsPrecision reports whether a duration unit is coarse enough to be
@@ -6830,22 +6936,15 @@ func (e *Evaluator) evalWithinTiming(left, right fptypes.Value, op ast.TimingOp)
 		return nil, true, nil
 	}
 
-	// The range is measured from the end the phrase names, or from both ends of an
-	// interval that names none — `A within 3 days of B` asks whether A falls
-	// between three days before B starts and three days after it ends, while
-	// `of start B` measures three days either side of one point.
-	fromEnd, toEnd := "", ""
-	switch op.RightBoundary {
-	case "start":
-		fromEnd, toEnd = "starts", "starts"
-	case "end":
-		fromEnd, toEnd = "ends", "ends"
-	}
-	low, err := timingOffsetPoint(right, fromEnd, false)
+	// The range is measured from both ends of an interval — `A within 3 days of B`
+	// asks whether A falls between three days before B starts and three days
+	// after it ends — and `of start B`, which makes B a point, three days either
+	// side of it.
+	low, err := timingOffsetPoint(right, false)
 	if err != nil {
 		return nil, true, err
 	}
-	high, err := timingOffsetPoint(right, toEnd, true)
+	high, err := timingOffsetPoint(right, true)
 	if err != nil {
 		return nil, true, err
 	}
@@ -6863,17 +6962,9 @@ func (e *Evaluator) evalWithinTiming(left, right fptypes.Value, op ast.TimingOp)
 	closed := !op.Properly
 	window := cqltypes.NewInterval(from, to, closed, closed)
 
-	// An interval on the left is asked as a whole; a point, or the boundary the
-	// phrase names, is asked as a point.
-	//
-	// `occurs` is the default said aloud and names no end, so it belongs with the
-	// bare spelling rather than with `starts` and `ends`. Reading it as a boundary
-	// word took the interval's start instead of the interval, and the two
-	// spellings of one phrase disagreed:
-	//
-	//	Interval[@2019-06-01, @2019-12-01] within 2 months of @2019-07-01         false
-	//	Interval[@2019-06-01, @2019-12-01] occurs within 2 months of @2019-07-01  true
-	if iv, isInterval := left.(cqltypes.Interval); isInterval && (op.Boundary == "" || op.Boundary == "occurs") {
+	// An interval on the left is asked as a whole, and a point, such as the start
+	// or the end a boundary word names, as a point.
+	if iv, isInterval := left.(cqltypes.Interval); isInterval {
 		res, ierr := window.Includes(iv)
 		if ierr != nil {
 			if cqltypes.UndecidableComparison(ierr) {
@@ -6883,14 +6974,7 @@ func (e *Evaluator) evalWithinTiming(left, right fptypes.Value, op ast.TimingOp)
 		}
 		return fptypes.NewBoolean(res), true, nil
 	}
-	point, err := timingOffsetPoint(left, op.Boundary, false)
-	if err != nil {
-		return nil, true, err
-	}
-	if point == nil {
-		return nil, true, nil
-	}
-	res, cerr := window.Contains(point)
+	res, cerr := window.Contains(left)
 	if cerr != nil {
 		if cqltypes.UndecidableComparison(cerr) {
 			return nil, true, nil
@@ -6918,11 +7002,11 @@ func (e *Evaluator) evalOffsetTiming(left, right fptypes.Value, op ast.TimingOp)
 
 	// For `before`, the left point faces forward to the right operand's start;
 	// for `after` it is the other way round.
-	leftPoint, err := timingOffsetPoint(left, op.Boundary, op.Before)
+	leftPoint, err := timingOffsetPoint(left, op.Before)
 	if err != nil {
 		return nil, true, err
 	}
-	rightPoint, err := timingOffsetPoint(right, "", !op.Before)
+	rightPoint, err := timingOffsetPoint(right, !op.Before)
 	if err != nil {
 		return nil, true, err
 	}
@@ -7119,58 +7203,50 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 	leftIv, leftOk := asRange(left)
 	rightIv, rightOk := asRange(right)
 
+	if orders(n.Operator) {
+		// `before` reads the end of the left interval and the start of the
+		// right one, and `after` the other way round.
+		if leftOk && e.stepsPastInteger(n.Left, leftIv, !n.Operator.After) ||
+			rightOk && e.stepsPastInteger(n.Right, rightIv, n.Operator.After) {
+			return nil, nil
+		}
+	}
+
 	// Handle Interval vs scalar DateTime for timing operations
 	if leftOk && !rightOk && isTemporalType(right) {
-		// Which end of the interval the phrase reads. `A before X` is decided by
-		// the end facing X, but `A starts before X` names the other one outright —
-		// and the boundary word was being dropped, so `Interval[Jan 5, Jan 20]
-		// starts before Jan 10` compared January 20th and answered false.
-		// Through Start/End, the way the offset path reads them: an open boundary
-		// excludes its own value, so `end of Interval[…, @2020-01-01)` is the
-		// instant before it and not the boundary as written. Reading Low/High raw
-		// made the same phrase answer differently with and without an offset. A
-		// closed null bound is the extreme it stands for (see startOf):
-		// `Interval[null, X] starts before @2020-01-01` is true, as both reference
-		// engines answer, where an unknown start made it null.
+		// The end of the interval that faces the point, by End and Start: an open
+		// bound excludes its own value, so `end of Interval[…, @2020-01-01)` is
+		// the instant before it. A closed null bound is the extreme it stands for
+		// (see startOf): `Interval[null, X] before @2020-01-01` is decided, as
+		// both reference engines answer.
 		point, perr := endOf(leftIv)
 		if n.Operator.After {
 			point, perr = startOf(leftIv)
 		}
-		switch n.Operator.Boundary {
-		case "starts":
-			point, perr = startOf(leftIv)
-		case "ends":
-			point, perr = endOf(leftIv)
+		if errors.Is(perr, cqltypes.ErrPastRange) {
+			return nil, nil
 		}
 		if perr != nil {
 			return nil, perr
 		}
-		switch n.Operator.Kind {
-		case ast.TimingBeforeOrAfter:
+		if orders(n.Operator) {
 			return e.evalTemporalComparison(point, right, n.Operator)
-		case ast.TimingSameAs:
-			if n.Operator.Before || n.Operator.After {
-				return e.evalTemporalComparison(point, right, n.Operator)
-			}
 		}
 	}
-	if !leftOk && rightOk && isTemporalType(left) {
-		switch n.Operator.Kind {
-		case ast.TimingBeforeOrAfter:
-			if n.Operator.Before {
-				// scalar before Interval: scalar before interval.Low
-				return e.evalTemporalComparison(left, rightIv.Low, n.Operator)
-			}
-			// scalar after Interval: scalar after interval.High
-			return e.evalTemporalComparison(left, rightIv.High, n.Operator)
-		case ast.TimingSameAs:
-			if n.Operator.Before {
-				return e.evalTemporalComparison(left, rightIv.Low, n.Operator)
-			}
-			if n.Operator.After {
-				return e.evalTemporalComparison(left, rightIv.High, n.Operator)
-			}
+	if !leftOk && rightOk && isTemporalType(left) && orders(n.Operator) {
+		// The point is compared with the start or the end of the interval (CQL
+		// 1.5.3, Appendix B, Before and After).
+		point, perr := startOf(rightIv)
+		if n.Operator.After {
+			point, perr = endOf(rightIv)
 		}
+		if errors.Is(perr, cqltypes.ErrPastRange) {
+			return nil, nil
+		}
+		if perr != nil {
+			return nil, perr
+		}
+		return e.evalTemporalComparison(left, point, n.Operator)
 	}
 
 	// Handle "interval properly includes point" and "point properly included in interval"
@@ -7189,7 +7265,7 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 	// point would be read as an interval, against the start and end of the other
 	// — the successor of an open bound — and `includes hour of` would answer
 	// otherwise than `in hour of` (plan 025, code review round 1, finding 1).
-	if n.Operator.Precision != "" && !n.Operator.Properly && n.Operator.Boundary == "" {
+	if n.Operator.Precision != "" && !n.Operator.Properly {
 		if leftOk && !rightOk && n.Operator.Kind == ast.TimingIncludes {
 			if res, handled := membershipAtPrecision(e.evaluationFrame(), leftIv, right, n.Operator.Precision); handled {
 				return res, nil
@@ -7200,6 +7276,12 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 				return res, nil
 			}
 		}
+	}
+
+	// Two numeric points are ordered as the intervals [x, x] (plan 037, decision
+	// D3): a word of the phrase leaves a point where the interval was.
+	if !leftOk && !rightOk && orders(n.Operator) && n.Operator.Precision == "" && n.Operator.Offset == "" && isAmount(left) && isAmount(right) {
+		leftIv, leftOk = cqltypes.NewInterval(left, left, true, true), true
 	}
 
 	// Handle scalar vs interval for non-temporal types (e.g., 9 before Interval[11, 20])
@@ -7216,43 +7298,6 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 	if !leftOk || !rightOk {
 		return nil, nil
 	}
-	// A boundary word names which end of the left interval the phrase reads, and
-	// it applies here too: `A starts before B` is A's start against B, not the end
-	// that happens to face it. Comparing whole intervals ignored the word, so the
-	// interval-against-interval spelling disagreed with the scalar one.
-	//
-	// A closed null bound is the minimum or maximum of the point type here, as
-	// for the phrases at a precision (see startOf): `A starts before
-	// Interval[null, X]` is false, as both reference engines answer, where
-	// reading the bound as unknown made it null. The phrases without a word or a
-	// precision still go through funcs, which reads it as unknown.
-	if b := n.Operator.Boundary; b == "starts" || b == "ends" {
-		point, perr := startOf(leftIv)
-		if b == "ends" {
-			point, perr = endOf(leftIv)
-		}
-		if perr != nil {
-			return nil, perr
-		}
-		// The right operand answers with the end that faces the comparison, the
-		// way it does without a boundary word.
-		against, aerr := startOf(rightIv)
-		if n.Operator.After {
-			against, aerr = endOf(rightIv)
-		}
-		if aerr != nil {
-			return nil, aerr
-		}
-		switch n.Operator.Kind {
-		case ast.TimingBeforeOrAfter:
-			return e.evalTemporalComparison(point, against, n.Operator)
-		case ast.TimingSameAs:
-			if n.Operator.Before || n.Operator.After {
-				return e.evalTemporalComparison(point, against, n.Operator)
-			}
-		}
-	}
-
 	if res, handled, err := e.intervalPhraseAtPrecision(leftIv, rightIv, n.Operator); handled {
 		return res, err
 	}
@@ -7285,39 +7330,6 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 		}
 		return fptypes.NewBoolean(result), nil
 	case ast.TimingIncludedIn, ast.TimingDuring:
-		// `A starts during B` asks about one point of A, not all of it.
-		if b := n.Operator.Boundary; b == "starts" || b == "ends" {
-			point, perr := startOf(leftIv)
-			if b == "ends" {
-				point, perr = endOf(leftIv)
-			}
-			if perr != nil {
-				return nil, perr
-			}
-			// An open null end of the left interval is a point not known, not a
-			// null that is in nothing.
-			if point == nil && (b == "starts" && unknownLow(leftIv) || b == "ends" && unknownHigh(leftIv)) {
-				return nil, nil
-			}
-			// `starts properly during` asks the point to be properly in the
-			// right interval.
-			if n.Operator.Properly && point != nil {
-				return evalIntervalProperlyContainsPoint(e.evaluationFrame(), rightIv, point, n.Operator.Precision)
-			}
-			if n.Operator.Precision != "" {
-				if res, handled := membershipAtPrecision(e.evaluationFrame(), rightIv, point, n.Operator.Precision); handled {
-					return res, nil
-				}
-			}
-			ok, cerr := rightIv.Contains(point)
-			if cerr != nil {
-				if cqltypes.UndecidableComparison(cerr) {
-					return nil, nil
-				}
-				return nil, cerr
-			}
-			return fptypes.NewBoolean(ok), nil
-		}
 		if n.Operator.Precision != "" {
 			return intervalIncludesAtPrecision(e.evaluationFrame(), rightIv, leftIv, n.Operator.Precision, n.Operator.Properly)
 		}
@@ -7362,6 +7374,13 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 	default:
 		return nil, nil
 	}
+}
+
+// orders reports whether a phrase puts one operand on a side of the other:
+// `before`, `after`, `same or before` and `same or after`, the on or before and
+// on or after of a phrase being the last two.
+func orders(op ast.TimingOp) bool {
+	return op.Kind == ast.TimingBeforeOrAfter || op.Kind == ast.TimingSameAs && (op.Before || op.After)
 }
 
 // listContainsValue checks if a collection contains a value (including nil/null).

@@ -138,7 +138,7 @@ mutations = [
     ("a closed null bound is unknown, not the extreme of the type",
      (FI, "\treturn cqltypes.ExtremeLike(other, maximum)\n}", "\t_ = cqltypes.ExtremeLike(other, maximum)\n\treturn nil\n}"), MEETS, "want"),
     ("an open null bound is the extreme of the type, not unknown",
-     (FI, "\t\tif closed {\n", "\t\tif closed || !closed {\n"), MEETS, "want"),
+     (FI, "if closed {\n\t\t\treturn closedNullPoint", "if closed || !closed {\n\t\t\treturn closedNullPoint"), MEETS, "want"),
     ("the step past the limit of the type is an error, not null",
      (FI, "if errors.Is(err, cqltypes.ErrPastRange) {", "if errors.Is(err, errors.ErrUnsupported) {"), MEETS, "want"),
     ("the or of meets is an and",
