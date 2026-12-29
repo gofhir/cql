@@ -7249,9 +7249,7 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 		return e.evalTemporalComparison(left, point, n.Operator)
 	}
 
-	// Handle "interval properly includes point" and "point properly included in interval"
-	// CQL: properly contains/includes a point means the point is strictly interior
-	// (not equal to either boundary).
+	// "interval properly includes point" and "point properly included in interval".
 	if leftOk && !rightOk && n.Operator.Kind == ast.TimingIncludes && n.Operator.Properly {
 		return evalIntervalProperlyContainsPoint(e.evaluationFrame(), leftIv, right, n.Operator.Precision)
 	}
@@ -7597,51 +7595,118 @@ func pointInIntervalAtPrecision(frame *time.Location, iv cqltypes.Interval, poin
 	return ThreeValuedAnd(low, high), nil
 }
 
-// evalIntervalProperlyContainsPoint checks if an interval properly contains a point.
-// CQL: point must be contained AND not equal to either boundary.
-// When a precision is specified, comparisons are truncated to that precision.
+// evalIntervalProperlyContainsPoint answers `properly includes` of a point: the
+// interval contains it, and is not the unit interval of that point (CQL 1.5.3,
+// Appendix B, Properly Includes), the two joined by the three-valued and. A
+// precision is read by both, where the point type has it.
 func evalIntervalProperlyContainsPoint(frame *time.Location, iv cqltypes.Interval, point fptypes.Value, precision string) (fptypes.Value, error) {
 	if point == nil {
 		return nil, nil
 	}
-	// A named precision is the precision the question is asked at, not a second
-	// chance for when the comparison at full precision cannot be made. As a
-	// retry it never ran for two fully specified DateTimes, so
-	// `Interval[@2020-01-01T10:00Z, …] properly includes day of
-	// @2020-01-01T12:00Z` was true — the instants are apart — where the Java
-	// engine answers false: at the day the point is the start.
-	if res, handled, err := properlyContainsPointAtPrecision(frame, iv, point, precision); handled {
-		return res, err
+	if precisionIndex(precision) < 0 || !samePointKind(iv, cqltypes.NewInterval(point, point, true, true), precision) {
+		precision = ""
 	}
-	contained, err := iv.Contains(point)
-	if err != nil {
-		// It is the ordinary answer for a comparison that could not be made.
-		// Asking the narrow question here was wrong: it guards a retry, and
-		// with no precision named there is no retry to guard, so
-		// `Interval[1 'cm', 2 'cm'] properly includes 1 's'` raised an error while
-		// the same phrase over two intervals, and `contains` over the same point,
-		// both answered null.
-		if cqltypes.UndecidableComparison(err) {
-			return nil, nil
+	// Containment is what `contains` answers, so that the two phrases cannot
+	// contradict each other.
+	var contained fptypes.Value
+	if precision != "" {
+		contained, _ = membershipAtPrecision(frame, iv, point, precision)
+	} else {
+		in, err := iv.Contains(point)
+		if err != nil && !cqltypes.UndecidableComparison(err) {
+			return nil, err
 		}
+		if err == nil {
+			contained = fptypes.NewBoolean(in)
+		}
+	}
+	larger, err := holdsMoreThanOnePoint(frame, iv, point, precision)
+	if err != nil {
 		return nil, err
 	}
-	if !contained {
-		return fptypes.NewBoolean(false), nil
+	return ThreeValuedAnd(contained, larger), nil
+}
+
+// holdsMoreThanOnePoint reports whether an interval starts before it ends, so
+// that it is not the unit interval of a point it contains. An uncertain bound is
+// asked one value at a time, and the answer is null where they do not agree.
+// point gives the type the bounds are read in.
+func holdsMoreThanOnePoint(frame *time.Location, iv cqltypes.Interval, point fptypes.Value, precision string) (fptypes.Value, error) {
+	var answers []fptypes.Value
+	for _, low := range possibleValues(iv.Low) {
+		for _, high := range possibleValues(iv.High) {
+			one := cqltypes.NewInterval(low, high, iv.LowClosed, iv.HighClosed)
+			answer, err := startsBeforeItsEnd(frame, one, possibleValues(point)[0], precision)
+			if err != nil {
+				return nil, err
+			}
+			answers = append(answers, answer)
+		}
 	}
-	// Check that point is NOT equal to the low or high boundary
-	if iv.Low != nil && iv.LowClosed && point.Equal(iv.Low) {
-		return fptypes.NewBoolean(false), nil
+	for _, answer := range answers[1:] {
+		if answer == nil || answers[0] == nil || isTrue(answer) != isTrue(answers[0]) {
+			return nil, nil
+		}
 	}
-	if iv.High != nil && iv.HighClosed && point.Equal(iv.High) {
-		return fptypes.NewBoolean(false), nil
+	return answers[0], nil
+}
+
+// possibleValues are the two ends of an uncertainty, and any other value itself.
+func possibleValues(v fptypes.Value) []fptypes.Value {
+	if u, ok := v.(cqltypes.Uncertainty); ok {
+		return []fptypes.Value{u.Low, u.High}
 	}
-	// Properly on the side of an unknown bound: the point is strictly before an
-	// unknown end, or after an unknown start, which is never known.
-	if unknownLow(iv) || unknownHigh(iv) {
+	return []fptypes.Value{v}
+}
+
+// startsBeforeItsEnd is holdsMoreThanOnePoint for bounds that are known or null.
+func startsBeforeItsEnd(frame *time.Location, iv cqltypes.Interval, point fptypes.Value, precision string) (fptypes.Value, error) {
+	unknown := unknownLow(iv) || unknownHigh(iv)
+	// The step of an open bound depends on the type, so it is taken after the
+	// bounds are in the type of the point: Interval(0, 2) holds 0.5 and 1.
+	iv = funcs.PromotedWithPoint(iv, point)
+	// A null is read at the end of the type, of the other bound before the point:
+	// a closed one is that value, and an open one can give no more points than it.
+	low, high := iv.Low, iv.High
+	if low == nil {
+		sample := high
+		if sample == nil {
+			sample = point
+		}
+		iv.Low, iv.LowClosed = extremeLike(sample, false), true
+	}
+	if high == nil {
+		sample := low
+		if sample == nil {
+			sample = point
+		}
+		iv.High, iv.HighClosed = extremeLike(sample, true), true
+	}
+	// A numeric null has no end of its type here (backlog 1c65).
+	if iv.Low == nil || iv.High == nil {
+		if unknown {
+			return nil, nil
+		}
+		return fptypes.NewBoolean(true), nil
+	}
+	start, end := effectiveStart(iv), effectiveEnd(iv)
+	if start == nil || end == nil {
 		return nil, nil
 	}
-	return fptypes.NewBoolean(true), nil
+	var larger fptypes.Value
+	if precision != "" {
+		var err error
+		if larger, err = temporalBefore(frame, start, end, precision); err != nil {
+			return nil, err
+		}
+	} else if cmp, err := cqltypes.CompareTemporal(start, end); err == nil {
+		// The comparison `<` makes. Two bounds it cannot order leave it unknown.
+		larger = fptypes.NewBoolean(cmp < 0)
+	}
+	if unknown && !isFalse(larger) {
+		return nil, nil
+	}
+	return larger, nil
 }
 
 // listContainsValueTriState checks membership with tri-state logic:
@@ -8108,10 +8173,9 @@ func readingFrameOf(a, b fptypes.Value, precision string, frame *time.Location) 
 		return time.UTC
 	case unplaced(a) || unplaced(b):
 		// A DateTime with no offset at all, which only a caller can pass, could
-		// be at any offset (eval/timing_offset.go). The comparisons, `in`,
-		// `includes` and `during` resolve it over that window before reading
-		// components (temporalCompareSet); `properly includes` with a precision
-		// does not, and keeps reading it as it did before plan 024 (backlog 1c52).
+		// be at any offset (eval/timing_offset.go). The comparisons and the
+		// timing phrases resolve it over that window before reading components
+		// (temporalCompareSet); a reader that does not reads it as before plan 024.
 		return time.UTC
 	case differentOffsets(a, b, frame):
 		return frame

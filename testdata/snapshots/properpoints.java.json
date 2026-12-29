@@ -1,0 +1,2110 @@
+{
+  "library" : "corpus properpoints.cql",
+  "sourceSha256" : "8ac241326248e666648b1766ebf3f35aec5b00fc51d1c9585b84dbb7f2942076",
+  "engine" : "5.8.0",
+  "evaluationDateTime" : "2026-01-01T00:00:00-03:00",
+  "results" : {
+    "D1" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D2" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D3" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D4" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D5" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D6" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D7" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D8" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D9" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D10" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D11" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D12" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D13" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D14" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D15" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D16" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D17" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D18" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D19" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D20" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D21" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D22" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D23" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D24" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D25" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D26" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D27" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D28" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D29" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D30" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D31" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D32" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D33" : null,
+    "D34" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D35" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D36" : null,
+    "D37" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D38" : null,
+    "D39" : null,
+    "D40" : null,
+    "D41" : null,
+    "D42" : null,
+    "D43" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D44" : null,
+    "D45" : null,
+    "D46" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D47" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D48" : null,
+    "D49" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D50" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D51" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D52" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D53" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D54" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D55" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D56" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D57" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D58" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D59" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D60" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D61" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D62" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D63" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D64" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D65" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D66" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D67" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D68" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D69" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D70" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D71" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D72" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D73" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D74" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D75" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D76" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D77" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D78" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D79" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D80" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D81" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D82" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D83" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D84" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D85" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D86" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D87" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D88" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D89" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D90" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D91" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D92" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D93" : null,
+    "D94" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D95" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D96" : null,
+    "D97" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D98" : null,
+    "D99" : null,
+    "D100" : null,
+    "D101" : null,
+    "D102" : null,
+    "D103" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D104" : null,
+    "D105" : null,
+    "D106" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D107" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D108" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D109" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D110" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D111" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D112" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D113" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D114" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D115" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D116" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D117" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D118" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D119" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D120" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D121" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D122" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D123" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D124" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D125" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D126" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D127" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D128" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D129" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D130" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D131" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D132" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D133" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D134" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D135" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D136" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D137" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D138" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D139" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D140" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D141" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D142" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D143" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D144" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D145" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D146" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D147" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D148" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D149" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D150" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D151" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D152" : null,
+    "D153" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D154" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D155" : null,
+    "D156" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D157" : null,
+    "D158" : null,
+    "D159" : null,
+    "D160" : null,
+    "D161" : null,
+    "D162" : null,
+    "D163" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D164" : null,
+    "D165" : null,
+    "D166" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D167" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D168" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D169" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D170" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D171" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D172" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D173" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D174" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D175" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D176" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D177" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D178" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D179" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D180" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D181" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D182" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D183" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D184" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D185" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D186" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D187" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D188" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D189" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D190" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D191" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D192" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D193" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D194" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D195" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D196" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D197" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D198" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D199" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D200" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D201" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D202" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D203" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D204" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D205" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D206" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D207" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D208" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D209" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D210" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D211" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D212" : null,
+    "D213" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D214" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D215" : null,
+    "D216" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D217" : null,
+    "D218" : null,
+    "D219" : null,
+    "D220" : null,
+    "D221" : null,
+    "D222" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D223" : null,
+    "D224" : null,
+    "D225" : null,
+    "D226" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D227" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D228" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D229" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D230" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D231" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D232" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D233" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D234" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D235" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D236" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D237" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D238" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D239" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D240" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D241" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D242" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D243" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D244" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D245" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D246" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D247" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D248" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D249" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D250" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D251" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D252" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D253" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D254" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D255" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D256" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D257" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D258" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D259" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D260" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D261" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D262" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D263" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D264" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D265" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D266" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D267" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D268" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D269" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D270" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D271" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D272" : null,
+    "D273" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D274" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D275" : null,
+    "D276" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D277" : null,
+    "D278" : null,
+    "D279" : null,
+    "D280" : null,
+    "D281" : null,
+    "D282" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D283" : null,
+    "D284" : null,
+    "D285" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D286" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D287" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D288" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D289" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D290" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D291" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D292" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D293" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D294" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D295" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D296" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D297" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D298" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D299" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D300" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D301" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D302" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D303" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D304" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D305" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D306" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D307" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D308" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D309" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D310" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D311" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D312" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D313" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D314" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D315" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D316" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D317" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D318" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D319" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D320" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D321" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D322" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D323" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D324" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D325" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D326" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D327" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D328" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D329" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D330" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D331" : null,
+    "D332" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D333" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D334" : null,
+    "D335" : null,
+    "D336" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D337" : null,
+    "D338" : null,
+    "D339" : null,
+    "D340" : null,
+    "D341" : null,
+    "D342" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D343" : null,
+    "D344" : null,
+    "D345" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D346" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D347" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D348" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D349" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D350" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D351" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D352" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D353" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D354" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D355" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D356" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D357" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D358" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D359" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D360" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D361" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D362" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D363" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D364" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D365" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D366" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D367" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D368" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D369" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D370" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D371" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D372" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D373" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D374" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D375" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D376" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D377" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D378" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D379" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D380" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D381" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D382" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D383" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D384" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D385" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D386" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D387" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D388" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D389" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D390" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D391" : null,
+    "D392" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D393" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D394" : null,
+    "D395" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D396" : null,
+    "D397" : null,
+    "D398" : null,
+    "D399" : null,
+    "D400" : null,
+    "D401" : null,
+    "D402" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D403" : null,
+    "D404" : null,
+    "D405" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D406" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D407" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D408" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D409" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D410" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D411" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D412" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D413" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D414" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D415" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D416" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D417" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D418" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D419" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D420" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D421" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D422" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D423" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D424" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D425" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D426" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D427" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D428" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D429" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D430" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D431" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D432" : null,
+    "D433" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D434" : null,
+    "D435" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D436" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D437" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D438" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D439" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D440" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D441" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D442" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D443" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D444" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D445" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D446" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D447" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D448" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D449" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D450" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D451" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D452" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D453" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D454" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D455" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D456" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D457" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D458" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D459" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D460" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D461" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D462" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D463" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D464" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D465" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D466" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D467" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D468" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D469" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D470" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D471" : null,
+    "D472" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D473" : null,
+    "D474" : null,
+    "D475" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D476" : null,
+    "D477" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D478" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D479" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D480" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D481" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D482" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D483" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D484" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D485" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D486" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D487" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D488" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D489" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D490" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D491" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D492" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D493" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D494" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D495" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D496" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D497" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D498" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D499" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D500" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D501" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D502" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D503" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D504" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D505" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D506" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D507" : {
+      "error" : "InvalidInterval",
+      "message" : "Invalid Interval - the ending boundary (2.0) must be greater than or equal to the starting boundary (2)."
+    },
+    "D508" : {
+      "error" : "InvalidInterval",
+      "message" : "Invalid Interval - the ending boundary (2.0) must be greater than or equal to the starting boundary (2)."
+    },
+    "D509" : {
+      "error" : "InvalidInterval",
+      "message" : "Invalid Interval - the ending boundary (2.0) must be greater than or equal to the starting boundary (2)."
+    },
+    "D510" : null,
+    "D511" : null,
+    "D512" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D513" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D514" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D515" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D516" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D517" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D518" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D519" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D520" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D521" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D522" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D523" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D524" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D525" : null,
+    "D526" : null,
+    "D527" : null,
+    "D528" : null,
+    "D529" : null,
+    "D530" : null,
+    "D531" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D532" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D533" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D534" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D535" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D536" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D537" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D538" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D539" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D540" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D541" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D542" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D543" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D544" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D545" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D546" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D547" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D548" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D549" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D550" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D551" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D552" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D553" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D554" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D555" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D556" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D557" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D558" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D559" : null,
+    "D560" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D561" : null,
+    "D562" : null,
+    "D563" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D564" : null,
+    "D565" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D566" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D567" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D568" : null,
+    "D569" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D570" : null,
+    "D571" : null,
+    "D572" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D573" : null,
+    "D574" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D575" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D576" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D577" : null,
+    "D578" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D579" : null,
+    "D580" : null,
+    "D581" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D582" : null,
+    "D583" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D584" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D585" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D586" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D587" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D588" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D589" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D590" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D591" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D592" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D593" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D594" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D595" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D596" : {
+      "type" : "Boolean",
+      "value" : true
+    }
+  }
+}

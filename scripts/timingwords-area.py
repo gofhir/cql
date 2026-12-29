@@ -158,9 +158,9 @@ def same_point(kind, p, rng, precision):
 
 def contains(iv, p, precision=None, properly=False, strict=False):
     """In and Contains of a point. ProperIn holds where the interval contains the
-    point and is not the unit interval of it (Appendix B, Properly Includes).
-    With strict, the reading of backlog 1c52: strictly after the starting point
-    and before the ending one."""
+    point and is not the unit interval of it (Appendix B, Properly Includes;
+    plan 038). With strict, the reading of the Java engine, which the verdicts
+    report: strictly after the starting point and before the ending one."""
     kind = iv[0]
     low, high = known_range(iv, False), known_range(iv, True)
     after = (lambda c: c > 0) if properly and strict else (lambda c: c >= 0)
@@ -208,7 +208,7 @@ def shift(p, days):
 
 def oracle(row, d2=False, strict=False):
     """The answer of the text: True, False or None. With d2, the answer with the
-    reading of backlog 1c65; with strict, the one of backlog 1c52."""
+    reading of backlog 1c65; with strict, the one of the Java engine."""
     lead, rel, trail, a, b, precision, properly, n = row
     a, b = point_of(a, lead, d2), point_of(b, trail, d2)
     kind = a.kind
@@ -554,7 +554,6 @@ def definitions():
 # The rows where the engine does not give the oracle's answer are explained by a
 # backlog entry, each by what the row is: any other one is a disagreement.
 REASONS = {
-    "1c52": "`properly` with a point asks it to differ from a bound of the interval, where Appendix B, Properly Includes, leaves out only the unit interval of that point (cqframework/cql-tests issue 152)",
     "1c65": "a closed null bound of a numeric interval is the extreme of the type, which needs the static type of the point, not read at run time (decision D2 of plan 037)",
     "1c87": "a phrase with a quantity does not add `and B is not null`, and answers null where B is null",
     "not in the backlog": "`within` of an interval with an open null bound answers null without asking whether the known bound already decides, as it did before plan 037",
@@ -562,6 +561,10 @@ REASONS = {
 
 
 UNPLACED = "not in the backlog"
+NO_START = "1c99"
+REASONS[NO_START] = ("`contains` at a precision compares a point with an open bound as written (plan 025), and answers "
+                     "false where the bound has no successor and the interval no starting point; `properly includes` "
+                     "answers what `contains` does (plan 038)")
 
 
 def known_defect(parts, want, got):
@@ -571,8 +574,11 @@ def known_defect(parts, want, got):
     lead, rel, trail, a, b, precision, properly, n = parts
     if got == oracle(parts, d2=True):
         return "1c65"
-    if properly and got in (oracle(parts, strict=True), oracle(parts, d2=True, strict=True)):
-        return "1c52"
+    iv = b if rel == "during" else a  # the container of a point
+    if properly and precision and want is None and got is False and iv.what == "interval":
+        _, lo, _, lc, _ = iv.value
+        if lo is not None and not lc and start(iv.value) is None:
+            return NO_START
     if got is not None:
         return None
     bounded = rel == "within" or rel.startswith("less ")

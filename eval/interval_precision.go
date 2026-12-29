@@ -70,23 +70,6 @@ func samePointKind(a, b cqltypes.Interval, precision string) bool {
 	return ka != "Time" || !coarserThanHour(precision)
 }
 
-// properlyContainsPointAtPrecision answers `properly includes <precision> of`
-// a point, and reports whether it applies: the point strictly after the
-// interval's start and strictly before its end, both at that precision, as the
-// Java engine answers. A point on the start day is not properly inside at the
-// day, though the instants are apart.
-func properlyContainsPointAtPrecision(frame *time.Location, iv cqltypes.Interval, v fptypes.Value, precision string) (fptypes.Value, bool, error) {
-	at := cqltypes.NewInterval(v, v, true, true)
-	if precisionIndex(precision) < 0 || !samePointKind(iv, at, precision) {
-		return nil, false, nil
-	}
-	pts, err := endpointsOf(frame, iv, at, precision)
-	if err != nil {
-		return nil, true, err
-	}
-	return ThreeValuedAnd(pts.cmp(temporalAfter, pts.startB, pts.startA), pts.cmp(temporalBefore, pts.startB, pts.endA)), true, nil
-}
-
 // startOf and endOf are an interval's first and last points, with a closed
 // null bound read as the minimum or maximum value of the point type, and an
 // open one as an unknown start or end. They serve the phrases with a precision,

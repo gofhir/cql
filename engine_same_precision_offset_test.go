@@ -194,11 +194,13 @@ func TestEveryPhraseWithAPrecisionReadsTheHourInTheEvaluationOffset(t *testing.T
 		// with a quantity offset: each has its own door to the frame.
 		{"Interval[{l:00:20:00}, {l:00:50:00}] same hour as Interval[{r:00:55:00}, {r:00:55:00}]", "true"},
 		{"Interval[{l:00:50:00}, {l:00:50:00}] same hour as Interval[{r:01:10:00}, {r:01:10:00}]", "false"},
-		{"Interval[{l:00:20:00}, {l:02:50:00}] properly includes hour of {r:00:50:00}", "false"},
+		{"Interval[{l:00:20:00}, {l:02:50:00}] properly includes hour of {r:00:50:00}", "true"},
 		{"Interval[{l:00:20:00}, {l:02:50:00}] properly includes hour of {r:01:55:00}", "true"},
+		{"Interval[{l:00:20:00}, {l:02:50:00}] properly includes hour of {r:03:10:00}", "false"},
 		{"Interval[{l:00:10:00}, {l:02:00:00}] starts during hour of Interval[{r:00:50:00}, {r:00:55:00}]", "true"},
 		{"Interval[{l:00:00:00}, {l:00:10:00}] ends during hour of Interval[{r:00:50:00}, {r:00:55:00}]", "true"},
-		{"{l:00:50:00} properly included in hour of Interval[{r:00:20:00}, {r:02:50:00}]", "false"},
+		{"{l:00:50:00} properly included in hour of Interval[{r:00:20:00}, {r:02:50:00}]", "true"},
+		{"{l:03:10:00} properly included in hour of Interval[{r:00:20:00}, {r:02:50:00}]", "false"},
 		{"{l:00:20:00} 1 hour or less before hour of {r:00:55:00}", "false"},
 		{"{l:00:20:00} 1 hour or less on or before hour of {r:00:55:00}", "true"},
 	} {

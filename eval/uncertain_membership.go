@@ -150,8 +150,13 @@ func uncertainContained(x, container fptypes.Value, properly bool) (fptypes.Valu
 		if !pointOrUncertainty(x) {
 			return nil, false, nil
 		}
-		res, err := uncertainWithin(x, c, properly)
-		return res, true, err
+		res, err := uncertainWithin(x, c, false)
+		if err != nil || !properly {
+			return res, true, err
+		}
+		// An uncertainty is a whole number, and reads no frame.
+		larger, err := holdsMoreThanOnePoint(nil, c, x, "")
+		return ThreeValuedAnd(res, larger), true, err
 	case cqltypes.List:
 		if !isUncertainty(x) {
 			return nil, false, nil

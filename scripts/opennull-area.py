@@ -382,21 +382,13 @@ def contains(iv, p, prec=None):
 
 
 def properly_contains(iv, p, prec=None, strict=False):
-    """The reading the plan keeps for a known bound (1c52): a closed bound as written
-    is not properly inside, the first point of an open one is. strict is the other
-    one, after the starting point and before the ending point."""
+    """The interval contains the point and is not the unit interval of it (CQL
+    1.5.3, Appendix B, Properly Includes; plan 038). strict is the reading of the
+    Java engine, which the verdicts report: after the starting point and before
+    the ending point."""
     if strict:
         return and3(before(iv.start(), p, prec), before(p, iv.end(), prec))
-
-    def half(bound, closed, limit, low):
-        x, y = (limit, p) if low else (p, limit)
-        if bound is None and not closed:
-            return before(x, y, prec)
-        if bound is not None and closed:
-            return before(x, y, prec)
-        return at_or_before(x, y, prec)
-
-    return and3(half(iv.lo, iv.lc, iv.start(), True), half(iv.hi, iv.hc, iv.end(), False))
+    return and3(contains(iv, p, prec), before(iv.start(), iv.end(), prec))
 
 
 def includes(a, b, prec=None):
@@ -596,7 +588,6 @@ PINNED = {
 Interval[2147483647, 2147483647] includes Interval[2147483647, null)
 Interval[9223372036854775807L, 9223372036854775807L] includes Interval[9223372036854775807L, null)
 Interval[2147483647, null) includes Interval[2147483647, null)
-Interval[@2020-01-10, null) properly includes @9999-12-31
 """,
     ('1c73', 'Boolean false'): """
 Interval[1, null) = Interval(null, 9]
@@ -764,9 +755,8 @@ def verdict(name, ref, refans, engans, typed, expr):
     if refans.startswith("error"):
         msg = re.sub(r"\s+", " ", refans.replace("\\n", " ").replace("\\t", " "))[:100]
         return ("reference defect", f"reference defect: {who} fails on `{expr}` with \"{msg}\", where the answer is {engans}; {RULE}", engans)
-    if " properly " in f" {expr} " and reference_is(refans, evaluate(expr, strict=True), expr):
-        value = show(evaluate(expr, strict=True))
-        return ("own defect", f"own defect 1c52 (backlog, docs/plans/README.md): `properly` with a point keeps the reading where the first point of an open bound and the extreme of a closed null are properly inside; by the other one, after the starting point and before the ending point (CQL 1.5.3, {SPEC_URL}, ProperIn and Properly Includes), the answer to `{expr}` is {value}, which {who} gives; plan 036 leaves it as it was", value)
+    if " properly " in f" {expr} " and oracle(expr, strict=True) != ("ok", want) and reference_is(refans, evaluate(expr, strict=True), expr):
+        return ("reference defect", f"reference defect: {who} answers {refans[:80]} to `{expr}`, asking the point to differ from a bound, where Appendix B, Properly Includes ({SPEC_URL}), leaves out only the unit interval of that point (cqframework/cql-tests issue 152; cqframework/clinical_quality_language 1854); the answer is {engans}", engans)
     note = f"decided in {ANNEX}, which names this row"
     if oracle(expr, by_start=True) != ("ok", want) and reference_is(refans, oracle(expr, by_start=True)[1], expr):
         return ("deliberate", f"deliberate: at a precision a point is strictly past an open bound as written (plan 025, code review round 1; CQL 1.5.3, Appendix B, In); {who} compares with the starting point and answers {refans[:40]} to `{expr}`; {note}", engans)

@@ -118,7 +118,7 @@ mutations = [
       "outerStart := exactly(effectiveStart(outer), 0)\n\touterEnd := exactly(effectiveEnd(outer), 0)"),
      [BY_HAND, MOVED]),
     ("properly with a point is true past an unknown bound",
-     (EV, "\tif unknownLow(iv) || unknownHigh(iv) {\n\t\treturn nil, nil\n\t}\n", ""),
+     (EV, "\tif unknown && !isFalse(larger) {\n\t\treturn nil, nil\n\t}\n", ""),
      [BY_HAND, MOVED]),
     # eval: the extreme of the type an unknown point reaches, which is a limit and
     # not a date.
