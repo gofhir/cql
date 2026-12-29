@@ -377,3 +377,9 @@ func pickBounds(a, b cqltypes.Interval, union bool) (low, high edge, ok bool, er
 	}
 	return low, high, true, nil
 }
+
+// PromotedWithPoint is iv with its Integer and Long bounds promoted next to v, as
+// promoteIntervals does. A Decimal next to a Quantity stays a Decimal.
+func PromotedWithPoint(iv cqltypes.Interval, v fptypes.Value) cqltypes.Interval {
+	return promoteIntervals(iv, cqltypes.NewInterval(v, v, true, true))[0]
+}

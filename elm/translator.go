@@ -634,14 +634,18 @@ func translateCase(c *ast.CaseExpression) *ExpressionNode {
 }
 
 func translateBetween(b *ast.BetweenExpression) *ExpressionNode {
-	typeName := "IncludedIn"
+	// `properly between` is operand > low and operand < high. ProperIncludedIn of
+	// the closed interval is not that: it holds at its ends.
 	if b.Properly {
-		typeName = "ProperIncludedIn"
+		return &ExpressionNode{Type: "And", Operand: []*ExpressionNode{
+			{Type: "Greater", Operand: []*ExpressionNode{TranslateExpression(b.Operand), TranslateExpression(b.Low)}},
+			{Type: "Less", Operand: []*ExpressionNode{TranslateExpression(b.Operand), TranslateExpression(b.High)}},
+		}}
 	}
 	// Between is desugared to: operand >= low and operand <= high
 	// In ELM, this maps to IncludedIn with an Interval
 	return &ExpressionNode{
-		Type: typeName,
+		Type: "IncludedIn",
 		Operand: []*ExpressionNode{
 			TranslateExpression(b.Operand),
 			{

@@ -192,9 +192,9 @@ func openNullInclusionRows() []openNullRow {
 	return rows
 }
 
-// openNullProperlyPointRows: the half of the known bound does not change (plan
-// 036, scope 3; its two readings are backlog 1c52), and the half of the open
-// null asks whether the point is before an unknown end, which is not known.
+// openNullProperlyPointRows: `properly includes` a point is `contains` and an
+// interval that is not the unit interval of the point (plan 038), and whether an
+// interval with an open null bound is one is not known.
 func openNullProperlyPointRows() []openNullRow {
 	var rows []openNullRow
 	add := func(interval, point, want string) {
@@ -204,16 +204,16 @@ func openNullProperlyPointRows() []openNullRow {
 			openNullRow{point + " properly during " + interval, want})
 	}
 	add("Interval(1, null)", "2", "null")
-	add("Interval[1, null)", "1", "false")
+	add("Interval[1, null)", "1", "null")
 	add("Interval[1, null)", "0", "false")
 	add("Interval[1, null)", "5", "null")
-	add("Interval(null, 5]", "5", "false")
+	add("Interval(null, 5]", "5", "null")
 	add("Interval(null, 5]", "3", "null")
 	add("Interval(null, 5]", "7", "false")
 	add("Interval(null, 5)", "4", "null")
 	add("Interval[@2020-01-10, null)", "@9999-12-31", "null")
-	add("Interval[1, 2]", "1", "false")   // control
-	add("Interval(1, 5]", "2", "true")    // control: unchanged, backlog 1c52
+	add("Interval[1, 2]", "1", "true")    // control
+	add("Interval(1, 5]", "2", "true")    // control: the starting point
 	add("Interval[1, null]", "5", "true") // control: the closed null
 	return rows
 }
@@ -382,16 +382,16 @@ func openNullTransitiveRows() []openNullRow {
 		{"Interval[@2020-01-05, null) ends during day of Interval[@2020-01-01, @2020-01-09]", "null"},
 
 		// properly reaches the point of starts and ends during.
-		{"Interval[5, 6] starts properly during Interval[5, 9]", "false"},
+		{"Interval[5, 6] starts properly during Interval[5, 9]", "true"},
 		{"Interval[5, 6] starts properly during Interval[4, 9]", "true"},
-		{"Interval[5, 9] ends properly during Interval[4, 9]", "false"},
+		{"Interval[5, 9] ends properly during Interval[4, 9]", "true"},
 		{"Interval[5, 8] ends properly during Interval[4, 9]", "true"},
 		{"Interval[5, 6] starts during Interval[5, 9]", "true"},
-		{"Interval[5, 6] starts properly during Interval[5, null)", "false"},
+		{"Interval[5, 6] starts properly during Interval[5, null)", "null"},
 		{"Interval[5, 6] starts properly during Interval[1, null)", "null"},
-		{"Interval[@2020-01-10, @2020-01-10] starts properly during day of Interval[@2020-01-10, null)", "false"},
-		{"Interval[@2020-01-10, @2020-01-10] ends properly during day of Interval(null, @2020-01-10]", "false"},
-		{"Interval[@2020-01-10, @2020-01-10] starts properly during day of Interval[@2020-01-10, @2020-01-20]", "false"},
+		{"Interval[@2020-01-10, @2020-01-10] starts properly during day of Interval[@2020-01-10, null)", "null"},
+		{"Interval[@2020-01-10, @2020-01-10] ends properly during day of Interval(null, @2020-01-10]", "null"},
+		{"Interval[@2020-01-10, @2020-01-10] starts properly during day of Interval[@2020-01-10, @2020-01-20]", "true"},
 		{"Interval[@2020-01-11, @2020-01-11] starts properly during day of Interval[@2020-01-10, null)", "null"},
 
 		// within and between (plan 036, scope 8).

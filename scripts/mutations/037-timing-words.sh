@@ -199,8 +199,9 @@ mutations = [
      (IR, "ok && isIntegerType(t.Point) {\n\t\treturn nil, nil",
       "ok && isIntegerType(t.Point) {\n\t\treturn v, nil"), [(STARTOF, "want")]),
     ("properly asks a point to be strictly after the start",
-     (EV, "// Check that point is NOT equal to the low or high boundary\n",
-      "if s, err := startOf(iv); err == nil && s != nil && point.Equal(s) {\n\t\treturn fptypes.NewBoolean(false), nil\n\t}\n"),
+     (EV, "\treturn ThreeValuedAnd(contained, larger), nil\n",
+      "\tif s, err := startOf(iv); err == nil && s != nil && point.Equal(s) {\n\t\treturn fptypes.NewBoolean(false), nil\n\t}\n"
+      "\treturn ThreeValuedAnd(contained, larger), nil\n"),
      [(PROPER, "want true")]),
     ("an endpoint past the type fails the phrase",
      (IP, "if errors.Is(perr, cqltypes.ErrPastRange) {", "if false && errors.Is(perr, cqltypes.ErrPastRange) {"),

@@ -82,7 +82,7 @@ mutations = [
      run("TestAnIntervalInAnIntervalWithAnUncertainBoundIsNotAPoint"), "= null, read as a point"),
     ("properly includes read as includes",
      (EVAL, "\tcase ast.TimingIncludes:\n\t\treturn uncertainContained(right, left, op.Properly)\n", "\tcase ast.TimingIncludes:\n\t\treturn uncertainContained(right, left, false)\n"), HAND,
-     "properly includes (years between @2012 and @2014) = true, want null"),
+     "Interval[1, 1] properly includes (years between @2012 and @2014) = null, want false"),
     ("properly over a list of one element left unguarded",
      (EVAL, "if properly && len(items.Values) <= 1 {", "if false {"), HAND,
      "{ 1 } properly includes (years between @2012 and @2014) = null, want false"),

@@ -230,16 +230,16 @@ func millisSuiteRows() []millisRow {
 		{expr: "Interval [@2017-09-01T00:00:00, @2017-09-01T00:00:00] included in millisecond of Interval [@2017-09-01T00:00:00.000, @2017-12-30T23:59:59.999]", want: "null", control: true, spec: "DateTimeIncludedInPrecisionNull"},
 		{expr: "Interval [@2017-09-01T00:00:00, @2017-09-01T00:00:00] included in second of Interval [@2017-09-01T00:00:00.000, @2017-12-30T23:59:59.999]", want: "true", control: true, spec: specSecond},
 		{expr: "Interval[@T12:00:00.000, @T21:59:59.999] properly includes second of @T12:00:01", want: "true", control: true, spec: "TimeProperContainsPrecisionTrue"},
-		{expr: "Interval[@T12:00:00.001, @T21:59:59.999] properly includes second of @T12:00:00", want: "false", control: true, spec: "TimeProperContainsPrecisionFalse"},
+		{expr: "Interval[@T12:00:00.001, @T21:59:59.999] properly includes second of @T12:00:00", want: "true", control: true, spec: "Appendix B, Properly Includes, against TimeProperContainsPrecisionFalse; the suite says false (cql-tests issues 152 and 214, plan 038)"},
 		{expr: "Interval[@T12:00:00.001, @T21:59:59.999] properly includes millisecond of @T12:00:00", want: "null", control: true, spec: "TimeProperContainsPrecisionNull"},
 		{expr: "@T12:00:01 properly included in second of Interval[@T12:00:00.000, @T21:59:59.999]", want: "true", control: true, spec: "TimeProperInPrecisionTrue"},
-		{expr: "@T12:00:00 properly included in second of Interval[@T12:00:00.001, @T21:59:59.999]", want: "false", control: true, spec: "TimeProperInPrecisionFalse"},
+		{expr: "@T12:00:00 properly included in second of Interval[@T12:00:00.001, @T21:59:59.999]", want: "true", control: true, spec: "Appendix B, Properly Included In, against TimeProperInPrecisionFalse; the suite says false (cql-tests issues 152 and 214, plan 038)"},
 		{expr: "@T12:00:00 properly included in millisecond of Interval[@T12:00:00.001, @T21:59:59.999]", want: "null", control: true, spec: "TimeProperInPrecisionNull"},
 		// And the ones around them that were already right.
-		{expr: "Interval[@T12:00:00.000, @T21:59:59.999] properly includes @T12:00:00.000", want: "false", control: true, spec: "TimeProperContainsFalse"},
+		{expr: "Interval[@T12:00:00.000, @T21:59:59.999] properly includes @T12:00:00.000", want: "true", control: true, spec: "Appendix B, Properly Includes, against TimeProperContainsFalse; the suite says false (cql-tests issues 152 and 214, plan 038)"},
 		{expr: "@T12:00:00.001 properly included in Interval[@T12:00:00.000, @T21:59:59.999]", want: "true", control: true, spec: "TimeProperInTrue"},
 		// The same pairs with the value the other way round, no longer null.
-		{expr: "Interval[@T12:00:00.000, @T21:59:59.999] properly includes @T12:00:00", want: "false", spec: specGuide + ": the point is the starting point, and a properly includes needs more"},
+		{expr: "Interval[@T12:00:00.000, @T21:59:59.999] properly includes @T12:00:00", want: "true", spec: specGuide + ": the point is the starting point, which Appendix B, Properly Includes, includes"},
 		{expr: "Interval[@T11:59:59.999, @T21:59:59.999] properly includes @T12:00:00", want: "true", control: true, spec: specGuide + ": decided at the second"},
 		{expr: "@T12:00:00 properly included in Interval[@T11:59:59.999, @T21:59:59.999]", want: "true", control: true, spec: specGuide + ": decided at the second"},
 	}

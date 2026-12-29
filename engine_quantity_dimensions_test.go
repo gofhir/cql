@@ -204,7 +204,7 @@ func TestAPointAgainstAnIntervalAgreesWithTheComparisonsItRestsOn(t *testing.T) 
 		{"3 'cm' in Interval[1 'cm', 2 'cm']", "false"},
 		{"Interval[1 'cm', 2 'cm'] overlaps Interval[2 'cm', 3 'cm']", "true"},
 		{"Interval[1 'cm', 3 'cm'] properly includes 2 'cm'", "true"},
-		{"Interval[1 'cm', 3 'cm'] properly includes 1 'cm'", "false"},
+		{"Interval[1 'cm', 3 'cm'] properly includes 1 'cm'", "true"},
 		{"Interval[@2020-01, @2020-05] properly includes @2020-03", "true"},
 		// The retry the narrow question does guard: a precision names one, and it
 		// still happens.
@@ -285,7 +285,7 @@ func TestIntervalOperatorsAgreeWithTheComparisonsTheyRestOn(t *testing.T) {
 	for _, tt := range []struct{ expr, want string }{
 		{"Interval[1 'cm', 2 'cm'] overlaps Interval[2 'cm', 3 'cm']", "true"},
 		{"Interval[1 'cm', 3 'cm'] properly includes 2 'cm'", "true"},
-		{"Interval[1 'cm', 3 'cm'] properly includes 1 'cm'", "false"},
+		{"Interval[1 'cm', 3 'cm'] properly includes 1 'cm'", "true"},
 		{"Interval[@2020-01, @2020-05] properly includes @2020-03", "true"},
 		// The retry the narrow question does guard: a precision names one, and it
 		// still happens.

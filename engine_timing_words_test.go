@@ -59,7 +59,7 @@ func TestTimingWordsAreTheirEquivalence(t *testing.T) {
 		{a + " includes day of start " + b, "true"},
 		{a + " includes day of end " + b, "false"},
 		{"Interval[4, 9] properly includes start Interval[5, 20]", "true"},
-		{"Interval[5, 9] properly includes start Interval[5, 20]", "false"},
+		{"Interval[5, 9] properly includes start Interval[5, 20]", "true"},
 
 		// The trailing word of before, after and on or before/after.
 		{"Interval[1, 3] before end Interval[2, 9]", "true"},
@@ -106,7 +106,7 @@ func TestTimingWordsAreTheirEquivalence(t *testing.T) {
 		{a + " occurs during " + b, "false"},
 		{"Interval[4, 9] starts during {4}", "true"},
 		{"Interval[4, 9] starts during {5}", "false"},
-		{"Interval[4, 20] starts properly during Interval[4, 9]", "false"},
+		{"Interval[4, 20] starts properly during Interval[4, 9]", "true"},
 		{"Interval[5, 20] starts properly during Interval[4, 9]", "true"},
 		// `starts` and `ends` alone are the operators, not a word on an operand.
 		{"Interval[4, 5] starts Interval[4, 9]", "true"},
@@ -1029,6 +1029,7 @@ func TestTimingWordsWriteTheirELMNames(t *testing.T) {
 		{a + " ends before start " + b, "Before", "End", "Start"},
 		{a + " starts on or after end " + b, "SameOrAfter", "Start", "End"},
 		{a + " starts same as start " + b, "SameAs", "Start", "Start"},
+		{"1 properly between 1 and 5", "And", "Greater", "Less"},
 	} {
 		lib, err := compiler.Compile("library T version '1.0'\ndefine R: " + tt.expr + "\n")
 		if err != nil {
@@ -1051,10 +1052,10 @@ var timingWordELMCases = []timingWordRow{
 	{"Interval[4, 9] includes start Interval[5, 20]", "true"},
 	{"Interval[4, 9] includes end Interval[5, 20]", "false"},
 	{"Interval[4, 9] properly includes start Interval[5, 20]", "true"},
-	{"Interval[5, 9] properly includes start Interval[5, 20]", "false"},
+	{"Interval[5, 9] properly includes start Interval[5, 20]", "true"},
 	{"Interval[1, 20] starts during Interval[1, 9]", "true"},
 	{"Interval[1, 20] ends during Interval[1, 9]", "false"},
-	{"Interval[4, 20] starts properly during Interval[4, 9]", "false"},
+	{"Interval[4, 20] starts properly during Interval[4, 9]", "true"},
 	{"Interval[5, 20] starts properly during Interval[4, 9]", "true"},
 	{"Interval[4, 9] starts during {5}", "false"},
 	{"Interval[1, 3] before end Interval[2, 9]", "true"},
@@ -1063,6 +1064,12 @@ var timingWordELMCases = []timingWordRow{
 	{"Interval[1, 3] ends before Interval[2, 9]", "false"},
 	{"Interval[10, 12] starts after end Interval[1, 9]", "true"},
 	{"Interval[1, 5) before Interval[5, 9]", "true"},
+	{"Interval[4, 9] properly includes start Interval[4, 20]", "true"},
+	{"Interval[4, 4] properly includes start Interval[4, 9]", "false"},
+	{"Interval(0, 2) properly includes start Interval[1, 9]", "false"},
+	{"Interval[4, 9] starts properly during Interval[4, 9]", "true"},
+	{"1 properly between 1 and 5", "false"},
+	{"2 properly between 1 and 5", "true"},
 }
 
 // TestTimingWordsFromTheReferenceELM imports the ELM the Java translator 5.8.0

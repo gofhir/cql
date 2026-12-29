@@ -1,0 +1,1558 @@
+{
+  "library": "corpus properpoints.cql",
+  "sourceSha256": "8ac241326248e666648b1766ebf3f35aec5b00fc51d1c9585b84dbb7f2942076",
+  "engine": "cql-execution 3.3.2, cql-exec-fhir 2.2.0",
+  "evaluationDateTime": "2026-01-01T00:00:00.000-03:00",
+  "results": {
+    "D1": null,
+    "D2": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D3": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D4": null,
+    "D5": null,
+    "D6": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D7": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D8": null,
+    "D9": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D10": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D11": null,
+    "D12": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D13": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D14": null,
+    "D15": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D16": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D17": null,
+    "D18": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D19": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D20": null,
+    "D21": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D22": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D23": null,
+    "D24": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D25": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D26": null,
+    "D27": null,
+    "D28": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D29": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D30": null,
+    "D31": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D32": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D33": null,
+    "D34": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D35": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D36": null,
+    "D37": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D38": null,
+    "D39": null,
+    "D40": null,
+    "D41": null,
+    "D42": null,
+    "D43": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D44": null,
+    "D45": null,
+    "D46": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D47": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D48": null,
+    "D49": null,
+    "D50": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D51": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D52": null,
+    "D53": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D54": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D55": null,
+    "D56": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D57": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D58": null,
+    "D59": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D60": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D61": null,
+    "D62": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D63": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D64": null,
+    "D65": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D66": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D67": null,
+    "D68": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D69": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D70": null,
+    "D71": null,
+    "D72": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D73": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D74": null,
+    "D75": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D76": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D77": null,
+    "D78": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D79": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D80": null,
+    "D81": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D82": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D83": null,
+    "D84": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D85": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D86": null,
+    "D87": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D88": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D89": null,
+    "D90": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D91": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D92": null,
+    "D93": null,
+    "D94": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D95": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D96": null,
+    "D97": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D98": null,
+    "D99": null,
+    "D100": null,
+    "D101": null,
+    "D102": null,
+    "D103": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D104": null,
+    "D105": null,
+    "D106": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D107": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D108": null,
+    "D109": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D110": null,
+    "D111": null,
+    "D112": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D113": null,
+    "D114": null,
+    "D115": null,
+    "D116": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D117": null,
+    "D118": null,
+    "D119": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D120": null,
+    "D121": null,
+    "D122": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D123": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D124": null,
+    "D125": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D126": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D127": null,
+    "D128": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D129": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D130": null,
+    "D131": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D132": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D133": null,
+    "D134": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D135": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D136": null,
+    "D137": null,
+    "D138": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D139": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D140": null,
+    "D141": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D142": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D143": null,
+    "D144": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D145": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D146": null,
+    "D147": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D148": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D149": null,
+    "D150": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D151": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D152": null,
+    "D153": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D154": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D155": null,
+    "D156": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D157": null,
+    "D158": null,
+    "D159": null,
+    "D160": null,
+    "D161": null,
+    "D162": null,
+    "D163": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D164": null,
+    "D165": null,
+    "D166": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D167": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D168": null,
+    "D169": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D170": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D171": null,
+    "D172": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D173": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D174": null,
+    "D175": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D176": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D177": null,
+    "D178": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D179": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D180": null,
+    "D181": null,
+    "D182": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D183": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D184": null,
+    "D185": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D186": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D187": null,
+    "D188": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D189": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D190": null,
+    "D191": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D192": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D193": null,
+    "D194": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D195": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D196": null,
+    "D197": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D198": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D199": null,
+    "D200": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D201": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D202": null,
+    "D203": null,
+    "D204": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D205": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D206": null,
+    "D207": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D208": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D209": null,
+    "D210": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D211": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D212": null,
+    "D213": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D214": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D215": null,
+    "D216": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D217": null,
+    "D218": null,
+    "D219": null,
+    "D220": null,
+    "D221": null,
+    "D222": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D223": null,
+    "D224": null,
+    "D225": null,
+    "D226": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D227": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D228": null,
+    "D229": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D230": null,
+    "D231": null,
+    "D232": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D233": null,
+    "D234": null,
+    "D235": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D236": null,
+    "D237": null,
+    "D238": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D239": null,
+    "D240": null,
+    "D241": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D242": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D243": null,
+    "D244": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D245": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D246": null,
+    "D247": null,
+    "D248": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D249": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D250": null,
+    "D251": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D252": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D253": null,
+    "D254": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D255": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D256": null,
+    "D257": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D258": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D259": null,
+    "D260": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D261": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D262": null,
+    "D263": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D264": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D265": null,
+    "D266": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D267": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D268": null,
+    "D269": null,
+    "D270": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D271": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D272": null,
+    "D273": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D274": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D275": null,
+    "D276": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D277": null,
+    "D278": null,
+    "D279": null,
+    "D280": null,
+    "D281": null,
+    "D282": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D283": null,
+    "D284": null,
+    "D285": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D286": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D287": null,
+    "D288": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D289": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D290": null,
+    "D291": null,
+    "D292": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D293": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D294": null,
+    "D295": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D296": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D297": null,
+    "D298": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D299": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D300": null,
+    "D301": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D302": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D303": null,
+    "D304": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D305": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D306": null,
+    "D307": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D308": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D309": null,
+    "D310": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D311": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D312": null,
+    "D313": null,
+    "D314": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D315": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D316": null,
+    "D317": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D318": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D319": null,
+    "D320": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D321": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D322": null,
+    "D323": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D324": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D325": null,
+    "D326": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D327": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D328": null,
+    "D329": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D330": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D331": null,
+    "D332": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D333": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D334": null,
+    "D335": null,
+    "D336": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D337": null,
+    "D338": null,
+    "D339": null,
+    "D340": null,
+    "D341": null,
+    "D342": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D343": null,
+    "D344": null,
+    "D345": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D346": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D347": null,
+    "D348": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D349": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D350": null,
+    "D351": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D352": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D353": null,
+    "D354": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D355": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D356": null,
+    "D357": null,
+    "D358": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D359": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D360": null,
+    "D361": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D362": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D363": null,
+    "D364": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D365": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D366": null,
+    "D367": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D368": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D369": null,
+    "D370": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D371": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D372": null,
+    "D373": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D374": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D375": null,
+    "D376": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D377": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D378": null,
+    "D379": null,
+    "D380": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D381": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D382": null,
+    "D383": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D384": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D385": null,
+    "D386": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D387": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D388": null,
+    "D389": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D390": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D391": null,
+    "D392": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D393": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D394": null,
+    "D395": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D396": null,
+    "D397": null,
+    "D398": null,
+    "D399": null,
+    "D400": null,
+    "D401": null,
+    "D402": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D403": null,
+    "D404": null,
+    "D405": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D406": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D407": null,
+    "D408": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D409": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D410": null,
+    "D411": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D412": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D413": null,
+    "D414": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D415": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D416": null,
+    "D417": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D418": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D419": null,
+    "D420": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D421": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D422": null,
+    "D423": null,
+    "D424": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D425": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D426": null,
+    "D427": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D428": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D429": null,
+    "D430": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D431": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D432": null,
+    "D433": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D434": null,
+    "D435": null,
+    "D436": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D437": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D438": null,
+    "D439": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D440": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D441": null,
+    "D442": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D443": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D444": null,
+    "D445": null,
+    "D446": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D447": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D448": null,
+    "D449": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D450": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D451": null,
+    "D452": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D453": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D454": null,
+    "D455": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D456": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D457": null,
+    "D458": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D459": null,
+    "D460": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D461": null,
+    "D462": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D463": null,
+    "D464": null,
+    "D465": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D466": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D467": null,
+    "D468": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D469": null,
+    "D470": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D471": null,
+    "D472": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D473": null,
+    "D474": null,
+    "D475": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D476": null,
+    "D477": null,
+    "D478": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D479": null,
+    "D480": null,
+    "D481": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D482": null,
+    "D483": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D484": null,
+    "D485": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D486": null,
+    "D487": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D488": null,
+    "D489": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D490": null,
+    "D491": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D492": null,
+    "D493": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D494": null,
+    "D495": null,
+    "D496": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D497": null,
+    "D498": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D499": null,
+    "D500": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D501": null,
+    "D502": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D503": null,
+    "D504": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D505": null,
+    "D506": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D507": null,
+    "D508": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D509": null,
+    "D510": null,
+    "D511": null,
+    "D512": null,
+    "D513": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D514": null,
+    "D515": null,
+    "D516": null,
+    "D517": null,
+    "D518": null,
+    "D519": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D520": null,
+    "D521": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D522": null,
+    "D523": null,
+    "D524": null,
+    "D525": null,
+    "D526": null,
+    "D527": null,
+    "D528": null,
+    "D529": null,
+    "D530": null,
+    "D531": null,
+    "D532": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D533": null,
+    "D534": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D535": null,
+    "D536": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D537": null,
+    "D538": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D539": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D540": null,
+    "D541": null,
+    "D542": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D543": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D544": null,
+    "D545": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D546": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D547": null,
+    "D548": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D549": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D550": null,
+    "D551": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D552": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D553": null,
+    "D554": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D555": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D556": null,
+    "D557": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D558": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D559": null,
+    "D560": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D561": null,
+    "D562": null,
+    "D563": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D564": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D565": null,
+    "D566": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D567": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D568": null,
+    "D569": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D570": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D571": null,
+    "D572": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D573": null,
+    "D574": null,
+    "D575": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D576": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D577": null,
+    "D578": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D579": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D580": null,
+    "D581": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D582": null,
+    "D583": null,
+    "D584": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D585": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D586": null,
+    "D587": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D588": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D589": null,
+    "D590": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D591": null,
+    "D592": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D593": null,
+    "D594": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D595": null,
+    "D596": {
+      "type": "Boolean",
+      "value": true
+    }
+  }
+}

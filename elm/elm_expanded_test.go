@@ -824,8 +824,9 @@ func TestTranslate_BetweenExpression_Properly(t *testing.T) {
 		High:     &ast.Literal{ValueType: ast.LiteralInteger, Value: "10"},
 		Properly: true,
 	})
-	if node.Type != "ProperIncludedIn" {
-		t.Errorf("expected ProperIncludedIn, got %s", node.Type)
+	operands, ok := node.Operand.([]*ExpressionNode)
+	if node.Type != "And" || !ok || len(operands) != 2 || operands[0].Type != "Greater" || operands[1].Type != "Less" {
+		t.Errorf("expected And(Greater, Less), got %s %v", node.Type, node.Operand)
 	}
 }
 

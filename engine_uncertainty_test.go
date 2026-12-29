@@ -383,9 +383,12 @@ func TestTheOperatorsOfAnUncertaintyByHand(t *testing.T) {
 		{"1 between " + u12 + " and 10", "null"},
 		{"2 properly between 0 and " + u12, "false"},
 		{"1 properly between 0 and " + u12, "null"},
-		// properly includes asks for the interior, and a list of one element has
-		// no other element besides (review of plan 016, round 2).
-		{"Interval[1, 3] properly includes " + u12, "null"},
+		// properly includes a point wants an interval that is not the unit
+		// interval of it (plan 038), and a list of one element has no other
+		// element besides (review of plan 016, round 2).
+		{"Interval[1, 3] properly includes " + u12, "true"},
+		// Whether it holds 1 or 2 is unknown, and it is a unit interval.
+		{"Interval[1, 1] properly includes " + u12, "false"},
 		{"{ 1 } properly includes " + u12, "false"},
 		// duration in X of an interval takes the evaluation's offset too, as the
 		// normative example does with between (review of plan 016, round 2).

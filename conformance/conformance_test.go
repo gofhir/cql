@@ -159,8 +159,8 @@ var upstreamContradictions = map[string]string{
 		"but CQL 1.5.3 (Author's Guide, \"Comparing Dates and Times\", https://cql.hl7.org/N1A/02-authorsguide.html) " +
 		"compares \"with seconds and milliseconds treated as a single precision using a Decimal\", and a missing " +
 		"millisecond is .0 (Appendix B, DateTime and Time). 12:00:00 is before the starting point 12:00:00.001, so the " +
-		"interval does not include it: false. The controls with a stated precision (`second of`, `millisecond of`) " +
-		"agree with the text and pass. Plan 032.",
+		"interval does not include it: false. The control at `millisecond of` agrees with the text and " +
+		"passes; the ones at `second of` are below. Plan 032.",
 	"TimeProperInNull": "expects null for `@T12:00:00 properly included in Interval[@T12:00:00.001, @T21:59:59.999]`, " +
 		"but under the same rule (Author's Guide, \"Comparing Dates and Times\"; Appendix B, DateTime and Time) " +
 		"12:00:00 is before the starting point 12:00:00.001: false. Plan 032.",
@@ -173,6 +173,20 @@ var upstreamContradictions = map[string]string{
 		"expects Interval[256,1936] and DateTimeDurationBetweenUncertainAdd doubles it and expects Interval[32,88]. " +
 		"Both of those put the base at [16,44] (√256=16, 32/2=16), which is what the engine computes. Three tests " +
 		"require [16,44] and this one requires [17,44].",
+	"TimeProperContainsFalse": "expects false for `Interval[@T12:00:00.000, @T21:59:59.999] properly includes " +
+		"@T12:00:00.000`, the starting point, but CQL 1.5.3 (Appendix B, Properly Includes) \"returns true if the " +
+		"interval contains (i.e. includes) the point, and the interval is not a unit interval containing only the " +
+		"point\": true. The suite has since settled it so (cql-tests issue 152, PR 159). Plan 038.",
+	"TimeProperInFalse": "expects false for `@T12:00:00.000 properly included in Interval[@T12:00:00.000, " +
+		"@T21:59:59.999]`, but under the same rule (Appendix B, Properly Included In) the starting point of an " +
+		"interval that holds more than it is properly included: true. cql-tests issue 152, PR 159. Plan 038.",
+	"TimeProperContainsPrecisionFalse": "expects false for `Interval[@T12:00:00.001, @T21:59:59.999] properly " +
+		"includes second of @T12:00:00`, but at the second the point is the starting point of an interval that is " +
+		"not that second alone, which Appendix B, Properly Includes, holds true. cql-tests issue 214, open, asks " +
+		"the suite for it, as issue 152 settled without a precision. Plan 038.",
+	"TimeProperInPrecisionFalse": "expects false for `@T12:00:00 properly included in second of " +
+		"Interval[@T12:00:00.001, @T21:59:59.999]`, but under the same rule (Appendix B, Properly Included In): " +
+		"true. cql-tests issue 214, open. Plan 038.",
 }
 
 // untypedOutputs are the cases whose expected output is written without the

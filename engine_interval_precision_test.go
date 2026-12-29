@@ -19,17 +19,19 @@ import (
 // `overlaps before` and `after` ones — and the two references would dispute
 // them; the open-ended row they agree on is kept with its neighbors.
 //
-// `properly includes day of` a point asks for the point strictly inside at the
-// day, so a point on the start day is not. It was a retry the full comparison
-// never needed for two fully specified DateTimes, and answered with the
-// instants. `starts day of` with a start written to the month is unknown at the
+// `properly includes day of` a point asks whether the interval holds the day of
+// the point and is not that day alone (plan 038), so a point on the start day is
+// properly inside an interval of two days, where the Java engine says it is not.
+// `starts day of` with a start written to the month is unknown at the
 // day, but the end is already past, and unknown and false is false. A closed
 // null bound is the minimum or maximum of the point type, so a point inside an
 // open-ended period is properly inside it, and two intervals starting at the
 // minimum start together.
 func TestPhrasesAtAPrecisionWhereTheReferencesDisagree(t *testing.T) {
 	for expr, want := range map[string]string{
-		"Interval[@2020-01-01T10:00:00Z, @2020-01-03T00:00:00Z] properly includes day of @2020-01-01T12:00:00Z":              "false",
+		// The interval holds the day of the point and is not that day alone
+		// (CQL 1.5.3, Properly Includes; plan 038). The Java engine says false.
+		"Interval[@2020-01-01T10:00:00Z, @2020-01-03T00:00:00Z] properly includes day of @2020-01-01T12:00:00Z":              "true",
 		"@2020-01-02T12:00:00Z properly included in day of Interval[@2020-01-01T10:00:00Z, @2020-01-03T00:00:00Z]":           "true",
 		"@2020-01-01T23:00:00Z properly included in day of Interval[@2020-01-02T00:00:00+02:00, @2020-01-02T05:00:00+02:00]": "false",
 		"Interval[@2020-01, @2020-03] starts day of Interval[@2020-01-01T00:00:00Z, @2020-02-01T00:00:00Z]":                  "false",
