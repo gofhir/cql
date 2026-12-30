@@ -2,7 +2,9 @@ package eval
 
 import (
 	"errors"
+	"maps"
 	"math"
+	"slices"
 	"strings"
 
 	"github.com/shopspring/decimal"
@@ -211,6 +213,9 @@ func (e *Evaluator) certainUnary(x *ast.UnaryExpression, seen certainty) bool {
 		return e.certainBoundary(x.Operand, x.Operator == ast.OpStartOf, seen)
 	case ast.OpWidthOf:
 		return e.certainWidth(x.Operand, seen)
+	case ast.OpPointFrom:
+		// The point of a unit interval is one of its bounds, as a width is made of them.
+		return e.certainWidth(x.Operand, seen)
 	}
 	return false
 }
@@ -228,10 +233,14 @@ func (e *Evaluator) certainWidth(interval ast.Expression, seen certainty) bool {
 func (e *Evaluator) certainBoundary(expr ast.Expression, low bool, seen certainty) bool {
 	switch x := expr.(type) {
 	case *ast.IntervalExpression:
+		bound, other := x.High, x.Low
 		if low {
-			return e.certainInteger(x.Low, seen)
+			bound, other = x.Low, x.High
 		}
-		return e.certainInteger(x.High, seen)
+		if lit, ok := bound.(*ast.Literal); ok && lit.ValueType == ast.LiteralNull {
+			bound = other // the extreme of the type of the other one
+		}
+		return e.certainInteger(bound, seen)
 	case *ast.IdentifierRef:
 		stmt := e.definitionOf(x)
 		if stmt == nil {
@@ -418,3 +427,229 @@ var (
 	minInt64 = decimal.NewFromInt(math.MinInt64)
 	maxInt64 = decimal.NewFromInt(math.MaxInt64)
 )
+
+// pointTypeOf is the point type of an interval written in place: a Long where it is typed
+// one, and an Integer where its bounds are Integers for certain.
+func (e *Evaluator) pointTypeOf(n *ast.IntervalExpression) cqltypes.PointType {
+	if e.ctx.Plan == nil {
+		return importedPoint(n)
+	}
+	t, ok := e.ctx.Plan.TypeOf(n).(*sema.Interval)
+	switch {
+	case ok && isNamedType(t.Point, sema.Long):
+		return cqltypes.PointLong
+	case ok && isIntegerType(t.Point) && e.certainWidth(n, certainty{}):
+		return cqltypes.PointInteger
+	}
+	return cqltypes.PointUnknown
+}
+
+// importedPoint reads the type a cast null names, as the reference translator writes the
+// null of an interval: there is no plan for imported ELM.
+func importedPoint(n *ast.IntervalExpression) cqltypes.PointType {
+	point := cqltypes.PointUnknown
+	for _, b := range [2]ast.Expression{n.Low, n.High} {
+		if neg, ok := b.(*ast.UnaryExpression); ok && neg.Operator == ast.OpNegate {
+			b = neg.Operand // -1 is the negation of a literal
+		}
+		t := cqltypes.PointUnknown
+		switch x := b.(type) {
+		case *ast.Literal:
+			switch x.ValueType {
+			case ast.LiteralNull:
+				continue // no type of its own
+			case ast.LiteralLong:
+				t = cqltypes.PointLong
+			case ast.LiteralInteger:
+				t = cqltypes.PointInteger
+			}
+		case *ast.AsExpression:
+			t = declaredPoint(x.Type)
+		}
+		switch {
+		case t == cqltypes.PointUnknown:
+			return t
+		case t > point:
+			point = t // a Long next to an Integer
+		}
+	}
+	return point
+}
+
+func declaredPoint(t ast.TypeSpecifier) cqltypes.PointType {
+	if n, ok := t.(*ast.NamedType); ok && isSystemType(n) {
+		switch n.Name {
+		case "Integer":
+			return cqltypes.PointInteger
+		case "Long":
+			return cqltypes.PointLong
+		}
+	}
+	return cqltypes.PointUnknown
+}
+
+// asDeclared is v in the interval type that t declares, in a list or a tuple
+// too, where the semantic phase did not record the conversion: an
+// Interval<Integer> given as an Interval<Long> is one of Longs, and its bounds
+// become Decimals, Quantities or DateTimes where those are declared. Where v is converted
+// to t, an interval of Integers says it is one too: given to a type, it may
+// hold Longs the phase calls Integers. It reports whether anything changed, and
+// copies only then.
+func (e *Evaluator) asDeclared(v fptypes.Value, t ast.TypeSpecifier, lib *ast.Library, converted bool) (fptypes.Value, bool) {
+	switch t := t.(type) {
+	case *ast.IntervalType:
+		if iv, ok := v.(cqltypes.Interval); ok {
+			return e.intervalAsDeclared(v, iv, t.PointType, lib, converted)
+		}
+	case *ast.ListType:
+		if list, ok := v.(cqltypes.List); ok {
+			return e.listAsDeclared(v, list, t.ElementType, lib, converted)
+		}
+	case *ast.TupleType:
+		if tuple, ok := v.(cqltypes.Tuple); ok {
+			return e.tupleAsDeclared(v, tuple, t, lib, converted)
+		}
+	}
+	return v, false
+}
+
+// intervalAsDeclared is asDeclared of an interval of the point type given.
+func (e *Evaluator) intervalAsDeclared(v fptypes.Value, iv cqltypes.Interval, point ast.TypeSpecifier,
+	lib *ast.Library, converted bool,
+) (fptypes.Value, bool) {
+	// v, not iv: boxing an unchanged one allocates.
+	switch declared := declaredPoint(point); {
+	case declared == cqltypes.PointLong:
+		if long := ofLongs(iv); long.Point != iv.Point {
+			return long, true
+		}
+		return v, false
+	case declared == cqltypes.PointInteger && converted:
+		if ints := ofPoint(iv, cqltypes.PointInteger); ints.Point != iv.Point {
+			return ints, true
+		}
+		return v, false
+	}
+	n, ok := point.(*ast.NamedType)
+	if !ok || !isSystemType(n) {
+		return v, false
+	}
+	switch {
+	case n.Name == "DateTime":
+		out, changed, err := e.promoteDatesIn(v, &sema.Interval{Point: sema.DateTime})
+		if err != nil {
+			return v, false // a Date left as it is, as one that does not convert
+		}
+		return out, changed
+	case n.Name == "Decimal":
+		return promoteNumbersIn(iv, &sema.Interval{Point: sema.Decimal})
+	// An unqualified Quantity may be the model's.
+	case n.Name == "Quantity" && (n.Namespace != "" || !usesModel(lib)):
+		return promoteNumbersIn(iv, &sema.Interval{Point: sema.Quantity})
+	}
+	return v, false
+}
+
+// listAsDeclared is asDeclared over the elements of v.
+func (e *Evaluator) listAsDeclared(v fptypes.Value, list cqltypes.List, element ast.TypeSpecifier, lib *ast.Library, converted bool) (fptypes.Value, bool) {
+	var out fptypes.Collection
+	for i, el := range list.Values {
+		if declared, changed := e.asDeclared(el, element, lib, converted); changed {
+			if out == nil {
+				out = slices.Clone(list.Values)
+			}
+			out[i] = declared
+		}
+	}
+	if out == nil {
+		return v, false
+	}
+	return cqltypes.NewList(out), true
+}
+
+// tupleAsDeclared is asDeclared over the elements of v.
+func (e *Evaluator) tupleAsDeclared(v fptypes.Value, tuple cqltypes.Tuple, t *ast.TupleType, lib *ast.Library, converted bool) (fptypes.Value, bool) {
+	var out map[string]fptypes.Value
+	for _, el := range t.Elements {
+		if declared, changed := e.asDeclared(tuple.Elements[el.Name], el.Type, lib, converted); changed {
+			if out == nil {
+				out = maps.Clone(tuple.Elements)
+			}
+			out[el.Name] = declared
+		}
+	}
+	if out == nil {
+		return v, false
+	}
+	tuple.Elements = out
+	return tuple, true
+}
+
+// usesModel reports whether the library uses a data model besides System.
+func usesModel(lib *ast.Library) bool {
+	return lib != nil && slices.ContainsFunc(lib.Usings, func(u *ast.UsingDef) bool { return u.Name != "System" })
+}
+
+// ofLongs is iv as an interval of Longs.
+func ofLongs(iv cqltypes.Interval) cqltypes.Interval { return ofPoint(iv, cqltypes.PointLong) }
+
+// ofPoint is iv with the point type t, which one with a Decimal or a Quantity
+// bound does not have.
+func ofPoint(iv cqltypes.Interval, t cqltypes.PointType) cqltypes.Interval {
+	for _, bound := range [2]fptypes.Value{iv.Low, iv.High} {
+		switch bound.(type) {
+		case fptypes.Decimal, fptypes.Quantity:
+			return iv
+		}
+	}
+	return iv.OfPoint(t)
+}
+
+// typed is iv with the point type of its expression where the value has none, as an
+// interval a parameter was given.
+func (e *Evaluator) typed(expr ast.Expression, iv cqltypes.Interval) cqltypes.Interval {
+	if e.ctx.Plan == nil {
+		return iv
+	}
+	if t, ok := e.ctx.Plan.TypeOf(expr).(*sema.Interval); ok && isNamedType(t.Point, sema.Long) {
+		return ofLongs(iv)
+	}
+	return iv
+}
+
+// longPoint reports a point typed Long by the semantic phase.
+func (e *Evaluator) longPoint(expr ast.Expression) bool {
+	return e.scalarType(expr) == cqltypes.PointLong
+}
+
+// scalarType is the point type of the unit interval of a point: a Long where the
+// point is typed one, and an Integer where it is one for certain.
+func (e *Evaluator) scalarType(expr ast.Expression) cqltypes.PointType {
+	if e.ctx.Plan == nil {
+		return cqltypes.PointUnknown
+	}
+	switch t := e.ctx.Plan.TypeOf(expr); {
+	case isNamedType(t, sema.Long):
+		return cqltypes.PointLong
+	case e.certainInteger(expr, certainty{}):
+		return cqltypes.PointInteger
+	}
+	return cqltypes.PointUnknown
+}
+
+// typedOperand is typed for the one operand of a function call.
+func (e *Evaluator) typedOperand(n *ast.FunctionCall, iv cqltypes.Interval) cqltypes.Interval {
+	if n.Source != nil {
+		return e.typed(n.Source, iv)
+	}
+	if len(n.Operands) == 1 {
+		return e.typed(n.Operands[0], iv)
+	}
+	return iv
+}
+
+// otherPoint reports an interval of Integers asked for as one of Longs, or the reverse.
+func otherPoint(iv cqltypes.Interval, t *ast.IntervalType) bool {
+	p := declaredPoint(t.PointType)
+	return p != cqltypes.PointUnknown && iv.Point != cqltypes.PointUnknown && p != iv.Point
+}

@@ -600,33 +600,33 @@ D638	Boolean false
 D639	Boolean false
 D64	Boolean true
 D640	Boolean false
-D641	Boolean true
+D641	null
 D642	null
 D643	null
 D644	Boolean true
 D645	Boolean false
-D646	null
+D646	Boolean false
 D647	null
 D648	Boolean false
 D649	null
 D65	Boolean false
 D650	null
 D651	null
-D652	Boolean false
+D652	null
 D653	Boolean false
-D654	null
+D654	Boolean false
 D655	null
 D656	Boolean false
-D657	Boolean true
+D657	null
 D658	null
 D659	null
 D66	Boolean false
-D660	Boolean false
+D660	null
 D661	Boolean false
-D662	null
+D662	Boolean false
 D663	null
 D664	Boolean false
-D665	Boolean true
+D665	null
 D666	null
 D667	null
 D668	Boolean true
@@ -634,25 +634,25 @@ D669	null
 D67	null
 D670	null
 D671	null
-D672	Boolean false
-D673	null
+D672	null
+D673	Boolean false
 D674	null
 D675	Interval[Integer 5, null)
 D676	Boolean false
-D677	null
+D677	Boolean false
 D678	null
 D679	null
 D68	Boolean false
 D680	Boolean false
-D681	Boolean true
+D681	null
 D682	null
 D683	null
-D684	Boolean false
+D684	null
 D685	Boolean false
 D686	null
 D687	null
 D688	Boolean false
-D689	Boolean true
+D689	null
 D69	Boolean false
 D690	null
 D691	null
@@ -660,7 +660,7 @@ D692	Boolean true
 D693	null
 D694	null
 D695	null
-D696	Boolean false
+D696	null
 D697	Boolean false
 D698	null
 D699	null
@@ -679,12 +679,12 @@ D709	null
 D71	Boolean false
 D710	null
 D711	null
-D712	Boolean false
+D712	null
 D713	null
-D714	Boolean true
+D714	null
 D715	null
 D716	Boolean true
-D717	null
+D717	Boolean false
 D718	Boolean false
 D719	null
 D72	Boolean true
@@ -692,7 +692,7 @@ D720	Boolean false
 D721	null
 D722	Boolean true
 D723	null
-D724	Boolean true
+D724	null
 D725	null
 D726	Boolean false
 D727	null
@@ -701,31 +701,31 @@ D729	null
 D73	Boolean true
 D730	null
 D731	null
-D732	Boolean false
+D732	null
 D733	null
 D734	null
 D735	null
-D736	Boolean false
+D736	null
 D737	null
-D738	Boolean true
+D738	null
 D739	null
 D74	Boolean true
 D740	Boolean true
 D741	null
-D742	null
+D742	Boolean false
 D743	null
 D744	Boolean false
-D745	null
+D745	Boolean false
 D746	Boolean false
 D747	null
 D748	Boolean false
-D749	null
+D749	Boolean false
 D75	Boolean true
 D750	Boolean false
 D751	null
 D752	Boolean false
 D753	null
-D754	null
+D754	Boolean false
 D755	Interval(null, Integer 5)
 D756	Boolean false
 D757	null
@@ -734,7 +734,7 @@ D759	null
 D76	Boolean true
 D760	Boolean false
 D761	null
-D762	Boolean true
+D762	null
 D763	null
 D764	Boolean true
 D765	null
@@ -751,35 +751,35 @@ D774	null
 D775	null
 D776	Boolean false
 D777	Boolean false
-D778	null
+D778	Boolean false
 D779	null
 D78	Boolean false
 D780	Boolean false
-D781	null
-D782	null
+D781	Boolean false
+D782	Boolean false
 D783	null
 D784	Boolean false
-D785	null
-D786	null
+D785	Boolean false
+D786	Boolean false
 D787	null
 D788	Boolean false
-D789	null
+D789	Boolean false
 D79	Boolean false
-D790	null
+D790	Boolean false
 D791	Interval[null, Integer 5]
 D792	Boolean false
 D793	null
 D794	Boolean false
 D795	null
 D796	Boolean false
-D797	Boolean true
+D797	null
 D798	null
 D799	null
 D8	Boolean true
 D80	Boolean true
-D800	Boolean false
+D800	null
 D801	Boolean false
-D802	null
+D802	Boolean false
 D803	Interval[Integer 1, Integer 5]
 D804	Boolean false
 D805	null
@@ -792,20 +792,20 @@ D810	null
 D811	null
 D812	Boolean false
 D813	Boolean false
-D814	null
+D814	Boolean false
 D815	null
 D816	Boolean false
 D817	null
-D818	Boolean true
+D818	null
 D819	null
 D82	null
-D820	Boolean false
+D820	null
 D821	Boolean false
 D822	null
 D823	null
 D824	Boolean false
 D825	Boolean false
-D826	null
+D826	Boolean false
 D827	Interval[Integer 5, Integer 5]
 D828	Boolean false
 D829	null
@@ -930,9 +930,9 @@ D935	Boolean true
 D936	Boolean true
 D937	null
 D938	Boolean false
-D939	null
+D939	Boolean true
 D94	null
-D940	null
+D940	Boolean true
 D941	null
 D942	Boolean true
 D943	null
@@ -972,7 +972,7 @@ D973	Boolean false
 D974	null
 D975	null
 D976	Boolean true
-D977	null
+D977	Boolean true
 D978	null
 D979	null
 D98	null

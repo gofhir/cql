@@ -239,18 +239,42 @@ func (c *checker) collectParameters() {
 	}
 }
 
-// promoteParameterDefaults converts the default of a parameter with a
-// declared type to it, as the translator writes ToDateTime into `parameter MP
+// promoteParameterDefaults converts the default of a parameter to its declared
+// type, as the translator writes ToDateTime into `parameter MP
 // Interval<DateTime> default Interval[@2020-03-01, @2020-03-05]` (probe019p).
-// Nothing else is checked or converted here: only the Date promotion is, as it
-// is everywhere in plan 019. It runs once every parameter, function and
-// definition is known, since a default may name one declared after it.
+// Only the Date promotion and what a declared type with an interval asks are
+// recorded, and nothing is checked. It runs once every parameter, function and definition is known, since a default
+// may name one declared after it.
 func (c *checker) promoteParameterDefaults() {
 	for _, p := range c.lib.Parameters {
-		if p.Type != nil && p.Default != nil {
-			c.promoteDate(p.Default, c.infer(p.Default), c.params[p.Name])
+		if p.Type == nil || p.Default == nil {
+			continue
 		}
+		got, want := c.infer(p.Default), c.params[p.Name]
+		conv, ok := Convertible(got, want, c.model)
+		if ok && !IsUnknown(got) && marksPoints(want) {
+			c.convertToDeclared(p.Default, conv)
+			continue
+		}
+		c.promoteDate(p.Default, got, want)
 	}
+}
+
+// convertToDeclared is convert for a value given to a declared type. Where the
+// type has intervals that say their point type, the conversion is recorded even
+// if the value is already inferred to be of it, or holds them in a tuple: an
+// element of it may not be. The evaluator converts only the elements of a tuple
+// that hold an interval.
+func (c *checker) convertToDeclared(expr ast.Expression, conv Conversion) {
+	_, recorded := c.conversions[expr]
+	got := c.types[expr]
+	// What convert records by itself it also counts, and is left to it.
+	if c.speculative == 0 && !recorded && conv.Function == "" && !IsUnknown(got) &&
+		!DatePromotion(got, conv.Target) && marksPoints(conv.Target) {
+		c.conversions[expr] = conv
+		return
+	}
+	c.convert(expr, conv)
 }
 
 // resolveContext works out what the context statement names, which is the type

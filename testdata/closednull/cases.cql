@@ -1,0 +1,21 @@
+library ClosedNull version '1.0'
+
+define D0: end of Interval[1, null]
+define D1: start of Interval[null, 5]
+define D2: end of Interval[1L, null]
+define D3: end of Interval[1, null as Long]
+define D4: end of Interval[1.0, null]
+define D5: end of Interval[1 + 1, null]
+define D6: end of Interval[@2020-01-01, null]
+define D7: width of Interval[1, null]
+define D8: width of Interval[null, 5]
+define D9: Interval[1, null] starts Interval[1, 5]
+define D10: Interval[null, 5] ends Interval[1, 5]
+define D11: Interval[-2147483648, 9] includes Interval[null, 9]
+define D12: Interval[1, null] properly includes Interval[1, 2147483647]
+define D13: Interval[2147483647, null] properly includes 2147483647
+define D14: Interval[1, null] ~ Interval[1, 2147483647]
+define D15: Interval(null, 5] = Interval[null, 5]
+define D16: Interval[1, null] ends Interval[0L, 9223372036854775807L]
+define D17: Interval[1, null] ends Interval[0L, 2147483647L]
+define D18: Interval[2, null] before start Interval[5, 20]

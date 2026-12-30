@@ -1,0 +1,73 @@
+# 039. Filas deliberadas del área `closednull`
+
+Escrito por `scripts/closednull-area.py --verdicts`. Cada fila se decidió en `docs/plans/039-numeric-null-end-of-type.md`.
+
+- D103: `Interval[1, null] union Interval[5, 9]`
+- D105: `Interval[1, null] intersect Interval[5, null]`
+- D107: `Interval[1, null] except Interval[5, 2147483647]`
+- D108: `Interval[1, 9] except Interval[5, null]`
+- D109: `collapse { Interval[1, null], Interval[5, 9] }`
+- D110: `collapse { Interval[1, 4], Interval[5, null] }`
+- D111: `collapse { Interval[1, null], Interval[2, null] }`
+- D120: `expand Interval[2147483645, null]`
+- D170: `Interval[1, null] union Interval[2147483647, null]`
+- D171: `Interval[null, 5] except Interval[3, 9]`
+- D172: `Interval[null, 5] except Interval[null, 3]`
+- D173: `Interval[1, null] except Interval[5, null]`
+- D176: `Interval[1.0, null] except Interval[5.0, null]`
+- D186: `collapse { Interval[null, 5], Interval[6, 9] }`
+- D187: `expand Interval[2147483645, null] per 1`
+- D188: `expand { Interval[2147483645, null] } per 1`
+- D189: `expand Interval[null, -2147483646] per 1`
+- D217: `end of (Interval[1, null] as Interval<Long>)`
+- D218: `Interval[1, 5] as Interval<Long>`
+- D222: `(Interval[null, 3] union Interval[1, null])`
+- D293: `collapse {Interval[1.0, null], Interval[null, 9223372036854775807L]}`
+- D330: `Interval[1, null] union Interval[1, 5]`
+- D332: `Interval[1, null] except Interval[1, 5]`
+- D333: `collapse { Interval[1, null], Interval[1, 5] }`
+- D347: `Interval[null, 5] union Interval[1, 5]`
+- D349: `Interval[null, 5] except Interval[1, 5]`
+- D350: `collapse { Interval[null, 5], Interval[1, 5] }`
+- D376: `Interval[1L, null] union Interval[1L, 5L]`
+- D378: `Interval[1L, null] except Interval[1L, 5L]`
+- D379: `collapse { Interval[1L, null], Interval[1L, 5L] }`
+- D394: `Interval[null, 5L] union Interval[1L, 5L]`
+- D396: `Interval[null, 5L] except Interval[1L, 5L]`
+- D397: `collapse { Interval[null, 5L], Interval[1L, 5L] }`
+- D420: `Interval[1.0, null] union Interval[1.0, 5.0]`
+- D422: `Interval[1.0, null] except Interval[1.0, 5.0]`
+- D423: `collapse { Interval[1.0, null], Interval[1.0, 5.0] }`
+- D438: `Interval[null, 5.0] union Interval[1.0, 5.0]`
+- D440: `Interval[null, 5.0] except Interval[1.0, 5.0]`
+- D441: `collapse { Interval[null, 5.0], Interval[1.0, 5.0] }`
+- D465: `Interval[1 '1', null] union Interval[1 '1', 5 '1']`
+- D467: `Interval[1 '1', null] except Interval[1 '1', 5 '1']`
+- D468: `collapse { Interval[1 '1', null], Interval[1 '1', 5 '1'] }`
+- D483: `Interval[null, 5 '1'] union Interval[1 '1', 5 '1']`
+- D485: `Interval[null, 5 '1'] except Interval[1 '1', 5 '1']`
+- D486: `collapse { Interval[null, 5 '1'], Interval[1 '1', 5 '1'] }`
+- D508: `Interval[@2020-01-01, null] union Interval[@2020-01-01, @2020-01-05]`
+- D510: `Interval[@2020-01-01, null] except Interval[@2020-01-01, @2020-01-05]`
+- D511: `collapse { Interval[@2020-01-01, null], Interval[@2020-01-01, @2020-01-05] }`
+- D526: `Interval[null, @2020-01-05] union Interval[@2020-01-01, @2020-01-05]`
+- D528: `Interval[null, @2020-01-05] except Interval[@2020-01-01, @2020-01-05]`
+- D529: `collapse { Interval[null, @2020-01-05], Interval[@2020-01-01, @2020-01-05] }`
+- D530: `end of Interval[@2020-01-01T10:00:00.000, null]`
+- D531: `start of Interval[null, @2020-01-05T10:00:00.000]`
+- D532: `point from Interval[maximum DateTime, null]`
+- D533: `point from Interval[null, minimum DateTime]`
+- D552: `Interval[@2020-01-01T10:00:00.000, null] union Interval[@2020-01-01T10:00:00.000, @2020-01-05T10:00:00.000]`
+- D553: `Interval[@2020-01-01T10:00:00.000, null] intersect Interval[@2020-01-01T10:00:00.000, @2020-01-05T10:00:00.000]`
+- D554: `Interval[@2020-01-01T10:00:00.000, null] except Interval[@2020-01-01T10:00:00.000, @2020-01-05T10:00:00.000]`
+- D555: `collapse { Interval[@2020-01-01T10:00:00.000, null], Interval[@2020-01-01T10:00:00.000, @2020-01-05T10:00:00.000] }`
+- D570: `Interval[null, @2020-01-05T10:00:00.000] union Interval[@2020-01-01T10:00:00.000, @2020-01-05T10:00:00.000]`
+- D571: `Interval[null, @2020-01-05T10:00:00.000] intersect Interval[@2020-01-01T10:00:00.000, @2020-01-05T10:00:00.000]`
+- D572: `Interval[null, @2020-01-05T10:00:00.000] except Interval[@2020-01-01T10:00:00.000, @2020-01-05T10:00:00.000]`
+- D573: `collapse { Interval[null, @2020-01-05T10:00:00.000], Interval[@2020-01-01T10:00:00.000, @2020-01-05T10:00:00.000] }`
+- D596: `Interval[@T10:00:00.000, null] union Interval[@T10:00:00.000, @T14:00:00.000]`
+- D598: `Interval[@T10:00:00.000, null] except Interval[@T10:00:00.000, @T14:00:00.000]`
+- D599: `collapse { Interval[@T10:00:00.000, null], Interval[@T10:00:00.000, @T14:00:00.000] }`
+- D614: `Interval[null, @T14:00:00.000] union Interval[@T10:00:00.000, @T14:00:00.000]`
+- D616: `Interval[null, @T14:00:00.000] except Interval[@T10:00:00.000, @T14:00:00.000]`
+- D617: `collapse { Interval[null, @T14:00:00.000], Interval[@T10:00:00.000, @T14:00:00.000] }`

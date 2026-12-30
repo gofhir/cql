@@ -115,13 +115,15 @@ def both(a, b):
 # (kind, low, high, low closed, high closed); a bound of None is null.
 
 
-def start(iv, high=False, d2=False):
-    """Start, or End with high: a point, or None where it is unknown. With d2, a
-    numeric closed null is unknown too, as the engine reads it (backlog 1c65)."""
+def start(iv, high=False):
+    """Start, or End with high: a point, or None where it is unknown. The extreme
+    of a Quantity has the default unit 1 (CQL 1.5.3, Appendix B, Maximum), which
+    does not compare with the cm of these rows, so a closed null Quantity gives no
+    point to compare (plan 039, D2)."""
     kind, lo, hi, lc, hc = iv
     bound, closed = (hi, hc) if high else (lo, lc)
     if bound is None:
-        return extreme(kind, high) if closed and not (d2 and kind in NUMERIC) else None
+        return extreme(kind, high) if closed and kind != "Quantity" else None
     return bound if closed else step(kind, bound, -1 if high else 1)
 
 
@@ -135,7 +137,9 @@ def known_range(iv, high):
         if high:
             return (other if other is not None else extreme(kind, False)), extreme(kind, True)
         return extreme(kind, False), (other if other is not None else extreme(kind, True))
-    p = start(iv, high)
+    # With a closed null "the result of the boundary comparison is considered
+    # true" (CQL 1.5.3, ELM, Contains), a Quantity of any unit too.
+    p = extreme(kind, high) if bound is None else start(iv, high)
     return None if p is None else (p, p)
 
 
@@ -186,17 +190,17 @@ class Op:
         self.text, self.kind, self.value, self.what = text, kind, value, what  # what: interval, point, list
 
 
-def point_of(op, word, d2):
+def point_of(op, word):
     """The operand behind a word: its Start or End, as a point."""
     if word in ("starts", "start"):
-        return Op(op.text, op.kind, start(op.value, False, d2), "point")
+        return Op(op.text, op.kind, start(op.value, False), "point")
     if word in ("ends", "end"):
-        return Op(op.text, op.kind, start(op.value, True, d2), "point")
+        return Op(op.text, op.kind, start(op.value, True), "point")
     return op
 
 
-def facing(op, high, d2=False):
-    return op.value if op.what == "point" else start(op.value, high, d2)
+def facing(op, high):
+    return op.value if op.what == "point" else start(op.value, high)
 
 
 def shift(p, days):
@@ -206,15 +210,15 @@ def shift(p, days):
     return (d.year, d.month, d.day)
 
 
-def oracle(row, d2=False, strict=False):
-    """The answer of the text: True, False or None. With d2, the answer with the
-    reading of backlog 1c65; with strict, the one of the Java engine."""
+def oracle(row, strict=False):
+    """The answer of the text: True, False or None. With strict, the one of the
+    Java engine."""
     lead, rel, trail, a, b, precision, properly, n = row
-    a, b = point_of(a, lead, d2), point_of(b, trail, d2)
+    a, b = point_of(a, lead), point_of(b, trail)
     kind = a.kind
     if rel in ORDER:
         way, holds = ORDER[rel]
-        x, y = facing(a, way == "before", d2), facing(b, way == "after", d2)
+        x, y = facing(a, way == "before"), facing(b, way == "after")
         if x is None or y is None:
             return None
         if isinstance(y, frozenset):  # an uncertainty: every value it can be
@@ -554,7 +558,6 @@ def definitions():
 # The rows where the engine does not give the oracle's answer are explained by a
 # backlog entry, each by what the row is: any other one is a disagreement.
 REASONS = {
-    "1c65": "a closed null bound of a numeric interval is the extreme of the type, which needs the static type of the point, not read at run time (decision D2 of plan 037)",
     "1c87": "a phrase with a quantity does not add `and B is not null`, and answers null where B is null",
     "not in the backlog": "`within` of an interval with an open null bound answers null without asking whether the known bound already decides, as it did before plan 037",
 }
@@ -572,8 +575,6 @@ def known_defect(parts, want, got):
     give. Each names the one answer the defect gives, so another wrong answer on
     the same row is a disagreement."""
     lead, rel, trail, a, b, precision, properly, n = parts
-    if got == oracle(parts, d2=True):
-        return "1c65"
     iv = b if rel == "during" else a  # the container of a point
     if properly and precision and want is None and got is False and iv.what == "interval":
         _, lo, _, lc, _ = iv.value
@@ -582,7 +583,7 @@ def known_defect(parts, want, got):
     if got is not None:
         return None
     bounded = rel == "within" or rel.startswith("less ")
-    if want is False and bounded and point_of(b, trail, False).value is None:
+    if want is False and bounded and point_of(b, trail).value is None:
         return "1c87"
     if rel == "within" and not trail and b.what == "interval" and None in b.value[1:3]:
         return UNPLACED
@@ -641,6 +642,12 @@ def within_an_unknown_bound(parts):
     return lo is None and not lc or hi is None and not hc
 
 
+def a_closed_null_quantity(parts):
+    """Whether a row reads a closed null bound of a Quantity interval."""
+    return any(op.what == "interval" and op.kind == "Quantity" and
+               any(op.value[i] is None and op.value[i + 2] for i in (1, 2)) for op in parts[3:5])
+
+
 def verdicts(path):
     defs = definitions()
     typed = engine_answers(path.replace("divergences", "answers"))
@@ -668,6 +675,11 @@ def verdicts(path):
                         f"an open null bound is an uncertainty and the text warns of this very reading for a null B "
                         f"(CQL 1.5.3, Timing Phrases, Within, and Interval Operators, {SEMANTICS}); the text writes "
                         f"`within` only for a point B, so it does not spell out this form")
+        elif got is want and a_closed_null_quantity(parts):
+            cls, expected = "reference defect", engans
+            evidence = (f"reference defect: {who} answers {said} to `{expr}`, where the answer is {engans}: a closed null "
+                        f"Quantity bound is the maximum or the minimum Quantity, whose unit is the default one (CQL 1.5.3, "
+                        f"Appendix B, Maximum, Minimum, {SPEC}; plan 039, D2), so it is not read in the unit of the other bound; {RULE}")
         elif got is want:
             cls, expected = "reference defect", engans
             evidence = f"reference defect: {who} answers {said} to `{expr}`, where the answer is {engans}: {RULE}"

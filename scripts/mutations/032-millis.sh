@@ -43,6 +43,7 @@ CONF = ["go", "test", "-count=1", "-failfast", "./conformance"]
 REFS = ["go", "test", "-count=1", "-failfast", "-run", "^TestAnswersMatchTheReferences$/^millis$", "."]
 VERDICTS = ["go", "test", "-count=1", "-failfast", "-run", "^TestTheDivergencesAreConsistent$", "."]
 FI = "funcs/interval.go"
+TCN = "types/closed_null.go"
 FS = "funcs/interval_set.go"
 PENDING = ["go", "test", "-count=1", "-failfast", "-run", "^TestThePendingVerdictsDoNotGrow$", "."]
 
@@ -129,14 +130,16 @@ mutations = [
      (FI, "\tend, err := meetingPoint(ending, true)\n",
       "\tif !ending.HighClosed && !starting.LowClosed {\n\t\treturn fptypes.NewBoolean(false), nil\n\t}\n\tend, err := meetingPoint(ending, true)\n"), MEETS, "want"),
     ("a closed null bound of a number is unknown, as only a temporal one was read",
-     (FI, "return closedNullPoint(other, end), nil", "return cqltypes.ExtremeLike(other, end), nil"), CLOSEDNULL, "want"),
+     (FI, "return closedNullPoint(iv, end), nil",
+      "other := iv.High\n\t\t\tif end {\n\t\t\t\tother = iv.Low\n\t\t\t}\n\t\t\treturn cqltypes.ExtremeLike(other, end), nil"), CLOSEDNULL, "want"),
     ("an integer closed null bound takes the extreme of Integer or Long by the magnitude of the other bound",
      (FI, "\t\tif maximum {\n\t\t\treturn fptypes.NewInteger(math.MaxInt64)\n\t\t}\n\t\treturn fptypes.NewInteger(math.MinInt64)",
-      "\t\tlo, hi := int64(math.MinInt32), int64(math.MaxInt32)\n\t\tif v := other.(fptypes.Integer).Value(); v < lo || v > hi {\n\t\t\tlo, hi = math.MinInt64, math.MaxInt64\n\t\t}\n\t\tif maximum {\n\t\t\treturn fptypes.NewInteger(hi)\n\t\t}\n\t\treturn fptypes.NewInteger(lo)"), CLOSEDNULL, "want"),
+      "\t\tlo, hi := int64(math.MinInt32), int64(math.MaxInt32)\n\t\tif n := v.(fptypes.Integer).Value(); n < lo || n > hi {\n\t\t\tlo, hi = math.MinInt64, math.MaxInt64\n\t\t}\n\t\tif maximum {\n\t\t\treturn fptypes.NewInteger(hi)\n\t\t}\n\t\treturn fptypes.NewInteger(lo)"),
+     ["go", "test", "-count=1", "-failfast", "-run", "^TestAnswersMatchTheSnapshots$/^overlapsunion$", "."], "moved"),
     ("the extreme of a Quantity is left unknown",
-     (FI, "\t\treturn fptypes.NewQuantityFromDecimal(extremeDecimal(maximum).Value(), \"1\")", "\t\treturn nil"), CLOSEDNULL, "want"),
+     (TCN, "\t\treturn fptypes.NewQuantityFromDecimal(extremeDecimal(maximum), \"1\")", "\t\treturn nil"), CLOSEDNULL, "want"),
     ("a closed null bound is unknown, not the extreme of the type",
-     (FI, "\treturn cqltypes.ExtremeLike(other, maximum)\n}", "\t_ = cqltypes.ExtremeLike(other, maximum)\n\treturn nil\n}"), MEETS, "want"),
+     (TCN, "\treturn ExtremeLike(sample, maximum)\n}", "\t_ = ExtremeLike(sample, maximum)\n\treturn nil\n}"), MEETS, "want"),
     ("an open null bound is the extreme of the type, not unknown",
      (FI, "if closed {\n\t\t\treturn closedNullPoint", "if closed || !closed {\n\t\t\treturn closedNullPoint"), MEETS, "want"),
     ("the step past the limit of the type is an error, not null",

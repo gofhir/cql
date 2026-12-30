@@ -3134,8 +3134,8 @@ D9	Boolean false
 D90	Interval[Integer 8, Integer 8]
 D900	Boolean false
 D901	Boolean false
-D902	Interval[Integer 9223372036854775807, null]
-D903	Interval[Integer 9223372036854775807, null]
+D902	Interval[Integer 9223372036854775807, Integer 9223372036854775807]
+D903	Interval[Integer 9223372036854775807, Integer 9223372036854775807]
 D904	Boolean false
 D905	Boolean false
 D906	Boolean false

@@ -389,21 +389,22 @@ func TestOpenBoundsWithin(t *testing.T) {
 // of Integer leaves the interval empty, and an empty interval is refused when it
 // is built.
 //
-// The rows with an open null are null: it is unknown (CQL 1.5.3, Author's Guide,
-// Interval Values; plan 036), and the extreme of a type is not told apart
-// (backlog 1c65).
+// An open null is unknown (CQL 1.5.3, Author's Guide, Interval Values; plan
+// 036), but it is a value of the point type, so past a low bound written at the
+// maximum it can only be the maximum (plan 039). The low bound stands as written,
+// open as it is: the same non-conformance, over an interval that holds no point.
 func TestOpenBoundsTypeLimits(t *testing.T) {
 	for _, tt := range []struct{ expr, want string }{
-		{"Interval(9223372036854775807L, null) included in Interval(9223372036854775807L, null)", "null"},
+		{"Interval(9223372036854775807L, null) included in Interval(9223372036854775807L, null)", "true"},
 		{"Interval(9223372036854775807L, null) included in Interval[9223372036854775806L, null)", "null"},
-		{"Interval(9223372036854775807L, null) included in Interval[9223372036854775807L, null)", "null"},
+		{"Interval(9223372036854775807L, null) included in Interval[9223372036854775807L, null)", "true"},
 		{"Interval(@T23, @T23:59] included in Interval[@T23, @T23:59]", "true"},
-		{"Interval(@T23:59:59.999, null) included in Interval(@T23:59:59.999, null)", "null"},
-		{"Interval(@9999-12-31, null) included in Interval(@9999-12-31, null)", "null"},
+		{"Interval(@T23:59:59.999, null) included in Interval(@T23:59:59.999, null)", "true"},
+		{"Interval(@9999-12-31, null) included in Interval(@9999-12-31, null)", "true"},
 		{"Interval(@9999-12, @9999-12-31] included in Interval[@9999-12, @9999-12-31]", "true"},
-		{"Interval(@9999-12-31T23:59:59.999Z, null) included in Interval(@9999-12-31T23:59:59.999Z, null)", "null"},
+		{"Interval(@9999-12-31T23:59:59.999Z, null) included in Interval(@9999-12-31T23:59:59.999Z, null)", "true"},
 		{"Interval(@9999-12-31T23Z, @9999-12-31T23:59:59.999Z] included in Interval[@9999-12-31T23Z, @9999-12-31T23:59:59.999Z]", "true"},
-		{"Interval(null, @0001-01-01T00:00:00.000Z) included in Interval(null, @0001-01-01T00:00:00.000Z)", "null"},
+		{"Interval(null, @0001-01-01T00:00:00.000Z) included in Interval(null, @0001-01-01T00:00:00.000Z)", "true"},
 		// The other side of the limit has its neighbor, and the points compare.
 		{"Interval(4, 2147483647) included in Interval[5, 2147483647)", "true"},
 		{"Interval[5, 2147483647] includes Interval(4, 2147483647]", "true"},

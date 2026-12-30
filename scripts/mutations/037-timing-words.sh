@@ -115,8 +115,8 @@ mutations = [
     ("after reads the other ends",
      (FI, "compareFacing(a, b, true, func(c int) bool { return c > 0 })",
       "compareFacing(a, b, false, func(c int) bool { return c > 0 })"), [BY_BOUNDS, MOVED]),
-    ("a closed null is unknown to before and after",
-     (FI, "return cqltypes.ExtremeLike(other, end), nil", "return cqltypes.ExtremeLike(other, !end), nil"), [BY_BOUNDS, MOVED]),
+    ("a closed null is the other end of its type to before and after",
+     (FI, "return iv.Extreme(end), nil", "return iv.Extreme(!end), nil"), [BY_BOUNDS, MOVED]),
     # the steps off the type.
     ("a Decimal step past the maximum is compared",
      (FI, "\tcase fptypes.Decimal:\n\t\tif !WithinDecimal", "\tcase fptypes.Decimal:\n\t\tif false && !WithinDecimal"), [BY_STEP]),
@@ -186,8 +186,8 @@ mutations = [
     ("the oracle reads the start for the end",
      ("scripts/timingwords-area.py", "bound, closed = (hi, hc) if high else (lo, lc)\n    if bound is None:\n        return extreme",
       "bound, closed = (lo, lc) if high else (hi, hc)\n    if bound is None:\n        return extreme"), [(CHECK, "disagreements")]),
-    ("a row of 1c65 that answers the opposite is accepted",
-     ("testdata/snapshots/timingwords.answers.tsv", "\nD14\tnull\n", "\nD14\tBoolean true\n"), [(CHECK, "D14:")]),
+    ("a row a closed null decides that answers the opposite is accepted",
+     ("testdata/snapshots/timingwords.answers.tsv", "\nD14\tBoolean false\n", "\nD14\tBoolean true\n"), [(CHECK, "D14:")]),
     ("a row of 1c87 that answers the opposite is accepted",
      ("testdata/snapshots/timingwords.answers.tsv", "\nD2273\tnull\n", "\nD2273\tBoolean true\n"), [(CHECK, "D2273:")]),
     # code review 1.

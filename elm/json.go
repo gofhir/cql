@@ -63,6 +63,7 @@ type expressionNodeJSON struct {
 	System              *ExpressionNode       `json:"system,omitempty"`
 	Display             *string               `json:"display,omitempty"`
 	IsTypeSpecifier     *TypeSpecifier        `json:"isTypeSpecifier,omitempty"`
+	AsType              string                `json:"asType,omitempty"`
 	AsTypeSpecifier     *TypeSpecifier        `json:"asTypeSpecifier,omitempty"`
 	Strict              bool                  `json:"strict,omitempty"`
 	ToType              *TypeSpecifier        `json:"toTypeSpecifier,omitempty"`
@@ -118,6 +119,7 @@ func (e *ExpressionNode) MarshalJSON() ([]byte, error) {
 		System:              e.System,
 		Display:             e.Display,
 		IsTypeSpecifier:     e.IsTypeSpecifier,
+		AsType:              e.AsType,
 		AsTypeSpecifier:     e.AsTypeSpecifier,
 		Strict:              e.Strict,
 		ToType:              e.ToType,
@@ -197,6 +199,7 @@ func (e *ExpressionNode) UnmarshalJSON(data []byte) error {
 	e.System = raw.System
 	e.Display = raw.Display
 	e.IsTypeSpecifier = raw.IsTypeSpecifier
+	e.AsType = raw.AsType
 	e.AsTypeSpecifier = raw.AsTypeSpecifier
 	e.Strict = raw.Strict
 	e.ToType = raw.ToType

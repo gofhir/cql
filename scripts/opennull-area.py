@@ -584,68 +584,20 @@ PINNED = {
 5 in Interval[null, null)
 5 in Interval(null, null]
 """,
-    ('1c65', 'null'): """
-Interval[2147483647, 2147483647] includes Interval[2147483647, null)
-Interval[9223372036854775807L, 9223372036854775807L] includes Interval[9223372036854775807L, null)
-Interval[2147483647, null) includes Interval[2147483647, null)
-""",
-    ('1c73', 'Boolean false'): """
-Interval[1, null) = Interval(null, 9]
-Interval[1, null) = Interval[1, 5]
-Interval[5, null) = Interval(null, 5]
-Interval[5, null) = Interval[5, 9]
-Interval(5, null) = Interval(null, 9]
-Interval(null, 5] = Interval[5, null)
-Interval(null, 9] = Interval[1, null)
-Interval(null, 9] = Interval(5, null)
-Interval[1, 5] = Interval[1, null)
-Interval[5, 9] = Interval(null, 9]
-""",
     ('1c73', 'Boolean true'): """
-Interval[1, null) starts Interval[1, null)
 Interval[1, null) = Interval[1, null)
-Interval[1, null) starts Interval[1, 5]
-Interval[5, null) starts Interval[5, null)
 Interval[5, null) = Interval[5, null)
-Interval[5, null) starts Interval[5, 9]
-Interval(5, null) starts Interval(5, null)
 Interval(5, null) = Interval(5, null)
-Interval(null, 5] ends Interval(null, 5]
 Interval(null, 5] = Interval(null, 5]
-Interval(null, 5] = Interval[null, 5]
-Interval(null, 9] ends Interval(null, 9]
 Interval(null, 9] = Interval(null, 9]
-Interval(null, 5) ends Interval(null, 5)
 Interval(null, 5) = Interval(null, 5)
-Interval[1, 5] starts Interval[1, null)
-Interval[5, 9] ends Interval(null, 9]
 """,
     ('1c73', 'null'): """
-Interval[1, null) ends Interval(5, null)
-Interval[1, null) ends Interval[5, null]
-Interval[1, null) ends Interval[5, 5]
-Interval[5, null) starts Interval(null, 5)
 Interval[5, null) ends Interval(null, 5)
-Interval[5, null) starts Interval[null, 5]
 Interval(5, null) ends Interval[1, 5]
 Interval(5, null) ends Interval[5, 5]
-Interval(null, 5] starts Interval(null, 5)
-Interval(null, 9] ends Interval[5, null]
-Interval(null, 9] starts Interval[1, 5]
-Interval(null, 9] starts Interval[5, 5]
 Interval(null, 5) starts Interval[5, null)
-Interval(null, 5) ends Interval[5, null)
 Interval(null, 5) starts Interval[5, 9]
-Interval[5, null] ends Interval(5, null)
-Interval[5, null] starts Interval(null, 9]
-Interval[5, null] ends Interval(null, 9]
-Interval[null, 5] starts Interval[1, null)
-Interval[null, 5] ends Interval[1, null)
-Interval[null, 5] starts Interval(5, null)
-Interval[null, 5] ends Interval(5, null)
-Interval[1, 5] ends Interval(5, null)
-Interval[5, 9] ends Interval(5, null)
-Interval[5, 5] ends Interval(5, null)
 """,
     ('1c74', 'null'): """
 0 between 1 and null
@@ -657,10 +609,9 @@ Interval(null, @T10:00:00.000) contains @T10:00
 }
 
 REASONS = {
-    "1c73": "`starts`, `ends` and `=` still read an open null bound as no bound, which is out of the scope of plan 036",
+    "1c73": "`=` over open nulls reads two on the same side as one bound, and `starts` and `ends` do not hold an unknown end between the other bound of its interval and the extreme",
     "1c74": "`between` with a null limit answers null where one half is already false, which is out of the scope of plan 036",
     "1c63": "an interval of two null literals is read as null before the question, and does not take the point type of the other operand",
-    "1c65": "at the edge of the type an unknown bound has one value only, which needs the static type of the point, not known at run time",
     "not in the backlog": "`contains` without a precision compares a point with a known open bound as written, not with the ending point 09:59:59.999, so a point of the minute is not ordered; the comparison is the one main makes",
 }
 DEFECTS = {expr: (k, answer) for (k, answer), block in PINNED.items() for expr in block.strip().split("\n")}

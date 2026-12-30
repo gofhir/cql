@@ -95,7 +95,7 @@ func IntervalUnion(a, b cqltypes.Interval) (fptypes.Value, error) {
 	if err != nil || !ok {
 		return nil, err
 	}
-	return cqltypes.NewInterval(low.value, high.value, low.closed, high.closed), nil
+	return cqltypes.NewInterval(low.value, high.value, low.closed, high.closed).OfPoint(a.Point), nil
 }
 
 // IntervalIntersect returns the intersection of two intervals.
@@ -120,7 +120,7 @@ func IntervalIntersect(a, b cqltypes.Interval) (fptypes.Value, error) {
 	if err != nil || !ok {
 		return nil, err
 	}
-	return cqltypes.NewInterval(low.value, high.value, low.closed, high.closed), nil
+	return cqltypes.NewInterval(low.value, high.value, low.closed, high.closed).OfPoint(a.Point), nil
 }
 
 // intervalPredecessor and intervalSuccessor are the value one step before and
@@ -216,7 +216,7 @@ func IntervalExcept(a, b cqltypes.Interval) (fptypes.Value, error) {
 		if cmpLow <= 0 && b.High != nil {
 			// b covers the low end → result starts where b ends
 			newLow, lowClosed := lowAfter(b)
-			return cqltypes.NewInterval(newLow, a.High, lowClosed, a.HighClosed), nil
+			return cqltypes.NewInterval(newLow, a.High, lowClosed, a.HighClosed).OfPoint(a.Point), nil
 		}
 	}
 	// If b overlaps the high end of a, return the lower portion
@@ -231,7 +231,7 @@ func IntervalExcept(a, b cqltypes.Interval) (fptypes.Value, error) {
 		if cmpHigh >= 0 && b.Low != nil {
 			// b covers the high end → result ends where b starts
 			newHigh, highClosed := highBefore(b)
-			return cqltypes.NewInterval(a.Low, newHigh, a.LowClosed, highClosed), nil
+			return cqltypes.NewInterval(a.Low, newHigh, a.LowClosed, highClosed).OfPoint(a.Point), nil
 		}
 	}
 	// b is entirely inside a — would split a into two disjoint intervals, which is null in CQL
@@ -281,6 +281,19 @@ func IntervalAfter(a, b cqltypes.Interval) (fptypes.Value, error) {
 // faces a: the end of a and the start of b, or, for after, the start of a and
 // the end of b. Where either is unknown, so is the answer.
 func compareFacing(a, b cqltypes.Interval, after bool, holds func(int) bool) (fptypes.Value, error) {
+	// With no null there is one reading, and no closure to build for two.
+	if a.Low != nil && a.High != nil && b.Low != nil && b.High != nil || !cqltypes.EitherPoint(a, b) {
+		return compareFacingAt(a, b, after, holds)
+	}
+	return overEitherPoint(a, b, func(a, b cqltypes.Interval) (fptypes.Value, error) {
+		return compareFacingAt(a, b, after, holds)
+	})
+}
+
+// compareFacingAt is compareFacing with the point types settled.
+func compareFacingAt(a, b cqltypes.Interval, after bool, holds func(int) bool) (fptypes.Value, error) {
+	pr := promoteIntervals(a, b)
+	a, b = pr[0], pr[1]
 	x, err := facingPoint(a, !after)
 	if err != nil {
 		return nil, err
@@ -302,17 +315,17 @@ func compareFacing(a, b cqltypes.Interval, after bool, holds func(int) bool) (fp
 
 // facingPoint is the starting or the ending point of an interval as the
 // comparisons read it, by Start and End: an open bound stepped inwards, and a
-// closed null temporal bound the extreme of its type. It is nil where the point
-// is unknown: an open null, a numeric closed null (backlog 1c65), and a step
-// past the range of the type, the Decimal's too.
+// closed null bound the extreme of its type. It is nil where the point is
+// unknown: an open null, a closed null of a type not told, and a step past the
+// range of the type, the Decimal's too.
 func facingPoint(iv cqltypes.Interval, end bool) (fptypes.Value, error) {
-	bound, closed, other, step := iv.Low, iv.LowClosed, iv.High, iv.Start
+	bound, closed, step := iv.Low, iv.LowClosed, iv.Start
 	if end {
-		bound, closed, other, step = iv.High, iv.HighClosed, iv.Low, iv.End
+		bound, closed, step = iv.High, iv.HighClosed, iv.End
 	}
 	if bound == nil {
 		if closed {
-			return cqltypes.ExtremeLike(other, end), nil
+			return iv.Extreme(end), nil
 		}
 		return nil, nil
 	}
@@ -342,6 +355,10 @@ func facingPoint(iv cqltypes.Interval, end bool) (fptypes.Value, error) {
 // equal to the successor of the ending point of the second". A true half settles
 // the answer even where the other is unknown: true or null is true.
 func IntervalMeets(a, b cqltypes.Interval) (fptypes.Value, error) {
+	return overEitherPoint(a, b, intervalMeetsAt)
+}
+
+func intervalMeetsAt(a, b cqltypes.Interval) (fptypes.Value, error) {
 	pr := promoteIntervals(a, b)
 	a, b = pr[0], pr[1]
 	before, err := intervalMeetsPoints(a, b, false)
@@ -375,8 +392,7 @@ func threeValuedOr(a, b fptypes.Value) fptypes.Value {
 // operators read it: the first or the last point it includes (Start and End,
 // CQL 1.5.3, https://cql.hl7.org/N1A/09-b-cqlreference.html#start), so an open
 // bound is stepped inwards at the precision it writes; a closed null bound is
-// the minimum or the maximum of the point type, of the type of the other bound
-// (closedNullPoint); and an open null bound is unknown, as is a bound at the
+// the minimum or the maximum of the point type (closedNullPoint); and an open null bound is unknown, as is a bound at the
 // limit of its type that cannot be stepped inwards. An unknown point is nil.
 func meetingPoint(iv cqltypes.Interval, end bool) (fptypes.Value, error) {
 	bound, closed := iv.Low, iv.LowClosed
@@ -384,12 +400,8 @@ func meetingPoint(iv cqltypes.Interval, end bool) (fptypes.Value, error) {
 		bound, closed = iv.High, iv.HighClosed
 	}
 	if bound == nil {
-		other := iv.High
-		if end {
-			other = iv.Low
-		}
 		if closed {
-			return closedNullPoint(other, end), nil
+			return closedNullPoint(iv, end), nil
 		}
 		return nil, nil
 	}
@@ -403,38 +415,38 @@ func meetingPoint(iv cqltypes.Interval, end bool) (fptypes.Value, error) {
 	return pointOrUnknown(point, err)
 }
 
-// closedNullPoint is the minimum or the maximum of the point type that a closed null
-// bound stands for in Start and End (CQL 1.5.3,
-// https://cql.hl7.org/N1A/09-b-cqlreference.html#start), the type being the one of the
-// other bound. An integer-valued bound always takes the extreme of Long: an Integer and a
-// Long are one value type here, so the other bound cannot tell which one the interval is,
-// and the extreme of Long is the one that cannot be mistaken. For an Integer interval the
-// answer does not change, because no Integer point, and no step of one from one, equals
-// the minimum or the maximum of a Long. A Quantity's extreme is the extreme decimal with
-// the default unit `1` (Minimum, Maximum, 1.5.3), whatever the unit of the other bound is;
-// it is compared through the equality of `=`, so it is null only where the units are not
+// closedNullPoint is what a closed null bound of iv stands for in Start and End:
+// the extreme of its point type (types.Interval.Extreme). Where it is not known
+// whether the points are Integers or Longs it is that of the written bound
+// (extremeOfValue): the phrases answer for both types before they get here
+// (overEitherPoint), and the set operators take the extreme that cannot be
+// mistaken.
+func closedNullPoint(iv cqltypes.Interval, maximum bool) fptypes.Value {
+	if v := iv.Extreme(maximum); v != nil {
+		return v
+	}
+	sample := iv.Low
+	if sample == nil {
+		sample = iv.High
+	}
+	return extremeOfValue(sample, maximum)
+}
+
+// extremeOfValue is the minimum or the maximum of the type of a value, with Long
+// for an integer one: an Integer and a Long are one value here, and no Integer
+// point, nor a step of one, equals an extreme of Long. A Quantity's has the
+// default unit 1 (CQL 1.5.3, Appendix B, Maximum,
+// https://cql.hl7.org/N1A/09-b-cqlreference.html#maximum), and is compared
+// through the equality of `=`, so it is unknown only where the units are not
 // comparable. The extreme of a type with none is unknown.
-func closedNullPoint(other fptypes.Value, maximum bool) fptypes.Value {
-	switch other.(type) {
-	case fptypes.Integer:
+func extremeOfValue(v fptypes.Value, maximum bool) fptypes.Value {
+	if _, ok := v.(fptypes.Integer); ok {
 		if maximum {
 			return fptypes.NewInteger(math.MaxInt64)
 		}
 		return fptypes.NewInteger(math.MinInt64)
-	case fptypes.Decimal:
-		return extremeDecimal(maximum)
-	case fptypes.Quantity:
-		return fptypes.NewQuantityFromDecimal(extremeDecimal(maximum).Value(), "1")
 	}
-	return cqltypes.ExtremeLike(other, maximum)
-}
-
-// extremeDecimal is the minimum or the maximum Decimal.
-func extremeDecimal(maximum bool) fptypes.Decimal {
-	if maximum {
-		return fptypes.NewDecimalFromDecimal(maxDecimal)
-	}
-	return fptypes.NewDecimalFromDecimal(maxDecimal.Neg())
+	return cqltypes.NewInterval(v, v, true, true).Extreme(maximum)
 }
 
 // pointOrUnknown reads a step past the limit of its type as no point: the

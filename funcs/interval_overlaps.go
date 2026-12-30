@@ -58,15 +58,33 @@ type pointsOf struct {
 // a bare number next to a Quantity is a Quantity of unit 1 (CQL 1.5.3, Implicit Conversions).
 // The step of an open bound depends on the type (1 or 1e-8), so stepping before promoting
 // reads `Interval[1, 5)` as ending at 4 next to `Interval[4.5, 4.8]`. Null bounds stay null.
+// It may write in ivs, which must not be a list its caller was given.
 func promoteIntervals(ivs ...cqltypes.Interval) []cqltypes.Interval {
-	var hasDecimal, hasQuantity bool
-	for _, iv := range ivs {
-		for _, b := range []fptypes.Value{iv.Low, iv.High} {
+	var hasDecimal, hasQuantity, needsCommonPoint bool
+	for i := range ivs {
+		needsCommonPoint = needsCommonPoint || ivs[i].Point != ivs[0].Point
+		for _, b := range [2]fptypes.Value{ivs[i].Low, ivs[i].High} {
 			switch b.(type) {
+			case nil:
+				needsCommonPoint = true
 			case fptypes.Decimal:
 				hasDecimal = true
 			case fptypes.Quantity:
 				hasQuantity = true
+			}
+		}
+	}
+	// Two intervals are compared in one point type, which one of unknown type may leave
+	// unknown for both. A list, as collapse has, is one of Longs where any of its
+	// intervals is, and each keeps its own otherwise.
+	if needsCommonPoint && len(ivs) > 1 {
+		t := ivs[0]
+		for _, iv := range ivs[1:] {
+			t = t.OfPoint(cqltypes.CommonPoint(t, iv))
+		}
+		if t.Point == cqltypes.PointLong || len(ivs) == 2 {
+			for i := range ivs {
+				ivs[i].Point = t.Point
 			}
 		}
 	}
@@ -89,7 +107,7 @@ func promoteIntervals(ivs ...cqltypes.Interval) []cqltypes.Interval {
 	}
 	out := make([]cqltypes.Interval, len(ivs))
 	for i, iv := range ivs {
-		out[i] = cqltypes.NewInterval(convert(iv.Low), convert(iv.High), iv.LowClosed, iv.HighClosed)
+		out[i] = iv.WithBounds(convert(iv.Low), convert(iv.High)).OfPoint(cqltypes.PointUnknown)
 	}
 	return out
 }
@@ -203,6 +221,10 @@ func overlapsAt(p pointsOf) (fptypes.Value, error) {
 
 // intervalOverlapsAt is overlapsAt over two intervals.
 func intervalOverlapsAt(a, b cqltypes.Interval) (fptypes.Value, error) {
+	return overEitherPoint(a, b, overlapsOfPoint)
+}
+
+func overlapsOfPoint(a, b cqltypes.Interval) (fptypes.Value, error) {
 	p, err := intervalPoints(a, b)
 	if err != nil {
 		return nil, err
@@ -214,6 +236,12 @@ func intervalOverlapsAt(a, b cqltypes.Interval) (fptypes.Value, error) {
 // `overlaps after` (the first ends after the second): the overlap, and the direction,
 // with the and of three values.
 func overlapsDirected(a, b cqltypes.Interval, after bool) (fptypes.Value, error) {
+	return overEitherPoint(a, b, func(a, b cqltypes.Interval) (fptypes.Value, error) {
+		return overlapsDirectedAt(a, b, after)
+	})
+}
+
+func overlapsDirectedAt(a, b cqltypes.Interval, after bool) (fptypes.Value, error) {
 	p, err := intervalPoints(a, b)
 	if err != nil {
 		return nil, err
@@ -267,7 +295,7 @@ func isTypeExtreme(v fptypes.Value, maximum bool) bool {
 	if q, isQuantity := v.(fptypes.Quantity); isQuantity && q.Unit() != "1" {
 		return false
 	}
-	ext := closedNullPoint(v, maximum)
+	ext := extremeOfValue(v, maximum)
 	if ext == nil {
 		return false
 	}
@@ -345,6 +373,8 @@ func pickEdge(x, y edge, greater, high bool) (winner edge, ok bool, err error) {
 			}
 		case finer(y, x):
 			return y, true, nil
+		case x.value == nil:
+			return y, true, nil // the extreme as written, which a wider type keeps
 		}
 		return x, true, nil
 	case (cmp > 0) == greater:
@@ -381,5 +411,5 @@ func pickBounds(a, b cqltypes.Interval, union bool) (low, high edge, ok bool, er
 // PromotedWithPoint is iv with its Integer and Long bounds promoted next to v, as
 // promoteIntervals does. A Decimal next to a Quantity stays a Decimal.
 func PromotedWithPoint(iv cqltypes.Interval, v fptypes.Value) cqltypes.Interval {
-	return promoteIntervals(iv, cqltypes.NewInterval(v, v, true, true))[0]
+	return promoteIntervals(iv, cqltypes.NewInterval(v, v, true, true).OfPoint(iv.Point))[0]
 }

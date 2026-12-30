@@ -25,7 +25,6 @@ files = subprocess.run(["git", "-C", repo, "ls-files", "-co", "--exclude-standar
 
 FS = "funcs/interval_set.go"
 SU = "types/successor.go"
-EV = "eval/evaluator.go"
 IR = "eval/integer_range.go"
 SF = "sema/systemfuncs.go"
 HAND = ["go", "test", "-count=1", "-failfast", "-run", "^(TestQuantityStepByHand|TestQuantityStepThroughImportedELM)$", "."]
@@ -38,9 +37,6 @@ UNITS = ["go", "test", "-count=1", "-failfast", "-run", "^(TestMixedBoundInterva
 
 SIZE_HEAD = "\tswitch x := w.(type) {\n\tcase fptypes.Integer:\n"
 STEP_HEAD = "\tswitch low.(type) {\n\tcase fptypes.Integer, fptypes.Decimal, fptypes.Quantity:\n"
-WIDTH_OP = "\tcase ast.OpWidthOf:\n\t\tif iv, ok := operand.(cqltypes.Interval); ok {\n\t\t\tv, err := funcs.IntervalWidth(iv)\n\t\t\treturn e.stepWithinItsType(n, v, err)"
-WIDTH_FN = "\t\tif iv, ok := src.(cqltypes.Interval); ok {\n\t\t\tv, err := funcs.IntervalWidth(iv)\n\t\t\treturn e.stepWithinItsType(n, v, err)"
-SIZE_FN = "\t\tif iv, ok := src.(cqltypes.Interval); ok {\n\t\t\tv, err := funcs.IntervalSize(iv)\n\t\t\treturn e.stepWithinItsType(n, v, err)"
 
 # name, (path, old, new), commands with the text each failure has to hold
 mutations = [
@@ -63,12 +59,9 @@ mutations = [
     ("an Integer width past the 32 bits is not null",
      (IR, "\treturn e.certainBoundary(interval, true, seen) && e.certainBoundary(interval, false, seen)", "\treturn false"),
      [(HAND, "want null"), (AREA, "moved")]),
-    ("an Integer width past the 32 bits is not null (the function form)",
-     (EV, WIDTH_FN, "\t\tif iv, ok := src.(cqltypes.Interval); ok {\n\t\t\treturn funcs.IntervalWidth(iv)"),
-     [(HAND, "want null"), (AREA, "moved")]),
-    ("an Integer width past the 32 bits is not null (width of)",
-     (EV, WIDTH_OP, "\tcase ast.OpWidthOf:\n\t\tif iv, ok := operand.(cqltypes.Interval); ok {\n\t\t\treturn funcs.IntervalWidth(iv)"),
-     [(HAND, "want null"), (AREA, "moved")]),
+    ("an Integer width past the 32 bits is not null, whichever way it is asked for",
+     (FS, "return withinPoints(interval, hi-lo), nil", "return fptypes.NewInteger(hi - lo), nil"),
+     [(HAND, "want null")]),
     ("a Long width past the 64 bits wraps",
      (FS, "if lo < 0 && hi > math.MaxInt64+lo || lo > 0 && hi < math.MinInt64+lo {", "if false {"),
      [(HAND, "want null"), (AREA, "moved")]),
@@ -85,8 +78,8 @@ mutations = [
      (FS, "\t\tif x.Value() == math.MaxInt64 {\n\t\t\treturn nil, nil\n\t\t}\n", ""),
      [(HAND, "want null"), (AREA, "moved")]),
     ("the sum of the point size of an Integer Size is not checked for the 32 bits",
-     (EV, SIZE_FN, "\t\tif iv, ok := src.(cqltypes.Interval); ok {\n\t\t\treturn funcs.IntervalSize(iv)"),
-     [(HAND, "want null"), (AREA, "moved")]),
+     (FS, "return withinPoints(interval, x.Value()+1), nil", "return fptypes.NewInteger(x.Value() + 1), nil"),
+     [(HAND, "want null")]),
     ("an Integer promotes to the Decimal of the other bound after the step, not before (Size and width)",
      (FS, "\t\t\tlow = decimalToValue(l.ToDecimal().Value())\n", "\t\t\t_ = l\n"),
      [(HAND, "is not")]),
