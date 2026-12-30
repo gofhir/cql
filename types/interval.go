@@ -4,6 +4,7 @@ package types
 import (
 	"errors"
 	"fmt"
+	"math"
 
 	fptypes "github.com/gofhir/fhirpath/types"
 )
@@ -15,6 +16,8 @@ type Interval struct {
 	High       fptypes.Value
 	LowClosed  bool
 	HighClosed bool
+	// Point is the point type where the bounds do not tell it. Equality ignores it.
+	Point PointType
 }
 
 // NewInterval creates a new Interval.
@@ -76,6 +79,9 @@ func (i Interval) Equal(other fptypes.Value) bool {
 	if !ok {
 		return false
 	}
+	if !written(&i, &o) {
+		i, o = ClosedPair(i, o)
+	}
 	return samePoint(i.Low, i.LowClosed, o.Low, o.LowClosed, Successor, valuesEqual) &&
 		samePoint(i.High, i.HighClosed, o.High, o.HighClosed, Predecessor, valuesEqual)
 }
@@ -89,6 +95,9 @@ func (i Interval) Equivalent(other fptypes.Value) bool {
 	o, ok := other.(Interval)
 	if !ok {
 		return false
+	}
+	if !written(&i, &o) {
+		i, o = ClosedPair(i, o)
 	}
 	return samePoint(i.Low, i.LowClosed, o.Low, o.LowClosed, Successor, valuesEquivalent) &&
 		samePoint(i.High, i.HighClosed, o.High, o.HighClosed, Predecessor, valuesEquivalent)
@@ -179,12 +188,28 @@ func (i Interval) Contains(point fptypes.Value) (bool, error) {
 	if !ok {
 		return false, fmt.Errorf("cannot compare %s", point.Type())
 	}
+	if i.openNullLow() || i.openNullHigh() {
+		i, comp = i.sharedWith(comp)
+	}
 	lowOk, lowErr := i.lowAdmits(comp)
 	if lowErr != nil && !UndecidableComparison(lowErr) || lowErr == nil && !lowOk {
 		return false, lowErr
 	}
 	highOk, highErr := i.highAdmits(comp)
 	return AndOfComparisons(lowOk, lowErr, highOk, highErr)
+}
+
+// sharedWith is i and point in the type they have in common, which is the one an
+// open null is read in: it may be any value up to the extreme of that type.
+func (i Interval) sharedWith(point fptypes.Comparable) (Interval, fptypes.Comparable) {
+	i, p := promoteNumbers(i, NewInterval(point, point, true, true))
+	if n, ok := p.Low.(fptypes.Integer); ok && (n.Value() < math.MinInt32 || n.Value() > math.MaxInt32) {
+		i.Point = PointLong
+	}
+	if c, ok := p.Low.(fptypes.Comparable); ok {
+		point = c
+	}
+	return i, point
 }
 
 // lowAdmits is whether the point is not before the interval.
@@ -241,6 +266,9 @@ func (i Interval) highAdmits(point fptypes.Comparable) (bool, error) {
 // written, which is a known non-conformance (CQL 1.5.3, Successor: "If the
 // argument is already the maximum value for the type, a null is returned").
 func (i Interval) Includes(other Interval) (bool, error) {
+	if !written(&i, &other) {
+		i, other = ClosedPair(i, other)
+	}
 	lowOk, lowErr := i.includesLow(other)
 	if lowErr != nil && !UndecidableComparison(lowErr) {
 		return false, lowErr
@@ -254,6 +282,9 @@ func (i Interval) Includes(other Interval) (bool, error) {
 // ends after it. Over an open null that is not known from equality, which takes
 // two unknown bounds for the same one.
 func (i Interval) ProperlyIncludes(other Interval) (bool, error) {
+	if !written(&i, &other) {
+		i, other = ClosedPair(i, other)
+	}
 	included, err := i.Includes(other)
 	if err != nil && !UndecidableComparison(err) {
 		return false, err
@@ -265,10 +296,21 @@ func (i Interval) ProperlyIncludes(other Interval) (bool, error) {
 	return AndOfComparisons(included, err, !same, sameErr)
 }
 
+// rangedLow reports two low bounds compared as the ranges of what they may be: an open
+// null, or a null on one side only, open or of a type not told.
+func (i Interval) rangedLow(other Interval) bool {
+	return i.openNullLow() || other.openNullLow() || (i.Low == nil) != (other.Low == nil)
+}
+
+// rangedHigh is rangedLow for the high bounds.
+func (i Interval) rangedHigh(other Interval) bool {
+	return i.openNullHigh() || other.openNullHigh() || (i.High == nil) != (other.High == nil)
+}
+
 // startsBefore is whether i starts before other, asked of an interval that
 // includes it: over known bounds, that their starting points are not the same.
 func (i Interval) startsBefore(other Interval) (bool, error) {
-	if i.openNullLow() || other.openNullLow() {
+	if i.rangedLow(other) {
 		return before(i.startRange(), other.startRange())
 	}
 	return !samePoint(i.Low, i.LowClosed, other.Low, other.LowClosed, Successor, valuesEqual), nil
@@ -276,7 +318,7 @@ func (i Interval) startsBefore(other Interval) (bool, error) {
 
 // endsBefore is startsBefore for the ending points.
 func (i Interval) endsBefore(other Interval) (bool, error) {
-	if i.openNullHigh() || other.openNullHigh() {
+	if i.rangedHigh(other) {
 		return before(i.endRange(), other.endRange())
 	}
 	return !samePoint(i.High, i.HighClosed, other.High, other.HighClosed, Predecessor, valuesEqual), nil
@@ -330,9 +372,18 @@ func EndPoints(a, b Interval) (first, second fptypes.Value) {
 	return ea, eb
 }
 
+// EndsWithin is whether the ending point of other, or its starting point where low is true,
+// is within that end of i: one half of Includes.
+func (i Interval) EndsWithin(other Interval, low bool) (bool, error) {
+	if low {
+		return i.includesLow(other)
+	}
+	return i.includesHigh(other)
+}
+
 // includesLow is whether the starting point of i is at or before that of other.
 func (i Interval) includesLow(other Interval) (bool, error) {
-	if i.openNullLow() || other.openNullLow() {
+	if i.rangedLow(other) {
 		return atOrBefore(i.startRange(), other.startRange())
 	}
 	if other.Low == nil || i.Low == nil {
@@ -355,7 +406,7 @@ func (i Interval) includesLow(other Interval) (bool, error) {
 
 // includesHigh is whether the ending point of other is at or before that of i.
 func (i Interval) includesHigh(other Interval) (bool, error) {
-	if i.openNullHigh() || other.openNullHigh() {
+	if i.rangedHigh(other) {
 		return atOrBefore(other.endRange(), i.endRange())
 	}
 	if other.High == nil || i.High == nil {
@@ -638,7 +689,7 @@ func and3(a, b int) int {
 // certainly in the other. An answer that stays unknown is returned as ErrOverlapUnknown,
 // which UndecidableComparison reads as null. The operators in funcs answer the same.
 func (i Interval) Overlaps(other Interval) (bool, error) {
-	i, other = promoteIntegers(i, other)
+	i, other = promoteNumbers(i, other)
 	var p [4]endpoint // startA, endA, startB, endB
 	for n, iv := range [2]Interval{i, other} {
 		for k, end := range [2]bool{false, true} {
@@ -698,25 +749,38 @@ func witnessIn(point, first, last endpoint) (lo, hi int, err error) {
 	return lo, hi, err
 }
 
-// promoteIntegers writes the Integer bounds of two intervals as Decimals when any bound of
-// either is a Decimal, before any open bound is stepped: the step depends on the type (1 or
-// 1e-8), as the operator's implicit conversion does (CQL 1.5.3, Implicit Conversions).
-func promoteIntegers(a, b Interval) (first, second Interval) {
-	hasDecimal := false
+// promoteNumbers writes the numeric bounds of two intervals in the type they have in common
+// before any open bound is stepped or a closed null is read: an Integer next to a Decimal is a
+// Decimal, and a bare number next to a Quantity a Quantity of unit 1 (CQL 1.5.3, Implicit
+// Conversions).
+func promoteNumbers(a, b Interval) (first, second Interval) {
+	var hasDecimal, hasQuantity, bare bool
 	for _, v := range [4]fptypes.Value{a.Low, a.High, b.Low, b.High} {
-		if _, ok := v.(fptypes.Decimal); ok {
-			hasDecimal = true
+		switch v.(type) {
+		case fptypes.Quantity:
+			hasQuantity = true
+		case fptypes.Decimal:
+			hasDecimal, bare = true, true
+		case fptypes.Integer:
+			bare = true
 		}
 	}
-	if !hasDecimal {
+	if !bare || !hasDecimal && !hasQuantity {
 		return a, b
 	}
 	conv := func(v fptypes.Value) fptypes.Value {
-		if n, ok := v.(fptypes.Integer); ok {
+		switch n := v.(type) {
+		case fptypes.Integer:
+			if hasQuantity {
+				return fptypes.NewQuantityFromDecimal(n.ToDecimal().Value(), "1")
+			}
 			return fptypes.NewDecimalFromInt(n.Value())
+		case fptypes.Decimal:
+			if hasQuantity {
+				return fptypes.NewQuantityFromDecimal(n.Value(), "1")
+			}
 		}
 		return v
 	}
-	return NewInterval(conv(a.Low), conv(a.High), a.LowClosed, a.HighClosed),
-		NewInterval(conv(b.Low), conv(b.High), b.LowClosed, b.HighClosed)
+	return a.WithBounds(conv(a.Low), conv(a.High)), b.WithBounds(conv(b.Low), conv(b.High))
 }

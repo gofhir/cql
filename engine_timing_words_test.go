@@ -163,14 +163,14 @@ func TestBeforeAndAfterReadStartAndEnd(t *testing.T) {
 		)
 	}
 	// A closed null is the minimum or the maximum of the point type (Start,
-	// End). A numeric one is backlog 1c65, and stays null.
+	// End), a numeric one too (plan 039).
 	rows = append(rows,
 		timingWordRow{"@2020-01-01 before Interval[null, @2020-02-01]", "false"},
 		timingWordRow{"@2020-01-01 after Interval[@2019-01-01, null]", "false"},
 		timingWordRow{"Interval[null, @2020-02-01] before Interval[@2020-03-01, @2020-04-01]", "true"},
 		timingWordRow{"Interval[@2020-01-01, null] before Interval[@2020-03-01, @2020-04-01]", "false"},
 		timingWordRow{"Interval[@2020-03-01, @2020-04-01] after Interval[@2020-01-01, null]", "false"},
-		timingWordRow{"Interval[1, null] before Interval[5, 9]", "null"},
+		timingWordRow{"Interval[1, null] before Interval[5, 9]", "false"},
 	)
 	expectTimingWords(t, rows)
 }
@@ -323,16 +323,15 @@ define Long: 2147483647L before L
 	}
 }
 
-// TestANumericClosedNullIsNullBehindAWord pins decision D2 of plan 037: `end of
-// Interval[2, null]` is null for a numeric point type, where the text says the
-// maximum of the type. It is backlog 1c65, which needs the static type; the
-// last row is a true that should be false, until then.
-func TestANumericClosedNullIsNullBehindAWord(t *testing.T) {
+// TestANumericClosedNullBehindAWordIsTheEndOfItsType: `end of Interval[2, null]`
+// is the maximum of the type behind a word of a phrase as anywhere else (CQL
+// 1.5.3, Appendix B, End; plan 039, which closes decision D2 of plan 037).
+func TestANumericClosedNullBehindAWordIsTheEndOfItsType(t *testing.T) {
 	expectTimingWords(t, []timingWordRow{
-		{"Interval[2, null] ends during Interval[1, 9]", "null"},
-		{"Interval[1, null] includes end Interval[2, null]", "null"},
-		{"Interval[2, null] ends during Interval[1, null]", "null"},
-		{"Interval[2, null] ends during {null as Integer}", "true"},
+		{"Interval[2, null] ends during Interval[1, 9]", "false"},
+		{"Interval[1, null] includes end Interval[2, null]", "true"},
+		{"Interval[2, null] ends during Interval[1, null]", "true"},
+		{"Interval[2, null] ends during {null as Integer}", "false"},
 	})
 }
 
@@ -856,6 +855,7 @@ var timingWordOperands = [][]string{
 // CQL and from the ELM of it. The phrases with a quantity only from CQL, whose
 // ELM does not keep it (backlog 1c85).
 func TestTimingWordsAgreeWithStartOfAndEndOf(t *testing.T) {
+	parallelUnlessRewriting(t)
 	type form struct {
 		phrase, written string // with %A and %B for the operands
 		quantity        bool
@@ -897,6 +897,15 @@ func TestTimingWordsAgreeWithStartOfAndEndOf(t *testing.T) {
 		}
 	}
 
+	// The point `end of` gives has no type in our ELM, which keeps no static type,
+	// and next to an interval of Integers these are null there (plan 039, limits).
+	elmUnknown := map[string]bool{
+		"Interval[2, null] ends on or after Interval[2, null]":   true,
+		"Interval[2, null] on or before end Interval[2, null]":   true,
+		"Interval[2, null] same or before end Interval[2, null]": true,
+	}
+	seenUnknown := 0
+
 	fill := func(s, a, b string) string { return strings.NewReplacer("%A", a, "%B", b).Replace(s) }
 	asked, wrong := 0, 0
 	for _, operands := range timingWordOperands {
@@ -937,7 +946,11 @@ func TestTimingWordsAgreeWithStartOfAndEndOf(t *testing.T) {
 			// `start of` an Integer interval open at the maximum is a Long's
 			// step in ELM, which has no static type, and null by the phrase's
 			// own comparisons: the two paths are compared from CQL only.
-			if !quantity[i] && !strings.Contains(exprs[i], "Interval(2147483647, null]") {
+			switch {
+			case quantity[i] || strings.Contains(exprs[i], "Interval(2147483647, null]"):
+			case elmUnknown[exprs[i]] && elmAnswers[i] == "null" && elmAnswers[i+1] == "null":
+				seenUnknown++
+			default:
 				bad = bad || elmAnswers[i] != want || elmAnswers[i+1] != want
 			}
 			if bad {
@@ -951,6 +964,9 @@ func TestTimingWordsAgreeWithStartOfAndEndOf(t *testing.T) {
 	}
 	if wrong > 0 {
 		t.Errorf("%d of %d phrases differ from their written form", wrong, asked)
+	}
+	if seenUnknown != len(elmUnknown) {
+		t.Errorf("%d of the %d phrases that our ELM leaves unknown were seen", seenUnknown, len(elmUnknown))
 	}
 	if asked < 1000 {
 		t.Fatalf("only %d phrases asked", asked)

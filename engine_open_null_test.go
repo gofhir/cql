@@ -132,12 +132,12 @@ func openNullLimitRows() []openNullRow {
 	add("Interval(@9999-12-31, null) contains @9999-12-31", "false")
 	add("Interval(null, @0001-01-01] contains @0001-01-01", "true")
 	add("Interval[@2020-01-10, null) contains @9999-12-31", "null")
-	// The extreme of the type is not told apart from any other point (plan 036,
-	// "Fuera", backlog 1c65): null claims nothing false.
-	add("Interval[2147483647, 2147483647] includes Interval[2147483647, null)", "null")
+	// An open null past a low bound at the maximum of its type can only be that
+	// maximum (plan 039); below it, as in the Long rows, it may be further.
+	add("Interval[2147483647, 2147483647] includes Interval[2147483647, null)", "true")
 	add("Interval[2147483647L, 2147483647L] includes Interval[2147483647L, null)", "null")
-	add("Interval[9223372036854775807L, 9223372036854775807L] includes Interval[9223372036854775807L, null)", "null")
-	add("Interval[2147483647, null) includes Interval[2147483647, null)", "null")
+	add("Interval[9223372036854775807L, 9223372036854775807L] includes Interval[9223372036854775807L, null)", "true")
+	add("Interval[2147483647, null) includes Interval[2147483647, null)", "true")
 	add("3 in Interval['a', null)", "error")
 	return rows
 }
@@ -585,6 +585,7 @@ func openNullVerdict(holds, fails bool) string {
 // out: as sets `(3, null)` and `[4, null)` are the same, and the reading taken
 // tells them apart, so it is in the hand table.
 func TestOpenNullIsItsEnumeration(t *testing.T) {
+	parallelUnlessRewriting(t)
 	intervals := openNullOracleIntervals()
 	var exprs, want []string
 	ask := func(expr string, holds, fails bool) {

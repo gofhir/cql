@@ -455,9 +455,6 @@ def definitions():
 # ------------------------------------------------------------------------ checking
 
 REASONS = {
-    "1c65": "a numeric closed null is not read as the end of its type, which needs the static type of the point",
-    "1c65 open": "an open null past the last or the first value of a numeric type can only be that value, and is read as unknown, "
-                 "which needs the static type of the point",
     "1c96 open": "an open null past the last or the first date of the calendar can only be that date, and the phrase over two "
                  "intervals reads it as unknown",
     "1c99": "`contains` at a precision compares a point with an open bound as written, and answers false where the bound "
@@ -472,15 +469,15 @@ def known_defect(case, form, want, got):
     past = case.low == "@9999-12-31" and case.closure[0] == "(" or case.high == "@0001-01-01" and case.closure[1] == ")"
     if case.precision and past and want is None and got is False:
         return "1c99"
-    at_the_edge = case.low in ("2147483647", "@9999-12-31", "@T23:15:00.000") or case.high == "@0001-01-01"
+    at_the_edge = case.low in ("@9999-12-31", "@T23:15:00.000") or case.high == "@0001-01-01"
     if not at_the_edge or want is not False:
         return None
-    # An open null past the edge of the type has one value only, which a numeric
-    # point, and the phrase over two intervals, do not read.
-    if got is None and (case.kind == "Integer" or form == "unit") and case.closure in ("[)", "(]"):
-        return "1c65 open" if case.kind == "Integer" else "1c96 open"
-    if got is True and case.closure == "[]":
-        return "1c65" if case.kind == "Integer" else "1c96" if form == "unit" else None
+    # An open null past the edge of the calendar has one date only, which the
+    # phrase over two intervals does not read.
+    if got is None and form == "unit" and case.closure in ("[)", "(]"):
+        return "1c96 open"
+    if got is True and case.closure == "[]" and form == "unit":
+        return "1c96"
     return None
 
 
@@ -560,7 +557,9 @@ def verdicts(path):
             elif U in (case.low, case.high, case.point):
                 why = ("the answer is the one every value of the uncertainty gives, 1 and 2, and null where they do not "
                        "agree (CQL 1.5.3, Language Semantics, Uncertainty)")
-            elif form == "unit" and case.low is None or form == "unit" and case.high is None:
+            elif form == "unit" and (case.low is None and case.closure[0] == "(" or case.high is None and case.closure[1] == ")"):
+                why = "an open null past the last or the first value of the type can only be that value (Author's Guide, Interval Values)"
+            elif form == "unit" and (case.low is None or case.high is None):
                 why = "a closed null bound is the minimum or the maximum of the type (Start and End)"
             elif form == "unit" and case.evaluate() == (True, False):
                 why = "the interval holds that point and no other, so the two intervals are the same one"

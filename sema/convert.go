@@ -1,5 +1,7 @@
 package sema
 
+import "slices"
+
 // Model is what the semantic phase needs to know about a data model. It is a
 // narrow view of model.StaticModelInfo, declared here so the phase can be
 // exercised against a hand-built model and so the dependency points one way.
@@ -336,7 +338,8 @@ func NumericPromotion(from, to Type) bool {
 		}
 	case *Interval:
 		if f, ok := from.(*Interval); ok {
-			return NumericPromotion(f.Point, t.Point)
+			// An Integer and a Long are one value, and an interval says which its points are.
+			return NumericPromotion(f.Point, t.Point) || Equal(f.Point, Integer) && Equal(t.Point, Long)
 		}
 	case *Named:
 		switch {
@@ -355,7 +358,9 @@ func NumericPromotion(from, to Type) bool {
 // function. CQL 1.5.3, Developer's Guide, Implicit Conversions, table 3-J, and
 // "ToDateTime(Date) Converts a Date value to a DateTime with all time
 // components unspecified and the timezone offset of the request". A tuple is
-// not walked: the reference translator converts no field of one.
+// not walked: the reference translator converts no field of one. A value given to a
+// declared type with an interval of DateTimes is converted by that type, tuples
+// included (see marksPoints).
 func DatePromotion(from, to Type) bool {
 	if from == nil || to == nil {
 		return false
@@ -371,6 +376,35 @@ func DatePromotion(from, to Type) bool {
 		}
 	case *Named:
 		return Equal(t, DateTime) && Equal(from, Date)
+	}
+	return false
+}
+
+// HoldsInterval reports a type with an interval in it: the type itself, or in a
+// list, a tuple or a choice at any depth.
+func HoldsInterval(t Type) bool {
+	return anyInterval(t, func(*Interval) bool { return true })
+}
+
+// marksPoints reports a type with an interval of Longs, of Decimals, of
+// Quantities or of DateTimes, which a value given to it takes (see
+// eval.promoteNumbers and eval.promoteDates).
+func marksPoints(t Type) bool {
+	return anyInterval(t, func(i *Interval) bool {
+		return Equal(i.Point, Long) || Equal(i.Point, Decimal) || Equal(i.Point, Quantity) || Equal(i.Point, DateTime)
+	})
+}
+
+func anyInterval(t Type, is func(*Interval) bool) bool {
+	switch t := t.(type) {
+	case *Interval:
+		return is(t)
+	case *List:
+		return anyInterval(t.Element, is)
+	case *Tuple:
+		return slices.ContainsFunc(t.Elements, func(el TupleElement) bool { return anyInterval(el.Type, is) })
+	case *Choice:
+		return slices.ContainsFunc(t.Types, func(branch Type) bool { return anyInterval(branch, is) })
 	}
 	return false
 }

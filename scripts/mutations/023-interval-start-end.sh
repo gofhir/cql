@@ -52,7 +52,7 @@ mutations = [
      (PRECISION, HIGH, "if false && iv.High == nil && iv.HighClosed {"), HAND,
      "duration in days of Interval[@2012-01-01, null] = null, want 2917556"),
     ("the minimum and the maximum swapped at the start",
-     (PRECISION, "return extremeLike(iv.High, false), nil", "return extremeLike(iv.High, true), nil"), HAND,
+     (PRECISION, "return iv.Extreme(false), nil", "return iv.Extreme(true), nil"), HAND,
      "duration in days of Interval[null, @2012-01-01] = -"),
     ("the maximum DateTime at the evaluation offset instead of UTC",
      (EXTREME, 'fptypes.NewDateTime("9999-12-31T23:59:59.999Z")', 'fptypes.NewDateTime("9999-12-31T23:59:59.999-03:00")'), HAND,

@@ -70,8 +70,9 @@ func TestIntervalBoundsByHand(t *testing.T) {
 		{"duration in days of Interval(@9999-12-31, null]", "null"},
 		{"duration in days of Interval[null, @0001-01-01)", "null"},
 		{"end of Interval[null, @0001-01-01)", "null"},
-		// Integer, Long, Decimal and Quantity are plan 024's.
-		{"end of Interval[1, null]", "null"},
+		// A numeric closed null is the maximum of the type too (plan 039; CQL
+		// 1.5.3, Appendix B, End).
+		{"end of Interval[1, null]", "2147483647"},
 	} {
 		for _, imported := range []bool{false, true} {
 			t.Run(fmt.Sprintf("%s/imported=%v", tt.expr, imported), func(t *testing.T) {

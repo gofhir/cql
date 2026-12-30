@@ -2,6 +2,7 @@ package funcs
 
 import (
 	"math"
+	"slices"
 	"sort"
 
 	"github.com/shopspring/decimal"
@@ -263,12 +264,13 @@ func IntervalCollapse(intervals []cqltypes.Interval, perVal fptypes.Value) ([]cq
 	if len(intervals) == 0 {
 		return nil, nil
 	}
-	intervals = promoteIntervals(intervals...) // one numeric type before any point is taken
+	intervals = promoteIntervals(slices.Clone(intervals)...) // one numeric type before any point is taken
 	step := newCollapseStep(intervals, perVal)
 
 	sorted := make([]cqltypes.Interval, len(intervals))
 	copy(sorted, intervals)
 	order := newCollapseOrder(intervals)
+	order.sample = sampleBound(intervals)
 	sort.SliceStable(sorted, func(i, j int) bool {
 		return order.lowLess(sorted[i], sorted[j])
 	})
@@ -318,6 +320,9 @@ func (s collapseStep) joins(g collapseGroup, iv cqltypes.Interval) bool {
 	switch {
 	case !openNullLow && (low == nil || g.unbounded) && s.mode != collapseMeets:
 		return true
+	case !openNullLow && g.unbounded && g.iv.Low == nil && g.iv.LowClosed:
+		// Every point of the type, which two null bounds may no longer tell.
+		return true
 	case sameStart(startOfLow(iv), g.unionStart):
 		// Two starts that are the same value at the same precision overlap.
 		return true
@@ -341,6 +346,9 @@ func (s collapseStep) joins(g collapseGroup, iv cqltypes.Interval) bool {
 // absorb merges the group h into g: the high that reaches further, and the greater known
 // reach (equal reaches: the finer unit, plan 034, D1, whatever the order).
 func (g *collapseGroup) absorb(order collapseOrder, h collapseGroup) {
+	if g.iv.Low == nil && g.iv.LowClosed && isExtremeOf(order.typed(g.iv), h.iv.Low, h.iv.LowClosed, false) {
+		g.iv.Low = h.iv.Low // the same point, written out
+	}
 	if order.greaterHigh(h.iv, g.iv) {
 		g.iv.High, g.iv.HighClosed = h.iv.High, h.iv.HighClosed
 	}
@@ -392,6 +400,30 @@ func isTrueAnswer(v fptypes.Value, err error) bool {
 // the offset the evaluation gave, and the 029 rules apply.
 type collapseOrder struct {
 	legacy bool
+	// sample is a bound of the list, which tells the point type of a group that
+	// is left with two null bounds.
+	sample fptypes.Value
+}
+
+// sampleBound is a bound of the list, or nil where they are all null.
+func sampleBound(intervals []cqltypes.Interval) fptypes.Value {
+	for _, iv := range intervals {
+		if iv.Low != nil {
+			return iv.Low
+		}
+		if iv.High != nil {
+			return iv.High
+		}
+	}
+	return nil
+}
+
+// typed is iv with something that tells its point type, for its Extreme.
+func (o collapseOrder) typed(iv cqltypes.Interval) cqltypes.Interval {
+	if iv.Low == nil && iv.High == nil && iv.Point == cqltypes.PointUnknown {
+		iv.Low = o.sample
+	}
+	return iv
 }
 
 // lowLess is a total order on the intervals by where they start: a null
@@ -490,10 +522,11 @@ func (o collapseOrder) greaterHigh(a, b cqltypes.Interval) bool {
 	case b.High == nil && a.High == nil:
 		return a.HighClosed && !b.HighClosed
 	case b.High == nil:
-		// A known maximum, written out, wins an unknown high (an open null), as in union.
-		return !b.HighClosed && isClosedHighExtreme(a)
+		// A known maximum, written out, wins an unknown high (an open null), as in union,
+		// and a closed null, the same point.
+		return !b.HighClosed && isClosedHighExtreme(a) || b.HighClosed && isExtremeOf(o.typed(b), a.High, a.HighClosed, true)
 	case a.High == nil:
-		return a.HighClosed || !isClosedHighExtreme(b)
+		return a.HighClosed && !isExtremeOf(o.typed(a), b.High, b.HighClosed, true) || !a.HighClosed && !isClosedHighExtreme(b)
 	}
 	// By the ending points: a closed bound ties with an open one a step before it.
 	ea, eb := endOfHigh(a), endOfHigh(b)
@@ -508,6 +541,16 @@ func (o collapseOrder) greaterHigh(a, b cqltypes.Interval) bool {
 		return finerUnit(a.High, b.High) // equal ends: the finer unit wins (plan 034, D1)
 	}
 	return cmp > 0 || cmp == 0 && a.HighClosed && !b.HighClosed
+}
+
+// isExtremeOf is whether a bound written out is the point the closed null of iv stands for.
+func isExtremeOf(iv cqltypes.Interval, bound fptypes.Value, closed, maximum bool) bool {
+	ext := iv.Extreme(maximum)
+	if ext == nil || bound == nil || !closed {
+		return false
+	}
+	cmp, err := compareVals(bound, ext)
+	return err == nil && cmp == 0
 }
 
 func isTemporalValue(v fptypes.Value) bool {

@@ -147,6 +147,37 @@ func TestRunnerGivesEachScriptItsOwnGOTMPDIR(t *testing.T) {
 	empty(t, gotmp)
 }
 
+// What the go command compiles for a mutant is of no use to another script, and
+// all of it together filled a disk: each script has its own cache, on the disk
+// of GOTMPDIR when it is set, and it is gone when the script ends.
+func TestRunnerGivesEachScriptItsOwnGOCACHE(t *testing.T) {
+	for _, onItsDisk := range []bool{true, false} {
+		dir, marks, temp, gotmp, shared := t.TempDir(), t.TempDir(), t.TempDir(), t.TempDir(), t.TempDir()
+		env, disk := []string{"TMPDIR=" + temp, "GOTMPDIR=", "GOCACHE=" + shared}, temp
+		if onItsDisk {
+			env[1], disk = "GOTMPDIR="+gotmp, gotmp
+		}
+		for _, name := range []string{"001-a", "002-b"} {
+			write(t, filepath.Join(dir, name+".sh"), "go env GOCACHE >"+filepath.Join(marks, name)+
+				"\nmkdir -p \"$GOCACHE\" && touch \"$GOCACHE/left\"\n")
+		}
+		// One at a time, so that the first one's is gone when the second looks.
+		write(t, filepath.Join(dir, "002-b.sh"), read(t, filepath.Join(dir, "002-b.sh"))+
+			"test ! -e \"$(cat "+filepath.Join(marks, "001-a")+")\"\n")
+		if out, code := runner(t, dir, append(env, "MUTATION_JOBS=1")...); code != 0 {
+			t.Fatalf("exit %d\n%s", code, out)
+		}
+		a := strings.TrimSpace(read(t, filepath.Join(marks, "001-a")))
+		b := strings.TrimSpace(read(t, filepath.Join(marks, "002-b")))
+		if a == b || !strings.HasPrefix(a, disk) || !strings.HasPrefix(b, disk) {
+			t.Errorf("GOCACHE %q and %q, want two inside %s", a, b, disk)
+		}
+		for _, d := range []string{temp, gotmp, shared} {
+			empty(t, d)
+		}
+	}
+}
+
 func TestRunnerRunsEveryScriptAndReportsInNameOrder(t *testing.T) {
 	for _, jobs := range []string{"1", "3"} {
 		t.Run(jobs+" at a time", func(t *testing.T) {

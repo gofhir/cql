@@ -19,6 +19,7 @@ import (
 // of an Integer is null; the 32 bits of an Integer are the evaluator's, from the
 // static type.
 func IntervalSize(interval cqltypes.Interval) (fptypes.Value, error) {
+	interval = interval.Closed()
 	if interval.Low == nil || interval.High == nil {
 		return nil, nil
 	}
@@ -31,13 +32,23 @@ func IntervalSize(interval cqltypes.Interval) (fptypes.Value, error) {
 		if x.Value() == math.MaxInt64 {
 			return nil, nil
 		}
-		return fptypes.NewInteger(x.Value() + 1), nil
+		return withinPoints(interval, x.Value()+1), nil
 	case fptypes.Decimal:
 		return decimalToValue(x.Value().Add(sizePoint)), nil
 	case fptypes.Quantity:
 		return fptypes.NewQuantityFromDecimal(x.Value().Add(sizePoint), x.Unit()), nil
 	}
 	return w, nil
+}
+
+// withinPoints is n as the width or the size of an interval, or null where the points are
+// known to be Integers and n is past their 32 bits (CQL 1.5.3, Appendix B, Arithmetic
+// Operators: "overflow and underflow will result in null").
+func withinPoints(interval cqltypes.Interval, n int64) fptypes.Value {
+	if interval.OfIntegers() && (n > math.MaxInt32 || n < math.MinInt32) {
+		return nil
+	}
+	return fptypes.NewInteger(n)
 }
 
 // sizePoint is the point size of a Decimal and a Quantity, the successor of the
@@ -49,8 +60,10 @@ var sizePoint = decimal.RequireFromString("0.00000001")
 // out are not counted, in every type that has a successor. An Integer or a Long
 // moves in by 1, a Decimal or a Quantity by 1e-8 (plan 033); bounds of two numeric
 // types are promoted to the type they have in common before the step. A result
-// past the 64 bits of an Integer is null.
+// past the 64 bits of a Long is null, or past the 32 of an Integer where the points
+// are known to be so.
 func IntervalWidth(interval cqltypes.Interval) (fptypes.Value, error) {
+	interval = interval.Closed()
 	if interval.Low == nil || interval.High == nil {
 		return nil, nil
 	}
@@ -100,7 +113,7 @@ func IntervalWidth(interval cqltypes.Interval) (fptypes.Value, error) {
 			if lo < 0 && hi > math.MaxInt64+lo || lo > 0 && hi < math.MinInt64+lo {
 				return nil, nil
 			}
-			return fptypes.NewInteger(hi - lo), nil
+			return withinPoints(interval, hi-lo), nil
 		}
 	}
 
@@ -185,6 +198,7 @@ func nilPastRange(err error) error {
 
 // IntervalPointFrom extracts a point from a unit interval (where low = high and both closed).
 func IntervalPointFrom(interval cqltypes.Interval) (fptypes.Value, error) {
+	interval = interval.Closed()
 	if interval.Low == nil || interval.High == nil {
 		return nil, nil
 	}
@@ -218,6 +232,10 @@ func IntervalProperlyIncludedIn(a, b cqltypes.Interval) (fptypes.Value, error) {
 // ending point of a is equal to the predecessor of the starting point of b
 // (CQL 1.5.3, Appendix B, Meets, https://cql.hl7.org/N1A/09-b-cqlreference.html#meets).
 func IntervalMeetsBefore(a, b cqltypes.Interval) (fptypes.Value, error) {
+	return overEitherPoint(a, b, intervalMeetsBeforeAt)
+}
+
+func intervalMeetsBeforeAt(a, b cqltypes.Interval) (fptypes.Value, error) {
 	pr := promoteIntervals(a, b) // as meets: one numeric type before any point is stepped
 	return intervalMeetsPoints(pr[0], pr[1], false)
 }
@@ -225,6 +243,10 @@ func IntervalMeetsBefore(a, b cqltypes.Interval) (fptypes.Value, error) {
 // IntervalMeetsAfter checks if interval a starts exactly where b ends: the
 // starting point of a is equal to the successor of the ending point of b.
 func IntervalMeetsAfter(a, b cqltypes.Interval) (fptypes.Value, error) {
+	return overEitherPoint(a, b, intervalMeetsAfterAt)
+}
+
+func intervalMeetsAfterAt(a, b cqltypes.Interval) (fptypes.Value, error) {
 	pr := promoteIntervals(a, b)
 	return intervalMeetsPoints(pr[1], pr[0], true)
 }

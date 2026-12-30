@@ -88,7 +88,7 @@ mutations = [
     # its ending point now, so the tie is [.., 5] against [.., 6) and its mutation is
     # "collapse keeps the open high on a tie of the ends" in 034-overlaps-union.sh.
     ("a null high is not the greatest",
-     (X, "\tcase a.High == nil:\n\t\treturn a.HighClosed || !isClosedHighExtreme(b)", "\tcase a.High == nil:\n\t\treturn false"), UNION, "want"),
+     (X, "\tcase a.High == nil:\n\t\treturn a.HighClosed && !isExtremeOf(o.typed(a), b.High, b.HighClosed, true) || !a.HighClosed && !isClosedHighExtreme(b)", "\tcase a.High == nil:\n\t\treturn false"), UNION, "want"),
     ("the reach does not grow with what merges",
      (X, "\t\tif cmp, err := compareVals(h.reach, g.reach); err == nil && (cmp > 0 ||",
       "\t\tif cmp, err := compareVals(h.reach, g.reach); err == nil && (cmp > 99 ||"), AREA, MOVED),

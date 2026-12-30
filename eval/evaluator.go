@@ -6,6 +6,7 @@ import (
 	"maps"
 	"math"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -174,12 +175,49 @@ func containerVerdict(left, right fptypes.Value) (elementVerdict, bool) {
 	case cqltypes.Interval:
 		r, ok := right.(cqltypes.Interval)
 		// An uncertainty is written as a closed interval and answers for itself.
-		if !ok || l.LowClosed != r.LowClosed || l.HighClosed != r.HighClosed {
+		if !ok {
 			return elementsUnequal, false
 		}
 		if _, isUncertainty := right.(cqltypes.Uncertainty); isUncertainty {
 			return elementsUnequal, false
 		}
+		// An open null is some point, and a closed one of an Integer or a Long not
+		// told is one of two: either may be what the other side cannot be.
+		if openNull(l) || openNull(r) || cqltypes.EitherPoint(l, r) {
+			if a, b := cqltypes.ClosedPair(l, r); a.PointsApart(b) {
+				return elementsUnequal, true
+			}
+		}
+		if l.LowClosed != r.LowClosed || l.HighClosed != r.HighClosed {
+			if !openNull(l) && !openNull(r) && !cqltypes.EitherPoint(l, r) {
+				return elementsUnequal, false
+			}
+			// The starting or the ending point of an open null is not known, nor
+			// that of a closed one of an Integer or a Long, which is not told.
+			l, r = cqltypes.ClosedPair(l, r)
+			ls, rs := cqltypes.StartPoints(l, r)
+			le, re := cqltypes.EndPoints(l, r)
+			start, end := elementEquality(ls, rs), elementEquality(le, re)
+			// Two closed nulls on a side are the extreme of whichever type it is.
+			sameLow := l.Low == nil && r.Low == nil && l.LowClosed && r.LowClosed
+			sameHigh := l.High == nil && r.High == nil && l.HighClosed && r.HighClosed
+			if sameLow {
+				start = elementsEqual
+			}
+			if sameHigh {
+				end = elementsEqual
+			}
+			switch {
+			case start == elementsUnequal || end == elementsUnequal:
+				return elementsUnequal, true
+			case !sameLow && (ls == nil || rs == nil) || !sameHigh && (le == nil || re == nil):
+				return elementsUnknown, true // an unknown next to an unknown too
+			case start == elementsUnknown || end == elementsUnknown:
+				return elementsUnknown, true
+			}
+			return elementsEqual, true
+		}
+		l, r = cqltypes.ClosedPair(l, r)
 		return verdictOf([][2]fptypes.Value{{l.Low, r.Low}, {l.High, r.High}}), true
 
 	case cqltypes.Code:
@@ -557,6 +595,34 @@ func (e *Evaluator) promoteDatesIn(v fptypes.Value, to sema.Type) (fptypes.Value
 			return v, false, nil
 		}
 		return cqltypes.NewList(out), true, nil
+	case *sema.Tuple:
+		tuple, ok := v.(cqltypes.Tuple)
+		if !ok {
+			return v, false, nil
+		}
+		var out map[string]fptypes.Value
+		for _, el := range t.Elements {
+			// An element with no interval is left as written.
+			if !sema.HoldsInterval(el.Type) {
+				continue
+			}
+			promoted, changed, err := e.promoteDatesIn(tuple.Elements[el.Name], el.Type)
+			if err != nil {
+				return nil, false, err
+			}
+			if !changed {
+				continue
+			}
+			if out == nil {
+				out = maps.Clone(tuple.Elements)
+			}
+			out[el.Name] = promoted
+		}
+		if out == nil {
+			return v, false, nil
+		}
+		tuple.Elements = out
+		return tuple, true, nil
 	case *sema.Interval:
 		iv, ok := v.(cqltypes.Interval)
 		if !ok {
@@ -573,7 +639,7 @@ func (e *Evaluator) promoteDatesIn(v fptypes.Value, to sema.Type) (fptypes.Value
 		if !lowChanged && !highChanged {
 			return v, false, nil
 		}
-		return cqltypes.NewInterval(low, high, iv.LowClosed, iv.HighClosed), true, nil
+		return iv.WithBounds(low, high), true, nil
 	}
 	if !sema.Equal(to, sema.DateTime) {
 		return v, false, nil
@@ -628,17 +694,50 @@ func promoteNumbersIn(v fptypes.Value, to sema.Type) (fptypes.Value, bool) {
 			return v, false
 		}
 		return cqltypes.NewList(out), true
+	case *sema.Tuple:
+		tuple, ok := v.(cqltypes.Tuple)
+		if !ok {
+			return v, false
+		}
+		var out map[string]fptypes.Value
+		for _, el := range t.Elements {
+			// An element with no interval is left as written.
+			if !sema.HoldsInterval(el.Type) {
+				continue
+			}
+			promoted, changed := promoteNumbersIn(tuple.Elements[el.Name], el.Type)
+			if !changed {
+				continue
+			}
+			if out == nil {
+				out = maps.Clone(tuple.Elements)
+			}
+			out[el.Name] = promoted
+		}
+		if out == nil {
+			return v, false
+		}
+		tuple.Elements = out
+		return tuple, true
 	case *sema.Interval:
 		iv, ok := v.(cqltypes.Interval)
 		if !ok {
 			return v, false
 		}
-		low, lowChanged := promoteNumbersIn(iv.Low, t.Point)
-		high, highChanged := promoteNumbersIn(iv.High, t.Point)
-		if !lowChanged && !highChanged {
+		// A Long interval says so: its bounds are the same values.
+		if isNamedType(t.Point, sema.Long) {
+			// v, not iv: boxing an unchanged one allocates.
+			if long := ofLongs(iv); long.Point != iv.Point {
+				return long, true
+			}
 			return v, false
 		}
-		return cqltypes.NewInterval(low, high, iv.LowClosed, iv.HighClosed), true
+		low, lowChanged := promoteNumbersIn(iv.Low, t.Point)
+		high, highChanged := promoteNumbersIn(iv.High, t.Point)
+		if !lowChanged && !highChanged && (iv.Point == cqltypes.PointUnknown || !promotesNumbers(t.Point)) {
+			return v, false
+		}
+		return iv.WithBounds(low, high).OfPoint(cqltypes.PointUnknown), true
 	}
 	switch {
 	case v == nil:
@@ -665,6 +764,8 @@ func promotesNumbers(t sema.Type) bool {
 		return promotesNumbers(t.Element)
 	case *sema.Interval:
 		return promotesNumbers(t.Point)
+	case *sema.Tuple:
+		return slices.ContainsFunc(t.Elements, func(el sema.TupleElement) bool { return promotesNumbers(el.Type) })
 	}
 	return sema.Equal(t, sema.Decimal) || sema.Equal(t, sema.Quantity)
 }
@@ -1011,6 +1112,9 @@ func (e *Evaluator) evalIdentifierRef(n *ast.IdentifierRef) (fptypes.Value, erro
 			result, err := e.inLibraryScope().Eval(p.Default)
 			if err != nil {
 				return nil, wrapUnlessLimit(err, "evaluating default for parameter %q", n.Name)
+			}
+			if p.Type != nil && e.ctx.Plan == nil {
+				result, _ = e.asDeclared(result, p.Type, e.ctx.Library, false)
 			}
 			e.ctx.Parameters[n.Name] = result
 			return result, nil
@@ -3038,18 +3142,21 @@ func (e *Evaluator) evalUnary(n *ast.UnaryExpression) (fptypes.Value, error) {
 		// value, so the first included point is the successor of it. Interval
 		// equality needs the same answer, which is why it lives on the type.
 		if iv, ok := operand.(cqltypes.Interval); ok {
+			iv = e.typed(n.Operand, iv)
 			v, err := startOf(iv)
 			return e.boundaryWithinItsType(n, iv.Low, v, err)
 		}
 		return nil, nil
 	case ast.OpEndOf:
 		if iv, ok := operand.(cqltypes.Interval); ok {
+			iv = e.typed(n.Operand, iv)
 			v, err := endOf(iv)
 			return e.boundaryWithinItsType(n, iv.High, v, err)
 		}
 		return nil, nil
 	case ast.OpWidthOf:
 		if iv, ok := operand.(cqltypes.Interval); ok {
+			iv = e.typed(n.Operand, iv)
 			v, err := funcs.IntervalWidth(iv)
 			return e.stepWithinItsType(n, v, err)
 		}
@@ -3066,6 +3173,7 @@ func (e *Evaluator) evalUnary(n *ast.UnaryExpression) (fptypes.Value, error) {
 			// contains only 1 and is a unit interval, and reading Low and High
 			// said otherwise — the same contradiction interval equality had,
 			// where `Interval(0, 2) = Interval[1, 1]` is true.
+			iv = e.typed(n.Operand, iv).Closed()
 			start, err := iv.Start()
 			if err != nil {
 				return nil, err
@@ -3232,6 +3340,10 @@ func (e *Evaluator) valueIsOf(v fptypes.Value, t ast.TypeSpecifier) bool {
 	case *ast.IntervalType:
 		iv, ok := v.(cqltypes.Interval)
 		if !ok {
+			return false
+		}
+		// Intervals of Integers and of Longs hold the same values.
+		if otherPoint(iv, t) {
 			return false
 		}
 		return (iv.Low == nil || e.valueIsOf(iv.Low, t.PointType)) &&
@@ -3491,7 +3603,7 @@ func (e *Evaluator) evalAs(n *ast.AsExpression) (fptypes.Value, error) {
 		if u, ok := operand.(cqltypes.Uncertainty); ok {
 			return u.AsInterval(), nil
 		}
-		if iv, ok := operand.(cqltypes.Interval); ok {
+		if iv, ok := operand.(cqltypes.Interval); ok && !otherPoint(iv, t) {
 			return iv, nil
 		}
 	}
@@ -3565,6 +3677,12 @@ func (e *Evaluator) evalConvert(n *ast.ConvertExpression) (fptypes.Value, error)
 			return e.situateConversion(operand, converted), nil
 		}
 	}
+	// `convert` gives the bounds and the point type of the intervals in the type
+	// asked, a Date becoming a DateTime.
+	if n.ToType != nil {
+		converted, _ := e.asDeclared(operand, n.ToType, e.ctx.Library, true)
+		return converted, nil
+	}
 	return operand, nil
 }
 
@@ -3602,6 +3720,13 @@ func (e *Evaluator) evalCast(n *ast.CastExpression) (fptypes.Value, error) {
 			return nil, fmt.Errorf("cast failed: %w", err)
 		}
 		return e.situateConversion(operand, val), nil
+	}
+	// "If the argument is not of the specified type at run-time then an exception
+	// is thrown" (CQL 1.5.3, Appendix B, As).
+	if t, ok := n.Type.(*ast.IntervalType); ok {
+		if iv, ok := operand.(cqltypes.Interval); ok && otherPoint(iv, t) {
+			return nil, errors.New("cast failed: an interval of Integers is not one of Longs, nor the reverse")
+		}
 	}
 	return operand, nil
 }
@@ -3917,8 +4042,14 @@ func (e *Evaluator) runFunction(fd *ast.FunctionDef, values []fptypes.Value, own
 		// aliases: a function of Y called from a query over Y read the query's.
 		child = e.ctx.callScope()
 	}
+	// The semantic phase records the conversion of an argument of a call within
+	// one library. It is not given an included one.
+	unrecorded := owner != nil || e.ctx.Plan == nil
 	for i, val := range values {
 		if i < len(fd.Operands) {
+			if unrecorded {
+				val, _ = e.asDeclared(val, fd.Operands[i].Type, child.Library, false)
+			}
 			child.Aliases[fd.Operands[i].Name] = val
 		}
 	}
@@ -4746,6 +4877,7 @@ func (e *Evaluator) evalBuiltinFunction(n *ast.FunctionCall) (fptypes.Value, err
 			return nil, err
 		}
 		if iv, ok := src.(cqltypes.Interval); ok {
+			iv = e.typedOperand(n, iv)
 			v, err := funcs.IntervalWidth(iv)
 			return e.stepWithinItsType(n, v, err)
 		}
@@ -4756,6 +4888,7 @@ func (e *Evaluator) evalBuiltinFunction(n *ast.FunctionCall) (fptypes.Value, err
 			return nil, err
 		}
 		if iv, ok := src.(cqltypes.Interval); ok {
+			iv = e.typedOperand(n, iv)
 			v, err := funcs.IntervalSize(iv)
 			return e.stepWithinItsType(n, v, err)
 		}
@@ -6242,7 +6375,7 @@ func (e *Evaluator) evalIntervalExpr(n *ast.IntervalExpression) (fptypes.Value, 
 			}
 		}
 	}
-	return cqltypes.NewInterval(low, high, n.LowClosed, n.HighClosed), nil
+	return cqltypes.NewInterval(low, high, n.LowClosed, n.HighClosed).OfPoint(e.pointTypeOf(n)), nil
 }
 
 func (e *Evaluator) evalTupleExpr(n *ast.TupleExpression) (fptypes.Value, error) {
@@ -7203,6 +7336,14 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 	leftIv, leftOk := asRange(left)
 	rightIv, rightOk := asRange(right)
 
+	// The point type of a closed null is that of the expression where the value has
+	// none, and a Long on either side makes both sides Long.
+	leftIv, rightIv = e.typed(n.Left, leftIv), e.typed(n.Right, rightIv)
+	leftScalar, rightScalar := !leftOk, !rightOk
+	if e.longPoint(n.Left) || e.longPoint(n.Right) {
+		leftIv.Point, rightIv.Point = cqltypes.PointLong, cqltypes.PointLong
+	}
+
 	if orders(n.Operator) {
 		// `before` reads the end of the left interval and the start of the
 		// right one, and `after` the other way round.
@@ -7279,18 +7420,18 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 	// Two numeric points are ordered as the intervals [x, x] (plan 037, decision
 	// D3): a word of the phrase leaves a point where the interval was.
 	if !leftOk && !rightOk && orders(n.Operator) && n.Operator.Precision == "" && n.Operator.Offset == "" && isAmount(left) && isAmount(right) {
-		leftIv, leftOk = cqltypes.NewInterval(left, left, true, true), true
+		leftIv, leftOk = cqltypes.NewInterval(left, left, true, true).OfPoint(e.scalarType(n.Left)), true
 	}
 
 	// Handle scalar vs interval for non-temporal types (e.g., 9 before Interval[11, 20])
 	if !leftOk && rightOk {
 		// Promote scalar to point interval [x, x]
-		leftIv = cqltypes.NewInterval(left, left, true, true)
+		leftIv = cqltypes.NewInterval(left, left, true, true).OfPoint(e.scalarType(n.Left))
 		leftOk = true
 	}
 	if leftOk && !rightOk {
 		// Promote scalar to point interval [x, x]
-		rightIv = cqltypes.NewInterval(right, right, true, true)
+		rightIv = cqltypes.NewInterval(right, right, true, true).OfPoint(e.scalarType(n.Right))
 		rightOk = true
 	}
 	if !leftOk || !rightOk {
@@ -7307,6 +7448,9 @@ func (e *Evaluator) evalTimingExpr(n *ast.TimingExpression) (fptypes.Value, erro
 		}
 		if n.Operator.After {
 			return funcs.SameOrAfter(leftIv, rightIv)
+		}
+		if n.Operator.Precision != "" && (leftScalar || rightScalar) {
+			return e.sameAsWritten(leftIv, rightIv, n.Operator.Precision)
 		}
 		return e.intervalSameAs(leftIv, rightIv, n.Operator.Precision)
 	case ast.TimingIncludes:
@@ -7558,10 +7702,10 @@ func pointInIntervalAtPrecision(frame *time.Location, iv cqltypes.Interval, poin
 	// one is unknown (plan 025, code review round 3, finding 2).
 	lowBound, highBound := iv.Low, iv.High
 	if lowBound == nil && iv.LowClosed {
-		lowBound = extremeLike(iv.High, false)
+		lowBound = iv.Extreme(false)
 	}
 	if highBound == nil && iv.HighClosed {
-		highBound = extremeLike(iv.Low, true)
+		highBound = iv.Extreme(true)
 	}
 	compare := temporalBefore
 	if iv.LowClosed {
@@ -7629,18 +7773,26 @@ func evalIntervalProperlyContainsPoint(frame *time.Location, iv cqltypes.Interva
 
 // holdsMoreThanOnePoint reports whether an interval starts before it ends, so
 // that it is not the unit interval of a point it contains. An uncertain bound is
-// asked one value at a time, and the answer is null where they do not agree.
+// asked one value at a time, and so are Integer and Long where it is not known
+// which of the two a closed null is of: the answer is null where they do not agree.
 // point gives the type the bounds are read in.
 func holdsMoreThanOnePoint(frame *time.Location, iv cqltypes.Interval, point fptypes.Value, precision string) (fptypes.Value, error) {
+	types := []cqltypes.PointType{iv.Point}
+	// A point past the 32 bits of an Integer says they are Longs.
+	if cqltypes.EitherPoint(iv, iv) && cqltypes.EitherPoint(iv, cqltypes.NewInterval(point, point, true, true)) {
+		types = []cqltypes.PointType{cqltypes.PointInteger, cqltypes.PointLong}
+	}
 	var answers []fptypes.Value
-	for _, low := range possibleValues(iv.Low) {
-		for _, high := range possibleValues(iv.High) {
-			one := cqltypes.NewInterval(low, high, iv.LowClosed, iv.HighClosed)
-			answer, err := startsBeforeItsEnd(frame, one, possibleValues(point)[0], precision)
-			if err != nil {
-				return nil, err
+	for _, t := range types {
+		for _, low := range possibleValues(iv.Low) {
+			for _, high := range possibleValues(iv.High) {
+				one := iv.WithBounds(low, high).OfPoint(t)
+				answer, err := startsBeforeItsEnd(frame, one, possibleValues(point)[0], precision)
+				if err != nil {
+					return nil, err
+				}
+				answers = append(answers, answer)
 			}
-			answers = append(answers, answer)
 		}
 	}
 	for _, answer := range answers[1:] {
@@ -7667,22 +7819,18 @@ func startsBeforeItsEnd(frame *time.Location, iv cqltypes.Interval, point fptype
 	iv = funcs.PromotedWithPoint(iv, point)
 	// A null is read at the end of the type, of the other bound before the point:
 	// a closed one is that value, and an open one can give no more points than it.
-	low, high := iv.Low, iv.High
-	if low == nil {
-		sample := high
-		if sample == nil {
-			sample = point
-		}
-		iv.Low, iv.LowClosed = extremeLike(sample, false), true
+	sample := iv
+	if iv.Low == nil && iv.High == nil {
+		sample.Low = point
 	}
-	if high == nil {
-		sample := low
-		if sample == nil {
-			sample = point
-		}
-		iv.High, iv.HighClosed = extremeLike(sample, true), true
+	if iv.Low == nil && !sample.InOtherUnit() {
+		iv.Low, iv.LowClosed = sample.Extreme(false), true
 	}
-	// A numeric null has no end of its type here (backlog 1c65).
+	if iv.High == nil && !sample.InOtherUnit() {
+		iv.High, iv.HighClosed = sample.Extreme(true), true
+	}
+	// A null is left where its end of the type is not told, or is of unit 1 and the
+	// bounds are not.
 	if iv.Low == nil || iv.High == nil {
 		if unknown {
 			return nil, nil
@@ -8004,19 +8152,33 @@ func (e *Evaluator) intervalSameAs(a, b cqltypes.Interval, precision string) (fp
 		return fptypes.NewBoolean(a.Equal(b)), nil
 	}
 
-	aStart, err := a.Start()
+	return e.sameEnds(a, b, precision, startOf, endOf)
+}
+
+// sameAsWritten is `same as` at a precision where a side is a point written as
+// [p, p]. Same As takes two intervals or two points (CQL 1.5.3, Appendix B, Same
+// As), so this form keeps reading the bounds as they are written, and a null
+// stays unknown.
+func (e *Evaluator) sameAsWritten(a, b cqltypes.Interval, precision string) (fptypes.Value, error) {
+	return e.sameEnds(a, b, precision, cqltypes.Interval.Start, cqltypes.Interval.End)
+}
+
+// sameEnds compares, at a precision, the starting and the ending points that
+// start and end read.
+func (e *Evaluator) sameEnds(a, b cqltypes.Interval, precision string, start, end func(cqltypes.Interval) (fptypes.Value, error)) (fptypes.Value, error) {
+	aStart, err := start(a)
 	if err != nil {
 		return nil, err
 	}
-	bStart, err := b.Start()
+	bStart, err := start(b)
 	if err != nil {
 		return nil, err
 	}
-	aEnd, err := a.End()
+	aEnd, err := end(a)
 	if err != nil {
 		return nil, err
 	}
-	bEnd, err := b.End()
+	bEnd, err := end(b)
 	if err != nil {
 		return nil, err
 	}
@@ -9268,4 +9430,9 @@ func (e *Evaluator) evalAge(name string, operands []ast.Expression) (fptypes.Val
 		}
 	}
 	return funcs.CalculateAgeIn(unit, birthDate, asOf, e.evaluationFrame())
+}
+
+// openNull reports a bound that is null and open, which is unknown.
+func openNull(i cqltypes.Interval) bool {
+	return i.Low == nil && !i.LowClosed || i.High == nil && !i.HighClosed
 }

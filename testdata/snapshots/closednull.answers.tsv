@@ -1,0 +1,653 @@
+D1	Integer 2147483647
+D10	Integer -9223372036854775808
+D100	Boolean true
+D101	Boolean true
+D102	Boolean true
+D103	Interval[Integer 1, null]
+D104	Interval[Integer 5, Integer 9]
+D105	Interval[Integer 5, null]
+D106	null
+D107	Interval[Integer 1, Integer 4]
+D108	Interval[Integer 1, Integer 4]
+D109	List[Interval[Integer 1, null]]
+D11	null
+D110	List[Interval[Integer 1, null]]
+D111	List[Interval[Integer 1, null]]
+D112	null
+D113	null
+D114	null
+D115	Integer 2147483647
+D116	Integer 2147483647
+D117	error: CQL semantic error: error: in D117: Interval<System.Integer> has no element high
+D118	Integer 2147483647
+D119	Boolean true
+D12	null
+D120	List[]
+D121	Integer 2147483647
+D122	Integer 9223372036854775807
+D123	Decimal 99999999999999999999.99999999
+D124	Integer 2147483647
+D125	Integer 9223372036854775807
+D126	null
+D127	error: CQL syntax error: CQL syntax error: line 13:26 mismatched input '{' expecting {'library', 'version', 'using', 'called', 'include', 'public', 'private', 'parameter', 'default', 'codesystem', 'valueset', 'codesystems', 'code', 'concept', 'define', 'context', 'fluent', 'function', '(', '[', 'where', 'starting', 'by', 'asc', 'ascending', 'desc', 'descending', 'union', 'intersect', 'except', 'contains', 'xor', 'implies', 'date', 'time', 'timezone', 'timezoneoffset', 'start', 'end', 'width', 'successor', 'predecessor', 'div', 'mod', 'or before', 'or after', 'or more', 'or less', 'starts', 'ends', 'includes', 'meets', 'overlaps', 'display', QUOTEDIDENTIFIER, IDENTIFIER, DELIMITEDIDENTIFIER}
+D128	null
+D129	Boolean false
+D13	Decimal 99999999999999999999.99999999
+D130	Boolean false
+D131	Boolean false
+D132	null
+D133	null
+D134	null
+D135	null
+D136	Boolean true
+D137	Boolean false
+D138	null
+D139	Boolean true
+D14	Decimal 99999999999999999998.99999999
+D140	Boolean true
+D141	Boolean true
+D142	Boolean true
+D143	null
+D144	Boolean true
+D145	Boolean true
+D146	Boolean false
+D147	Boolean true
+D148	Boolean true
+D149	Boolean false
+D15	Decimal 99999999999999999999
+D150	Boolean true
+D151	Boolean true
+D152	Boolean false
+D153	Boolean false
+D154	Boolean false
+D155	Boolean false
+D156	Boolean false
+D157	Boolean true
+D158	Boolean true
+D159	Boolean true
+D16	Decimal -99999999999999999999.99999999
+D160	Boolean false
+D161	Boolean false
+D162	Boolean false
+D163	Boolean false
+D164	null
+D165	Boolean true
+D166	Boolean true
+D167	Boolean false
+D168	Boolean true
+D169	Boolean false
+D17	null
+D170	Interval[Integer 1, null]
+D171	Interval[null, Integer 2]
+D172	Interval[Integer 4, Integer 5]
+D173	Interval[Integer 1, Integer 4]
+D174	Interval[Integer 1, Integer 4]
+D175	null
+D176	Interval[Decimal 1.0, Decimal 4.99999999]
+D177	Boolean false
+D178	Boolean true
+D179	List[Interval[Integer 1, null]]
+D18	null
+D180	Integer 0
+D181	Integer 5
+D182	Integer 2147483647
+D183	Boolean false
+D184	List[Interval[Integer 1, null]]
+D185	List[Interval[null, Integer 5], Interval[Integer 7, Integer 9]]
+D186	List[Interval[null, Integer 9]]
+D187	List[]
+D188	List[]
+D189	List[]
+D19	Quantity 99999999999999999999.99999999 '1'
+D190	null
+D191	null
+D192	Boolean true
+D193	Boolean false
+D194	Boolean true
+D195	Boolean true
+D196	Boolean true
+D197	Boolean false
+D198	Boolean false
+D199	Boolean false
+D2	Integer 2147483647
+D20	null
+D200	Boolean false
+D201	Boolean true
+D202	Integer 2914634
+D203	Boolean true
+D204	Boolean true
+D205	Decimal 99999999999999999997.99999999
+D206	String "2147483647"
+D207	String "Interval[1, null]"
+D208	error: CQL semantic error: error: in D208: Interval<System.Integer> has no element highClosed
+D209	null
+D21	null
+D210	Integer 2147483648
+D211	Integer 2147483648
+D212	null
+D213	Integer 9223372036854775806
+D214	Integer 9223372036854775806
+D215	Integer 9223372036854775807
+D216	Integer 9223372036854775807
+D217	null
+D218	null
+D219	Integer 9223372036854775807
+D22	Quantity -99999999999999999999.99999999 '1'
+D220	Boolean true
+D221	Integer 2147483647
+D222	Interval[null, null]
+D223	Boolean true
+D224	null
+D225	null
+D226	null
+D227	Integer 0
+D228	null
+D229	Boolean true
+D23	null
+D230	Boolean true
+D231	Boolean false
+D232	Boolean true
+D233	Boolean true
+D234	Boolean false
+D235	Boolean false
+D236	Interval[Integer 1, null]
+D237	Interval[Integer 1, null]
+D238	Quantity 99999999999999999999.99999999 '1'
+D239	Boolean true
+D24	null
+D240	null
+D241	Boolean false
+D242	Integer 2147483648
+D243	Integer 2147483648
+D244	Integer 2147483648
+D245	Integer 2147483648
+D246	Integer 2147483648
+D247	Integer 2147483648
+D248	null
+D249	Integer 2147483648
+D25	Quantity 99999999999999999999.99999999 '1'
+D250	Boolean true
+D251	Boolean true
+D252	Boolean false
+D253	Integer 9223372036854775807
+D254	Interval[Integer 1, Integer 5]
+D255	Integer 9223372036854775807
+D256	List[Interval[Integer 1, Integer 5]]
+D257	Integer 1
+D258	Boolean true
+D259	Boolean true
+D26	Quantity 99999999999999999998.99999999 '1'
+D260	Boolean true
+D261	null
+D262	null
+D263	Boolean true
+D264	Boolean false
+D265	Boolean true
+D266	Boolean true
+D267	Boolean false
+D268	Boolean false
+D269	Boolean true
+D27	Quantity 99999999999999999999.00000000 '1'
+D270	Boolean true
+D271	Boolean false
+D272	Boolean true
+D273	Boolean true
+D274	Integer 6
+D275	Integer 6
+D276	Integer 4
+D277	Boolean false
+D278	Boolean true
+D279	Boolean false
+D28	Integer 2147483647
+D280	Boolean false
+D281	Decimal 99999999999999999999.99999999
+D282	Integer 2147483647
+D283	Quantity 99999999999999999999.99999999 '1'
+D284	Boolean true
+D285	Boolean true
+D286	Interval[Decimal 2, Decimal 4]
+D287	Boolean true
+D288	Boolean true
+D289	Boolean true
+D29	Integer -2147483648
+D290	null
+D291	null
+D292	null
+D293	List[Interval[null, null]]
+D294	null
+D295	Decimal 1.0
+D296	Decimal 3.0
+D297	null
+D298	Decimal 99999999999999999999.99999999
+D299	null
+D3	null
+D30	Integer 2147483646
+D300	null
+D301	null
+D302	List[null]
+D303	Integer 2147483647
+D304	Integer 2147483647
+D305	Integer 2147483647
+D306	Boolean false
+D307	Boolean false
+D308	Integer 2147483647
+D309	Integer -2147483648
+D31	Boolean true
+D310	Integer 2147483647
+D311	Integer -2147483648
+D312	null
+D313	Boolean true
+D314	Boolean true
+D315	Integer 2147483646
+D316	Integer 2147483647
+D317	null
+D318	null
+D319	Boolean true
+D32	null
+D320	Boolean true
+D321	Boolean true
+D322	Boolean true
+D323	Boolean false
+D324	Boolean false
+D325	Boolean false
+D326	Boolean false
+D327	Boolean false
+D328	Boolean false
+D329	Boolean true
+D33	null
+D330	Interval[Integer 1, null]
+D331	Interval[Integer 1, Integer 5]
+D332	Interval[Integer 6, null]
+D333	List[Interval[Integer 1, null]]
+D334	Boolean true
+D335	Boolean true
+D336	Boolean true
+D337	Boolean true
+D338	Boolean false
+D339	Boolean true
+D34	Boolean true
+D340	Boolean false
+D341	Boolean true
+D342	Boolean false
+D343	Boolean false
+D344	Boolean false
+D345	Boolean false
+D346	Boolean true
+D347	Interval[null, Integer 5]
+D348	Interval[Integer 1, Integer 5]
+D349	Interval[null, Integer 0]
+D35	null
+D350	List[Interval[null, Integer 5]]
+D351	Integer 9223372036854775807
+D352	Integer -9223372036854775808
+D353	Integer 9223372036854775807
+D354	Integer -9223372036854775808
+D355	null
+D356	null
+D357	Boolean true
+D358	Boolean true
+D359	Integer 9223372036854775806
+D36	null
+D360	Integer 9223372036854775807
+D361	null
+D362	null
+D363	Boolean true
+D364	Boolean true
+D365	Boolean true
+D366	Boolean true
+D367	Boolean false
+D368	Boolean true
+D369	Boolean true
+D37	Boolean true
+D370	Boolean false
+D371	Boolean false
+D372	Boolean false
+D373	Boolean false
+D374	Boolean false
+D375	Boolean true
+D376	Interval[Integer 1, null]
+D377	Interval[Integer 1, Integer 5]
+D378	Interval[Integer 6, null]
+D379	List[Interval[Integer 1, null]]
+D38	null
+D380	Boolean true
+D381	Boolean true
+D382	Boolean true
+D383	Boolean true
+D384	Boolean false
+D385	Boolean true
+D386	Boolean false
+D387	Boolean true
+D388	Boolean false
+D389	Boolean false
+D39	null
+D390	Boolean false
+D391	Boolean false
+D392	Boolean false
+D393	Boolean true
+D394	Interval[null, Integer 5]
+D395	Interval[Integer 1, Integer 5]
+D396	Interval[null, Integer 0]
+D397	List[Interval[null, Integer 5]]
+D398	Decimal -99999999999999999999.99999999
+D399	Decimal 99999999999999999999.99999999
+D4	Integer -2147483648
+D40	Boolean true
+D400	Decimal -99999999999999999999.99999999
+D401	null
+D402	null
+D403	Boolean true
+D404	Boolean true
+D405	null
+D406	null
+D407	Boolean true
+D408	Boolean true
+D409	Boolean true
+D41	null
+D410	Boolean true
+D411	Boolean false
+D412	Boolean true
+D413	Boolean true
+D414	Boolean false
+D415	Boolean false
+D416	Boolean false
+D417	Boolean false
+D418	Boolean false
+D419	Boolean true
+D42	null
+D420	Interval[Decimal 1.0, null]
+D421	Interval[Decimal 1.0, Decimal 5.0]
+D422	Interval[Decimal 5.00000001, null]
+D423	List[Interval[Decimal 1.0, null]]
+D424	Boolean true
+D425	Boolean true
+D426	Boolean true
+D427	Boolean true
+D428	Boolean false
+D429	Boolean true
+D43	Boolean true
+D430	Boolean false
+D431	Boolean true
+D432	Boolean false
+D433	Boolean false
+D434	Boolean false
+D435	Boolean false
+D436	Boolean false
+D437	Boolean true
+D438	Interval[null, Decimal 5.0]
+D439	Interval[Decimal 1.0, Decimal 5.0]
+D44	null
+D440	Interval[null, Decimal 0.99999999]
+D441	List[Interval[null, Decimal 5.0]]
+D442	Quantity -99999999999999999999.99999999 '1'
+D443	Quantity 99999999999999999999.99999999 '1'
+D444	Quantity -99999999999999999999.99999999 '1'
+D445	null
+D446	null
+D447	Boolean true
+D448	Boolean true
+D449	null
+D45	null
+D450	null
+D451	Boolean true
+D452	Boolean true
+D453	Boolean true
+D454	Boolean true
+D455	Boolean false
+D456	Boolean true
+D457	Boolean true
+D458	Boolean false
+D459	Boolean false
+D46	Boolean true
+D460	Boolean false
+D461	Boolean false
+D462	Boolean false
+D463	Boolean false
+D464	Boolean true
+D465	Interval[Quantity 1 '1', null]
+D466	Interval[Quantity 1 '1', Quantity 5 '1']
+D467	Interval[Quantity 5.00000001 '1', null]
+D468	List[Interval[Quantity 1 '1', null]]
+D469	Boolean true
+D47	null
+D470	Boolean true
+D471	Boolean true
+D472	Boolean true
+D473	Boolean false
+D474	Boolean true
+D475	Boolean false
+D476	Boolean true
+D477	Boolean false
+D478	Boolean false
+D479	Boolean false
+D48	null
+D480	Boolean false
+D481	Boolean false
+D482	Boolean true
+D483	Interval[null, Quantity 5 '1']
+D484	Interval[Quantity 1 '1', Quantity 5 '1']
+D485	Interval[null, Quantity 0.99999999 '1']
+D486	List[Interval[null, Quantity 5 '1']]
+D487	Date 9999-12-31
+D488	Date 0001-01-01
+D489	Date 9999-12-31
+D49	Boolean true
+D490	Date 0001-01-01
+D491	null
+D492	null
+D493	Boolean true
+D494	Boolean true
+D495	Boolean true
+D496	Boolean true
+D497	Boolean true
+D498	Boolean true
+D499	Boolean false
+D5	null
+D50	null
+D500	Boolean true
+D501	Boolean true
+D502	Boolean false
+D503	Boolean false
+D504	Boolean false
+D505	Boolean false
+D506	Boolean false
+D507	Boolean true
+D508	Interval[Date 2020-01-01, null]
+D509	Interval[Date 2020-01-01, Date 2020-01-05]
+D51	null
+D510	Interval[Date 2020-01-06, null]
+D511	List[Interval[Date 2020-01-01, null]]
+D512	Boolean true
+D513	Boolean true
+D514	Boolean true
+D515	Boolean true
+D516	Boolean false
+D517	Boolean true
+D518	Boolean false
+D519	Boolean true
+D52	Boolean true
+D520	Boolean false
+D521	Boolean false
+D522	Boolean false
+D523	Boolean false
+D524	Boolean false
+D525	Boolean true
+D526	Interval[null, Date 2020-01-05]
+D527	Interval[Date 2020-01-01, Date 2020-01-05]
+D528	Interval[null, Date 2019-12-31]
+D529	List[Interval[null, Date 2020-01-05]]
+D53	Boolean false
+D530	DateTime 9999-12-31T23:59:59.999Z
+D531	DateTime 0001-01-01T00:00:00.000Z
+D532	DateTime 9999-12-31T23:59:59.999Z
+D533	DateTime 0001-01-01T00:00:00.000Z
+D534	null
+D535	null
+D536	Boolean true
+D537	Boolean true
+D538	Boolean true
+D539	Boolean true
+D54	Boolean false
+D540	Boolean true
+D541	Boolean true
+D542	Boolean false
+D543	Boolean true
+D544	Boolean true
+D545	Boolean false
+D546	Boolean false
+D547	Boolean false
+D548	Boolean false
+D549	Boolean false
+D55	null
+D550	Boolean false
+D551	Boolean true
+D552	Interval[DateTime 2020-01-01T10:00:00.000, null]
+D553	Interval[DateTime 2020-01-01T10:00:00.000, DateTime 2020-01-05T10:00:00.000]
+D554	Interval[DateTime 2020-01-05T10:00:00.001, null]
+D555	List[Interval[DateTime 2020-01-01T10:00:00.000, null]]
+D556	Boolean true
+D557	Boolean true
+D558	Boolean true
+D559	Boolean true
+D56	null
+D560	Boolean false
+D561	Boolean true
+D562	Boolean false
+D563	Boolean true
+D564	Boolean false
+D565	Boolean false
+D566	Boolean false
+D567	Boolean false
+D568	Boolean false
+D569	Boolean true
+D57	Boolean false
+D570	Interval[null, DateTime 2020-01-05T10:00:00.000]
+D571	Interval[DateTime 2020-01-01T10:00:00.000, DateTime 2020-01-05T10:00:00.000]
+D572	Interval[null, DateTime 2020-01-01T09:59:59.999]
+D573	List[Interval[null, DateTime 2020-01-05T10:00:00.000]]
+D574	Time 23:59:59.999
+D575	Time 00:00:00.000
+D576	Time 23:59:59.999
+D577	Time 00:00:00.000
+D578	null
+D579	null
+D58	null
+D580	Boolean true
+D581	Boolean true
+D582	Boolean true
+D583	Boolean true
+D584	Boolean true
+D585	Boolean true
+D586	Boolean false
+D587	Boolean true
+D588	Boolean true
+D589	Boolean false
+D59	null
+D590	Boolean false
+D591	Boolean false
+D592	Boolean false
+D593	Boolean false
+D594	Boolean false
+D595	Boolean true
+D596	Interval[Time 10:00:00.000, null]
+D597	Interval[Time 10:00:00.000, Time 14:00:00.000]
+D598	Interval[Time 14:00:00.001, null]
+D599	List[Interval[Time 10:00:00.000, null]]
+D6	null
+D60	null
+D600	Boolean true
+D601	Boolean true
+D602	Boolean true
+D603	Boolean true
+D604	Boolean false
+D605	Boolean true
+D606	Boolean false
+D607	Boolean true
+D608	Boolean false
+D609	Boolean false
+D61	Boolean true
+D610	Boolean false
+D611	Boolean false
+D612	Boolean false
+D613	Boolean true
+D614	Interval[null, Time 14:00:00.000]
+D615	Interval[Time 10:00:00.000, Time 14:00:00.000]
+D616	Interval[null, Time 09:59:59.999]
+D617	List[Interval[null, Time 14:00:00.000]]
+D618	Boolean true
+D619	Boolean true
+D62	Boolean false
+D620	Boolean true
+D621	Boolean true
+D622	Boolean false
+D623	Integer 9223372036854775807
+D624	Boolean true
+D625	Boolean true
+D626	Boolean true
+D627	Boolean true
+D628	Boolean false
+D629	Decimal 99999999999999999999.99999999
+D63	Boolean true
+D630	Boolean false
+D631	Boolean false
+D632	Boolean true
+D633	Boolean false
+D634	Boolean false
+D635	Integer 9223372036854775807
+D636	Boolean true
+D637	Boolean true
+D638	Boolean true
+D639	Boolean true
+D64	Boolean true
+D640	Boolean false
+D641	Decimal 99999999999999999999.99999999
+D642	Boolean false
+D643	Boolean false
+D644	Boolean true
+D645	Boolean false
+D646	Boolean false
+D647	Decimal 99999999999999999999.99999999
+D648	Boolean false
+D649	Boolean false
+D65	Boolean true
+D650	Boolean true
+D651	Boolean false
+D652	Boolean false
+D653	Decimal 99999999999999999999.99999999
+D66	Boolean true
+D67	Boolean false
+D68	Boolean false
+D69	Boolean false
+D7	Integer 9223372036854775807
+D70	Boolean false
+D71	Boolean true
+D72	Boolean true
+D73	Boolean true
+D74	Boolean true
+D75	Boolean true
+D76	null
+D77	Boolean false
+D78	Boolean false
+D79	Boolean true
+D8	Integer 9223372036854775807
+D80	Boolean true
+D81	Boolean false
+D82	Boolean true
+D83	Boolean true
+D84	Boolean false
+D85	Boolean true
+D86	Boolean false
+D87	Boolean false
+D88	Boolean false
+D89	null
+D9	null
+D90	null
+D91	Boolean false
+D92	Boolean true
+D93	Boolean true
+D94	Boolean true
+D95	Boolean true
+D96	Boolean true
+D97	Boolean false
+D98	Boolean false
+D99	Boolean true

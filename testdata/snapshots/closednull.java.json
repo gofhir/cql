@@ -1,0 +1,3399 @@
+{
+  "library" : "corpus closednull.cql",
+  "sourceSha256" : "7b6866e92da67f1cb56353cb69adb7c7916d8868b115a8ca95e64c697de5ed8d",
+  "engine" : "5.8.0",
+  "evaluationDateTime" : "2026-01-01T00:00:00-03:00",
+  "results" : {
+    "D1" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D2" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D3" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Integer type"
+    },
+    "D4" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D5" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D6" : {
+      "type" : "Integer",
+      "value" : "-2147483647"
+    },
+    "D7" : {
+      "type" : "Long",
+      "value" : "9223372036854775807"
+    },
+    "D8" : {
+      "error" : "InvalidOperatorArgument",
+      "message" : "Cannot perform width operator with argument of type 'Long'."
+    },
+    "D9" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Long type"
+    },
+    "D10" : {
+      "type" : "Long",
+      "value" : "-9223372036854775808"
+    },
+    "D11" : {
+      "error" : "InvalidOperatorArgument",
+      "message" : "Cannot perform width operator with argument of type 'Long'."
+    },
+    "D12" : {
+      "type" : "Long",
+      "value" : "-9223372036854775807"
+    },
+    "D13" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999999.99999999"
+    },
+    "D14" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999998.99999999"
+    },
+    "D15" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Decimal type"
+    },
+    "D16" : {
+      "type" : "Decimal",
+      "value" : "-99999999999999999999.99999999"
+    },
+    "D17" : {
+      "type" : "Decimal",
+      "value" : "100000000000000000000.99999999"
+    },
+    "D18" : {
+      "type" : "Decimal",
+      "value" : "100000000000000000001.00000000"
+    },
+    "D19" : {
+      "type" : "Quantity",
+      "value" : "99999999999999999999.99999999",
+      "unit" : "cm"
+    },
+    "D20" : {
+      "type" : "Quantity",
+      "value" : "99999999999999999998.99999999",
+      "unit" : "cm"
+    },
+    "D21" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Decimal type"
+    },
+    "D22" : {
+      "type" : "Quantity",
+      "value" : "-99999999999999999999.99999999",
+      "unit" : "cm"
+    },
+    "D23" : {
+      "type" : "Quantity",
+      "value" : "100000000000000000000.99999999",
+      "unit" : "cm"
+    },
+    "D24" : {
+      "type" : "Quantity",
+      "value" : "100000000000000000001.00000000",
+      "unit" : "cm"
+    },
+    "D25" : {
+      "type" : "Quantity",
+      "value" : "99999999999999999999.99999999",
+      "unit" : "1"
+    },
+    "D26" : {
+      "type" : "Quantity",
+      "value" : "99999999999999999998.99999999",
+      "unit" : "1"
+    },
+    "D27" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Decimal type"
+    },
+    "D28" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D29" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D30" : {
+      "type" : "Integer",
+      "value" : "2147483646"
+    },
+    "D31" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D32" : null,
+    "D33" : null,
+    "D34" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D35" : null,
+    "D36" : null,
+    "D37" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D38" : null,
+    "D39" : null,
+    "D40" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D41" : null,
+    "D42" : null,
+    "D43" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D44" : null,
+    "D45" : null,
+    "D46" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D47" : null,
+    "D48" : null,
+    "D49" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D50" : null,
+    "D51" : null,
+    "D52" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D53" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D54" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D55" : null,
+    "D56" : null,
+    "D57" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D58" : null,
+    "D59" : null,
+    "D60" : null,
+    "D61" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D62" : {
+      "error" : "InvalidInterval",
+      "message" : "Low and high boundary values of an interval must be of the same type."
+    },
+    "D63" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D64" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D65" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D66" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D67" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D68" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D69" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D70" : null,
+    "D71" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D72" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D73" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D74" : null,
+    "D75" : null,
+    "D76" : null,
+    "D77" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D78" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D79" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D80" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D81" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D82" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D83" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D84" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D85" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D86" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D87" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D88" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D89" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D90" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D91" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D92" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D93" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D94" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D95" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D96" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D97" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D98" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D99" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D100" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D101" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D102" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D103" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "2147483647"
+      },
+      "highClosed" : true
+    },
+    "D104" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "5"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "9"
+      },
+      "highClosed" : true
+    },
+    "D105" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "5"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "2147483647"
+      },
+      "highClosed" : true
+    },
+    "D106" : null,
+    "D107" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "4"
+      },
+      "highClosed" : true
+    },
+    "D108" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "4"
+      },
+      "highClosed" : true
+    },
+    "D109" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Integer",
+          "value" : "1"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Integer",
+          "value" : "2147483647"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D110" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Integer",
+          "value" : "1"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Integer",
+          "value" : "2147483647"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D111" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Integer",
+          "value" : "1"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Integer",
+          "value" : "2147483647"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D112" : null,
+    "D113" : null,
+    "D114" : null,
+    "D115" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D116" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D117" : null,
+    "D118" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D119" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D120" : {
+      "type" : "List",
+      "elements" : [ ]
+    },
+    "D121" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D122" : {
+      "type" : "Long",
+      "value" : "9223372036854775807"
+    },
+    "D123" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999999.99999999"
+    },
+    "D124" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D125" : {
+      "type" : "Long",
+      "value" : "9223372036854775807"
+    },
+    "D126" : null,
+    "D127" : {
+      "error" : "Translation",
+      "message" : "Syntax error at {"
+    },
+    "D128" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D129" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D130" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D131" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D132" : {
+      "error" : "InvalidOperatorArgument",
+      "message" : "The Maximum operator is not implemented for type {http://hl7.org/fhir}Quantity"
+    },
+    "D133" : {
+      "error" : "InvalidOperatorArgument",
+      "message" : "The Minimum operator is not implemented for type {http://hl7.org/fhir}Quantity"
+    },
+    "D134" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D135" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D136" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D137" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D138" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D139" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D140" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D141" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D142" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D143" : null,
+    "D144" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D145" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D146" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D147" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D148" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D149" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D150" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D151" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D152" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D153" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D154" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D155" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D156" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D157" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D158" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D159" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D160" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D161" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D162" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D163" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D164" : null,
+    "D165" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D166" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D167" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D168" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D169" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D170" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "2147483647"
+      },
+      "highClosed" : true
+    },
+    "D171" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "-2147483648"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "2"
+      },
+      "highClosed" : true
+    },
+    "D172" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "4"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "5"
+      },
+      "highClosed" : true
+    },
+    "D173" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "4"
+      },
+      "highClosed" : true
+    },
+    "D174" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Long",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Long",
+        "value" : "4"
+      },
+      "highClosed" : true
+    },
+    "D175" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Quantity",
+        "value" : "1",
+        "unit" : "cm"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Quantity",
+        "value" : "4.99999999",
+        "unit" : "cm"
+      },
+      "highClosed" : true
+    },
+    "D176" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Decimal",
+        "value" : "1.0"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Decimal",
+        "value" : "4.99999999"
+      },
+      "highClosed" : true
+    },
+    "D177" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D178" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D179" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Integer",
+          "value" : "1"
+        },
+        "lowClosed" : true,
+        "high" : null,
+        "highClosed" : true
+      } ]
+    },
+    "D180" : {
+      "type" : "Integer",
+      "value" : "0"
+    },
+    "D181" : {
+      "type" : "Integer",
+      "value" : "5"
+    },
+    "D182" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D183" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D184" : {
+      "error" : "InvalidInterval",
+      "message" : "Invalid Interval - the ending boundary (-2147483648) must be greater than or equal to the starting boundary (1)."
+    },
+    "D185" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : null,
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Integer",
+          "value" : "5"
+        },
+        "highClosed" : true
+      }, {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Integer",
+          "value" : "7"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Integer",
+          "value" : "9"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D186" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Integer",
+          "value" : "-2147483648"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Integer",
+          "value" : "9"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D187" : {
+      "type" : "List",
+      "elements" : [ ]
+    },
+    "D188" : {
+      "type" : "List",
+      "elements" : [ ]
+    },
+    "D189" : {
+      "type" : "List",
+      "elements" : [ ]
+    },
+    "D190" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Integer type"
+    },
+    "D191" : {
+      "error" : "TypeUnderflow",
+      "message" : "The result of the predecessor operation precedes the minimum value allowed for the Integer type"
+    },
+    "D192" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D193" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D194" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D195" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D196" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D197" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D198" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D199" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D200" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D201" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D202" : {
+      "type" : "Integer",
+      "value" : "2914634"
+    },
+    "D203" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D204" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D205" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999997.99999999"
+    },
+    "D206" : {
+      "type" : "String",
+      "value" : "2147483647"
+    },
+    "D207" : {
+      "error" : "Translation",
+      "message" : "Could not resolve call to operator ToString with signature (interval<System.Integer>)."
+    },
+    "D208" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D209" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D210" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Integer type"
+    },
+    "D211" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D212" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Integer type"
+    },
+    "D213" : {
+      "error" : "InvalidOperatorArgument",
+      "message" : "Cannot perform width operator with argument of type 'Long'."
+    },
+    "D214" : {
+      "error" : "InvalidOperatorArgument",
+      "message" : "Cannot perform width operator with argument of type 'Long'."
+    },
+    "D215" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Long type"
+    },
+    "D216" : {
+      "type" : "Long",
+      "value" : "9223372036854775807"
+    },
+    "D217" : {
+      "error" : "Translation",
+      "message" : "Expression of type 'Interval of System.Integer' cannot be cast as a value of type 'Interval of System.Long'."
+    },
+    "D218" : {
+      "error" : "Translation",
+      "message" : "Expression of type 'Interval of System.Integer' cannot be cast as a value of type 'Interval of System.Long'."
+    },
+    "D219" : {
+      "type" : "Long",
+      "value" : "9223372036854775807"
+    },
+    "D220" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D221" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D222" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "-2147483648"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "2147483647"
+      },
+      "highClosed" : true
+    },
+    "D223" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D224" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D225" : null,
+    "D226" : null,
+    "D227" : {
+      "type" : "Integer",
+      "value" : "0"
+    },
+    "D228" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D229" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D230" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D231" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D232" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D233" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D234" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D235" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D236" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : null,
+      "highClosed" : true
+    },
+    "D237" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Long",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : null,
+      "highClosed" : true
+    },
+    "D238" : {
+      "type" : "Quantity",
+      "value" : "99999999999999999999.99999999",
+      "unit" : "%"
+    },
+    "D239" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D240" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999999.99999999"
+    },
+    "D241" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D242" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D243" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D244" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D245" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D246" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D247" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D248" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Integer type"
+    },
+    "D249" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D250" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D251" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D252" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D253" : {
+      "error" : "Translation",
+      "message" : "Expression of type 'Interval of System.Integer' cannot be cast as a value of type 'Interval of System.Long'."
+    },
+    "D254" : {
+      "error" : "Translation",
+      "message" : "Expression of type 'Interval of System.Integer' cannot be cast as a value of type 'Interval of System.Long'."
+    },
+    "D255" : {
+      "error" : "Translation",
+      "message" : "Expression of type 'List of Interval of System.Integer' cannot be cast as a value of type 'List of Interval of System.Long'."
+    },
+    "D256" : {
+      "error" : "Translation",
+      "message" : "Expression of type 'List of Interval of System.Integer' cannot be cast as a value of type 'List of Interval of System.Long'."
+    },
+    "D257" : {
+      "type" : "Long",
+      "value" : "1"
+    },
+    "D258" : null,
+    "D259" : null,
+    "D260" : null,
+    "D261" : null,
+    "D262" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D263" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D264" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D265" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D266" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D267" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D268" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D269" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D270" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D271" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D272" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D273" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D274" : {
+      "type" : "Long",
+      "value" : "6"
+    },
+    "D275" : {
+      "type" : "Long",
+      "value" : "6"
+    },
+    "D276" : {
+      "type" : "Long",
+      "value" : "4"
+    },
+    "D277" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D278" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D279" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D280" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D281" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999999.99999999"
+    },
+    "D282" : {
+      "error" : "Translation",
+      "message" : "Could not resolve conversion from type interval<System.Integer> to type interval<FHIR.Quantity>."
+    },
+    "D283" : {
+      "type" : "Quantity",
+      "value" : "99999999999999999999.99999999",
+      "unit" : "1"
+    },
+    "D284" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D285" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D286" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Decimal",
+        "value" : "2"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Decimal",
+        "value" : "4"
+      },
+      "highClosed" : true
+    },
+    "D287" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D288" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D289" : {
+      "error" : "InvalidInterval",
+      "message" : "Low and high boundary values of an interval must be of the same type."
+    },
+    "D290" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D291" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D292" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D293" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Decimal",
+          "value" : "-99999999999999999999.99999999"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Decimal",
+          "value" : "99999999999999999999.99999999"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D294" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D295" : {
+      "type" : "Quantity",
+      "value" : "1",
+      "unit" : "1"
+    },
+    "D296" : {
+      "type" : "Quantity",
+      "value" : "3.0",
+      "unit" : "1"
+    },
+    "D297" : null,
+    "D298" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999999.99999999"
+    },
+    "D299" : {
+      "type" : "Decimal",
+      "value" : "-99999999999999999999.99999999"
+    },
+    "D300" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D301" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D302" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Integer",
+        "value" : "2147483647"
+      } ]
+    },
+    "D303" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D304" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D305" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D306" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D307" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D308" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D309" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D310" : {
+      "type" : "Integer",
+      "value" : "2147483647"
+    },
+    "D311" : {
+      "type" : "Integer",
+      "value" : "-2147483648"
+    },
+    "D312" : {
+      "error" : "TypeUnderflow",
+      "message" : "The result of the predecessor operation precedes the minimum value allowed for the Integer type"
+    },
+    "D313" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D314" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D315" : {
+      "type" : "Integer",
+      "value" : "2147483646"
+    },
+    "D316" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Integer type"
+    },
+    "D317" : {
+      "type" : "Integer",
+      "value" : "-2147483643"
+    },
+    "D318" : {
+      "type" : "Integer",
+      "value" : "-2147483642"
+    },
+    "D319" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D320" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D321" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D322" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D323" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D324" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D325" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D326" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D327" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D328" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D329" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D330" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "2147483647"
+      },
+      "highClosed" : true
+    },
+    "D331" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "5"
+      },
+      "highClosed" : true
+    },
+    "D332" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "6"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "2147483647"
+      },
+      "highClosed" : true
+    },
+    "D333" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Integer",
+          "value" : "1"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Integer",
+          "value" : "2147483647"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D334" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D335" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D336" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D337" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D338" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D339" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D340" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D341" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D342" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D343" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D344" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D345" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D346" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D347" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "-2147483648"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "5"
+      },
+      "highClosed" : true
+    },
+    "D348" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "5"
+      },
+      "highClosed" : true
+    },
+    "D349" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Integer",
+        "value" : "-2147483648"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Integer",
+        "value" : "0"
+      },
+      "highClosed" : true
+    },
+    "D350" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Integer",
+          "value" : "-2147483648"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Integer",
+          "value" : "5"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D351" : {
+      "type" : "Long",
+      "value" : "9223372036854775807"
+    },
+    "D352" : {
+      "type" : "Long",
+      "value" : "-9223372036854775808"
+    },
+    "D353" : {
+      "type" : "Long",
+      "value" : "9223372036854775807"
+    },
+    "D354" : {
+      "type" : "Long",
+      "value" : "-9223372036854775808"
+    },
+    "D355" : {
+      "error" : "TypeUnderflow",
+      "message" : "The result of the predecessor operation precedes the minimum value allowed for the Long type"
+    },
+    "D356" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Long type"
+    },
+    "D357" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D358" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D359" : {
+      "error" : "InvalidOperatorArgument",
+      "message" : "Cannot perform width operator with argument of type 'Long'."
+    },
+    "D360" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Long type"
+    },
+    "D361" : {
+      "error" : "InvalidOperatorArgument",
+      "message" : "Cannot perform width operator with argument of type 'Long'."
+    },
+    "D362" : {
+      "type" : "Long",
+      "value" : "-9223372036854775802"
+    },
+    "D363" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D364" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D365" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D366" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D367" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D368" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D369" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D370" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D371" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D372" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D373" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D374" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D375" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D376" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Long",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Long",
+        "value" : "9223372036854775807"
+      },
+      "highClosed" : true
+    },
+    "D377" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Long",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Long",
+        "value" : "5"
+      },
+      "highClosed" : true
+    },
+    "D378" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Long",
+        "value" : "6"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Long",
+        "value" : "9223372036854775807"
+      },
+      "highClosed" : true
+    },
+    "D379" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Long",
+          "value" : "1"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Long",
+          "value" : "9223372036854775807"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D380" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D381" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D382" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D383" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D384" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D385" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D386" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D387" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D388" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D389" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D390" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D391" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D392" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D393" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D394" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Long",
+        "value" : "-9223372036854775808"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Long",
+        "value" : "5"
+      },
+      "highClosed" : true
+    },
+    "D395" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Long",
+        "value" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Long",
+        "value" : "5"
+      },
+      "highClosed" : true
+    },
+    "D396" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Long",
+        "value" : "-9223372036854775808"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Long",
+        "value" : "0"
+      },
+      "highClosed" : true
+    },
+    "D397" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Long",
+          "value" : "-9223372036854775808"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Long",
+          "value" : "5"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D398" : {
+      "type" : "Decimal",
+      "value" : "-99999999999999999999.99999999"
+    },
+    "D399" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999999.99999999"
+    },
+    "D400" : {
+      "type" : "Decimal",
+      "value" : "-99999999999999999999.99999999"
+    },
+    "D401" : {
+      "error" : "TypeUnderflow",
+      "message" : "The result of the predecessor operation precedes the minimum value allowed for the Decimal type"
+    },
+    "D402" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Decimal type"
+    },
+    "D403" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D404" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D405" : {
+      "type" : "Decimal",
+      "value" : "100000000000000000004.99999999"
+    },
+    "D406" : {
+      "type" : "Decimal",
+      "value" : "100000000000000000005.00000000"
+    },
+    "D407" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D408" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D409" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D410" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D411" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D412" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D413" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D414" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D415" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D416" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D417" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D418" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D419" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D420" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Decimal",
+        "value" : "1.0"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Decimal",
+        "value" : "99999999999999999999.99999999"
+      },
+      "highClosed" : true
+    },
+    "D421" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Decimal",
+        "value" : "1.0"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Decimal",
+        "value" : "5.0"
+      },
+      "highClosed" : true
+    },
+    "D422" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Decimal",
+        "value" : "5.00000001"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Decimal",
+        "value" : "99999999999999999999.99999999"
+      },
+      "highClosed" : true
+    },
+    "D423" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Decimal",
+          "value" : "1.0"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Decimal",
+          "value" : "99999999999999999999.99999999"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D424" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D425" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D426" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D427" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D428" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D429" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D430" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D431" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D432" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D433" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D434" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D435" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D436" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D437" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D438" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Decimal",
+        "value" : "-99999999999999999999.99999999"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Decimal",
+        "value" : "5.0"
+      },
+      "highClosed" : true
+    },
+    "D439" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Decimal",
+        "value" : "1.0"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Decimal",
+        "value" : "5.0"
+      },
+      "highClosed" : true
+    },
+    "D440" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Decimal",
+        "value" : "-99999999999999999999.99999999"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Decimal",
+        "value" : "0.99999999"
+      },
+      "highClosed" : true
+    },
+    "D441" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Decimal",
+          "value" : "-99999999999999999999.99999999"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Decimal",
+          "value" : "5.0"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D442" : {
+      "type" : "Quantity",
+      "value" : "-99999999999999999999.99999999",
+      "unit" : "1"
+    },
+    "D443" : {
+      "type" : "Quantity",
+      "value" : "99999999999999999999.99999999",
+      "unit" : "1"
+    },
+    "D444" : {
+      "type" : "Quantity",
+      "value" : "-99999999999999999999.99999999",
+      "unit" : "1"
+    },
+    "D445" : {
+      "error" : "TypeUnderflow",
+      "message" : "The result of the predecessor operation precedes the minimum value allowed for the Decimal type"
+    },
+    "D446" : {
+      "error" : "TypeOverflow",
+      "message" : "The result of the successor operation exceeds the maximum value allowed for the Decimal type"
+    },
+    "D447" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D448" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D449" : {
+      "type" : "Quantity",
+      "value" : "100000000000000000004.99999999",
+      "unit" : "1"
+    },
+    "D450" : {
+      "type" : "Quantity",
+      "value" : "100000000000000000005.00000000",
+      "unit" : "1"
+    },
+    "D451" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D452" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D453" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D454" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D455" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D456" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D457" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D458" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D459" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D460" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D461" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D462" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D463" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D464" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D465" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Quantity",
+        "value" : "1",
+        "unit" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Quantity",
+        "value" : "99999999999999999999.99999999",
+        "unit" : "1"
+      },
+      "highClosed" : true
+    },
+    "D466" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Quantity",
+        "value" : "1",
+        "unit" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Quantity",
+        "value" : "5",
+        "unit" : "1"
+      },
+      "highClosed" : true
+    },
+    "D467" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Quantity",
+        "value" : "5.00000001",
+        "unit" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Quantity",
+        "value" : "99999999999999999999.99999999",
+        "unit" : "1"
+      },
+      "highClosed" : true
+    },
+    "D468" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Quantity",
+          "value" : "1",
+          "unit" : "1"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Quantity",
+          "value" : "99999999999999999999.99999999",
+          "unit" : "1"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D469" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D470" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D471" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D472" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D473" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D474" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D475" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D476" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D477" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D478" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D479" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D480" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D481" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D482" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D483" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Quantity",
+        "value" : "-99999999999999999999.99999999",
+        "unit" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Quantity",
+        "value" : "5",
+        "unit" : "1"
+      },
+      "highClosed" : true
+    },
+    "D484" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Quantity",
+        "value" : "1",
+        "unit" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Quantity",
+        "value" : "5",
+        "unit" : "1"
+      },
+      "highClosed" : true
+    },
+    "D485" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Quantity",
+        "value" : "-99999999999999999999.99999999",
+        "unit" : "1"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Quantity",
+        "value" : "0.99999999",
+        "unit" : "1"
+      },
+      "highClosed" : true
+    },
+    "D486" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Quantity",
+          "value" : "-99999999999999999999.99999999",
+          "unit" : "1"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Quantity",
+          "value" : "5",
+          "unit" : "1"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D487" : {
+      "type" : "Date",
+      "value" : "9999-12-31",
+      "precision" : "day"
+    },
+    "D488" : {
+      "type" : "Date",
+      "value" : "0001-01-01",
+      "precision" : "day"
+    },
+    "D489" : {
+      "type" : "Date",
+      "value" : "9999-12-31",
+      "precision" : "day"
+    },
+    "D490" : {
+      "type" : "Date",
+      "value" : "0001-01-01",
+      "precision" : "day"
+    },
+    "D491" : null,
+    "D492" : null,
+    "D493" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D494" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D495" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D496" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D497" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D498" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D499" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D500" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D501" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D502" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D503" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D504" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D505" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D506" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D507" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D508" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Date",
+        "value" : "2020-01-01",
+        "precision" : "day"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Date",
+        "value" : "9999-12-31",
+        "precision" : "day"
+      },
+      "highClosed" : true
+    },
+    "D509" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Date",
+        "value" : "2020-01-01",
+        "precision" : "day"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Date",
+        "value" : "2020-01-05",
+        "precision" : "day"
+      },
+      "highClosed" : true
+    },
+    "D510" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Date",
+        "value" : "2020-01-06",
+        "precision" : "day"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Date",
+        "value" : "9999-12-31",
+        "precision" : "day"
+      },
+      "highClosed" : true
+    },
+    "D511" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Date",
+          "value" : "2020-01-01",
+          "precision" : "day"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Date",
+          "value" : "9999-12-31",
+          "precision" : "day"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D512" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D513" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D514" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D515" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D516" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D517" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D518" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D519" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D520" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D521" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D522" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D523" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D524" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D525" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D526" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Date",
+        "value" : "0001-01-01",
+        "precision" : "day"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Date",
+        "value" : "2020-01-05",
+        "precision" : "day"
+      },
+      "highClosed" : true
+    },
+    "D527" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Date",
+        "value" : "2020-01-01",
+        "precision" : "day"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Date",
+        "value" : "2020-01-05",
+        "precision" : "day"
+      },
+      "highClosed" : true
+    },
+    "D528" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Date",
+        "value" : "0001-01-01",
+        "precision" : "day"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Date",
+        "value" : "2019-12-31",
+        "precision" : "day"
+      },
+      "highClosed" : true
+    },
+    "D529" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Date",
+          "value" : "0001-01-01",
+          "precision" : "day"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Date",
+          "value" : "2020-01-05",
+          "precision" : "day"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D530" : {
+      "type" : "DateTime",
+      "value" : "9999-12-31T23:59:59.999+00:00",
+      "precision" : "millisecond",
+      "offset" : "Z",
+      "instant" : "9999-12-31T23:59:59.999Z"
+    },
+    "D531" : {
+      "type" : "DateTime",
+      "value" : "0001-01-01T00:00:00.000+00:00",
+      "precision" : "millisecond",
+      "offset" : "Z",
+      "instant" : "0001-01-01T00:00:00Z"
+    },
+    "D532" : {
+      "type" : "DateTime",
+      "value" : "9999-12-31T23:59:59.999+00:00",
+      "precision" : "millisecond",
+      "offset" : "Z",
+      "instant" : "9999-12-31T23:59:59.999Z"
+    },
+    "D533" : {
+      "type" : "DateTime",
+      "value" : "0001-01-01T00:00:00.000+00:00",
+      "precision" : "millisecond",
+      "offset" : "Z",
+      "instant" : "0001-01-01T00:00:00Z"
+    },
+    "D534" : null,
+    "D535" : null,
+    "D536" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D537" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D538" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D539" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D540" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D541" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D542" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D543" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D544" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D545" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D546" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D547" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D548" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D549" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D550" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D551" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D552" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "DateTime",
+        "value" : "2020-01-01T10:00:00.000-03:00",
+        "precision" : "millisecond",
+        "offset" : "-03:00",
+        "instant" : "2020-01-01T10:00:00-03:00"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "DateTime",
+        "value" : "9999-12-31T23:59:59.999+00:00",
+        "precision" : "millisecond",
+        "offset" : "Z",
+        "instant" : "9999-12-31T23:59:59.999Z"
+      },
+      "highClosed" : true
+    },
+    "D553" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "DateTime",
+        "value" : "2020-01-01T10:00:00.000-03:00",
+        "precision" : "millisecond",
+        "offset" : "-03:00",
+        "instant" : "2020-01-01T10:00:00-03:00"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "DateTime",
+        "value" : "2020-01-05T10:00:00.000-03:00",
+        "precision" : "millisecond",
+        "offset" : "-03:00",
+        "instant" : "2020-01-05T10:00:00-03:00"
+      },
+      "highClosed" : true
+    },
+    "D554" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "DateTime",
+        "value" : "2020-01-05T10:00:00.001-03:00",
+        "precision" : "millisecond",
+        "offset" : "-03:00",
+        "instant" : "2020-01-05T10:00:00.001-03:00"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "DateTime",
+        "value" : "9999-12-31T23:59:59.999+00:00",
+        "precision" : "millisecond",
+        "offset" : "Z",
+        "instant" : "9999-12-31T23:59:59.999Z"
+      },
+      "highClosed" : true
+    },
+    "D555" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "DateTime",
+          "value" : "2020-01-01T10:00:00.000-03:00",
+          "precision" : "millisecond",
+          "offset" : "-03:00",
+          "instant" : "2020-01-01T10:00:00-03:00"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "DateTime",
+          "value" : "9999-12-31T23:59:59.999+00:00",
+          "precision" : "millisecond",
+          "offset" : "Z",
+          "instant" : "9999-12-31T23:59:59.999Z"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D556" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D557" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D558" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D559" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D560" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D561" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D562" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D563" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D564" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D565" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D566" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D567" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D568" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D569" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D570" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "DateTime",
+        "value" : "0001-01-01T00:00:00.000+00:00",
+        "precision" : "millisecond",
+        "offset" : "Z",
+        "instant" : "0001-01-01T00:00:00Z"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "DateTime",
+        "value" : "2020-01-05T10:00:00.000-03:00",
+        "precision" : "millisecond",
+        "offset" : "-03:00",
+        "instant" : "2020-01-05T10:00:00-03:00"
+      },
+      "highClosed" : true
+    },
+    "D571" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "DateTime",
+        "value" : "2020-01-01T10:00:00.000-03:00",
+        "precision" : "millisecond",
+        "offset" : "-03:00",
+        "instant" : "2020-01-01T10:00:00-03:00"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "DateTime",
+        "value" : "2020-01-05T10:00:00.000-03:00",
+        "precision" : "millisecond",
+        "offset" : "-03:00",
+        "instant" : "2020-01-05T10:00:00-03:00"
+      },
+      "highClosed" : true
+    },
+    "D572" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "DateTime",
+        "value" : "0001-01-01T00:00:00.000+00:00",
+        "precision" : "millisecond",
+        "offset" : "Z",
+        "instant" : "0001-01-01T00:00:00Z"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "DateTime",
+        "value" : "2020-01-01T09:59:59.999-03:00",
+        "precision" : "millisecond",
+        "offset" : "-03:00",
+        "instant" : "2020-01-01T09:59:59.999-03:00"
+      },
+      "highClosed" : true
+    },
+    "D573" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "DateTime",
+          "value" : "0001-01-01T00:00:00.000+00:00",
+          "precision" : "millisecond",
+          "offset" : "Z",
+          "instant" : "0001-01-01T00:00:00Z"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "DateTime",
+          "value" : "2020-01-05T10:00:00.000-03:00",
+          "precision" : "millisecond",
+          "offset" : "-03:00",
+          "instant" : "2020-01-05T10:00:00-03:00"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D574" : {
+      "type" : "Time",
+      "value" : "23:59:59.999",
+      "precision" : "millisecond"
+    },
+    "D575" : {
+      "type" : "Time",
+      "value" : "00:00:00.000",
+      "precision" : "millisecond"
+    },
+    "D576" : {
+      "type" : "Time",
+      "value" : "23:59:59.999",
+      "precision" : "millisecond"
+    },
+    "D577" : {
+      "type" : "Time",
+      "value" : "00:00:00.000",
+      "precision" : "millisecond"
+    },
+    "D578" : null,
+    "D579" : null,
+    "D580" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D581" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D582" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D583" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D584" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D585" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D586" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D587" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D588" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D589" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D590" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D591" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D592" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D593" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D594" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D595" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D596" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Time",
+        "value" : "10:00:00.000",
+        "precision" : "millisecond"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Time",
+        "value" : "23:59:59.999",
+        "precision" : "millisecond"
+      },
+      "highClosed" : true
+    },
+    "D597" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Time",
+        "value" : "10:00:00.000",
+        "precision" : "millisecond"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Time",
+        "value" : "14:00:00.000",
+        "precision" : "millisecond"
+      },
+      "highClosed" : true
+    },
+    "D598" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Time",
+        "value" : "14:00:00.001",
+        "precision" : "millisecond"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Time",
+        "value" : "23:59:59.999",
+        "precision" : "millisecond"
+      },
+      "highClosed" : true
+    },
+    "D599" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Time",
+          "value" : "10:00:00.000",
+          "precision" : "millisecond"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Time",
+          "value" : "23:59:59.999",
+          "precision" : "millisecond"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D600" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D601" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D602" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D603" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D604" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D605" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D606" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D607" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D608" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D609" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D610" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D611" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D612" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D613" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D614" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Time",
+        "value" : "00:00:00.000",
+        "precision" : "millisecond"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Time",
+        "value" : "14:00:00.000",
+        "precision" : "millisecond"
+      },
+      "highClosed" : true
+    },
+    "D615" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Time",
+        "value" : "10:00:00.000",
+        "precision" : "millisecond"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Time",
+        "value" : "14:00:00.000",
+        "precision" : "millisecond"
+      },
+      "highClosed" : true
+    },
+    "D616" : {
+      "type" : "Interval",
+      "low" : {
+        "type" : "Time",
+        "value" : "00:00:00.000",
+        "precision" : "millisecond"
+      },
+      "lowClosed" : true,
+      "high" : {
+        "type" : "Time",
+        "value" : "09:59:59.999",
+        "precision" : "millisecond"
+      },
+      "highClosed" : true
+    },
+    "D617" : {
+      "type" : "List",
+      "elements" : [ {
+        "type" : "Interval",
+        "low" : {
+          "type" : "Time",
+          "value" : "00:00:00.000",
+          "precision" : "millisecond"
+        },
+        "lowClosed" : true,
+        "high" : {
+          "type" : "Time",
+          "value" : "14:00:00.000",
+          "precision" : "millisecond"
+        },
+        "highClosed" : true
+      } ]
+    },
+    "D618" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D619" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D620" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D621" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D622" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D623" : {
+      "type" : "Long",
+      "value" : "9223372036854775807"
+    },
+    "D624" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D625" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D626" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D627" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D628" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D629" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999999.99999999"
+    },
+    "D630" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D631" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D632" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D633" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D634" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D635" : {
+      "type" : "Long",
+      "value" : "9223372036854775807"
+    },
+    "D636" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D637" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D638" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D639" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D640" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D641" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999999.99999999"
+    },
+    "D642" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D643" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D644" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D645" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D646" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D647" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999999.99999999"
+    },
+    "D648" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D649" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D650" : {
+      "type" : "Boolean",
+      "value" : true
+    },
+    "D651" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D652" : {
+      "type" : "Boolean",
+      "value" : false
+    },
+    "D653" : {
+      "type" : "Decimal",
+      "value" : "99999999999999999999.99999999"
+    }
+  }
+}

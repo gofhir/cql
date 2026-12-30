@@ -101,6 +101,9 @@ def run(scripts, at_once, done):
 
     Each script has its own process group and its own TMPDIR, which also holds
     its work directory, and, when GOTMPDIR is set, its own GOTMPDIR inside it.
+    It also has its own GOCACHE, on GOTMPDIR's disk when it is set: what is
+    compiled for a mutant is of no use to another script, and in a shared cache
+    that of every script stayed, some 20 GB.
     What a script leaves is ended and removed when it finishes. On SIGINT,
     SIGTERM or SIGHUP the groups are ended, the directories removed and the
     interpreter exits.
@@ -133,6 +136,7 @@ def run(scripts, at_once, done):
             env["GOTMPDIR"] = os.path.join(gobase, name)
             os.mkdir(env["GOTMPDIR"])
             own.append(env["GOTMPDIR"])
+        env["GOCACHE"] = os.path.join(own[-1], "go-cache")
         with open(directory + ".out", "wb") as out:
             process = subprocess.Popen(["sh", script, work], stdout=out, stderr=subprocess.STDOUT,
                                        env=env, start_new_session=True)

@@ -363,6 +363,10 @@ def pick(x, y, greater, high):
     if c == 0:
         if x["closed"] != y["closed"]:
             return y if y["closed"] else x
+        # A closed null and the extreme written out are one point, and the written one is kept:
+        # a later conversion to Long does not move it (plan 039, design 9).
+        if x["bound"] is None and y["bound"] is not None:
+            return y
         return y if finer(y["bound"], x["bound"]) else x
     return x if (c > 0) == greater else y
 

@@ -303,6 +303,9 @@ type ExpressionNode struct {
 
 	// -- Type operations --
 	IsTypeSpecifier *TypeSpecifier `json:"isTypeSpecifier,omitempty"`
+	// AsType is the type of an As that names one type, which the reference
+	// translator writes instead of a specifier.
+	AsType          string         `json:"asType,omitempty"`
 	AsTypeSpecifier *TypeSpecifier `json:"asTypeSpecifier,omitempty"`
 	Strict          bool           `json:"strict,omitempty"`
 	ToType          *TypeSpecifier `json:"toTypeSpecifier,omitempty"`

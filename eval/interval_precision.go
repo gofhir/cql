@@ -88,14 +88,14 @@ func samePointKind(a, b cqltypes.Interval, precision string) bool {
 // keep the null of Interval.Start and End (plan 024).
 func startOf(iv cqltypes.Interval) (fptypes.Value, error) {
 	if iv.Low == nil && iv.LowClosed {
-		return extremeLike(iv.High, false), nil
+		return iv.Extreme(false), nil
 	}
 	return iv.Start()
 }
 
 func endOf(iv cqltypes.Interval) (fptypes.Value, error) {
 	if iv.High == nil && iv.HighClosed {
-		return extremeLike(iv.Low, true), nil
+		return iv.Extreme(true), nil
 	}
 	return iv.End()
 }
@@ -432,7 +432,7 @@ func widenForPrecision(rng fptypes.Value, precision string) fptypes.Value {
 		}
 		return moved
 	}
-	return cqltypes.NewInterval(widen(iv.Low, -1), widen(iv.High, 1), iv.LowClosed, iv.HighClosed)
+	return iv.WithBounds(widen(iv.Low, -1), widen(iv.High, 1))
 }
 
 // measureStartToEnd is a duration or a difference of an interval: the measure

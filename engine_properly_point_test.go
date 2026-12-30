@@ -245,10 +245,12 @@ func properlyByHand() []struct{ expr, want string } {
 		{"1 properly between 1 and 5", "false"},
 		{"2 properly between 1 and 5", "true"},
 
+		// A null is read as the end of its type (plan 039): both are unit intervals
+		// of the point, the open one because its end can only be the maximum.
+		{"Interval[2147483647, null] properly includes 2147483647", "false"},
+		{"Interval[2147483647, null) properly includes 2147483647", "false"},
+
 		// Limits the plan leaves, pinned so that a change of them is seen.
-		// 1c65: a numeric null is not read as the end of its type. Both are false.
-		{"Interval[2147483647, null] properly includes 2147483647", "true"},
-		{"Interval[2147483647, null) properly includes 2147483647", "null"},
 		{"Interval[2147483646, null) properly includes 2147483646", "null"},
 		// 1c65: an interval of two typed nulls loses its type.
 		{"Interval[null as Date, null as Date] properly includes @2020-01-01", "false"},
@@ -437,6 +439,7 @@ func answersAt(t *testing.T, seconds int, exprs []string) []string {
 // point before the ending one, each asked by its own phrase, with a precision and
 // without one. Bounds that are not an interval fail in all three.
 func TestProperlyIncludesAPointIsItsDefinition(t *testing.T) {
+	parallelUnlessRewriting(t)
 	for _, group := range []struct {
 		values, precisions []string
 	}{

@@ -43,17 +43,11 @@ import (
 // others were wrong before the plan.
 
 // stepRow is an expression and the answer the text gives: "null", "true", "false",
-// or "= X" for a value that `expr = (X)` has to hold true. elm is the answer of the
-// library the compiler writes and the importer reads back, where it differs: the
-// imported library keeps no static type, so a result that is null only for being
-// past the 32 bits of an Integer, or that needs the promotion of its bounds, is the
-// known defect of the importer (plan 033, "Fuera"), and the row says so.
+// or "= X" for a value that `expr = (X)` has to hold true.
 type stepRow struct {
 	expr, want string
 	control    bool
 	spec       string
-	elm        string
-	elmWhy     string
 	// handOnly is a row the area `quantitysteps` does not hold: a closed null bound,
 	// where the text takes the extreme of the type (1c65) and the references answer
 	// with a wrapped or an unrelated number.
@@ -67,8 +61,6 @@ const (
 	specSize   = "Appendix B, Size: (end of argument – start of argument) + point-size"
 	specSizeD3 = "Appendix B, Size: the point size of a Quantity is 1e-8 in the unit of the width (D3)"
 	specRange  = "Appendix B, Width and Size: a result past the range of its type is null, as the arithmetic is"
-	// known defect of the importer: no static type (plan 033, Fuera)
-	elmNoType = "elm.Import keeps no static type: no 32-bit check, and the bounds are not promoted"
 )
 
 func quantityStepRows() []stepRow {
@@ -169,29 +161,25 @@ func quantityStepRows() []stepRow {
 		add("width of "+r[0], "= "+r[1], specWidth, true)
 		add("Width("+r[0]+")", "= "+r[1], specWidth+" (function form)", true)
 	}
-	// A null bound, open or closed, is still null: the closed one by the 1c65
-	// follow-up (Start and End at a closed null bound), where the text takes the
-	// extreme of the type.
+	// An open null bound is unknown, and so is the width.
 	for _, e := range []string{
 		"Interval[0, null)", "Interval(null, 5)", "Interval[1.0, null)", "Interval(null, 5.0]",
-		"Interval[1 'mg', null)", "Interval[0, null]", "Interval[null, 5]", "Interval[0.0, null]",
-		"Interval[null, 5.0 'mg']",
+		"Interval[1 'mg', null)",
 	} {
-		closed := strings.HasSuffix(e, "]") && (strings.Contains(e, "null]") || strings.HasPrefix(e, "Interval[null"))
 		for _, expr := range []string{"width of " + e, "Width(" + e + ")", "Size(" + e + ")"} {
-			rows = append(rows, stepRow{expr: expr, want: "null", control: true, handOnly: closed,
-				spec: "Appendix B, Width and Size: a null bound; held at null until 1c65"})
+			rows = append(rows, stepRow{expr: expr, want: "null", control: true, spec: "Appendix B, Width and Size: an unknown bound"})
 		}
 	}
+	rows = append(rows, closedNullStepRows()...)
 
 	// The range of the type. Integer is 32 bits, known by the static type, so the
 	// imported library, which has none, keeps answering 2147483648.
 	rows = append(rows,
-		stepRow{expr: "width of Interval[-1, 2147483647]", want: "null", spec: specRange, elm: "2147483648", elmWhy: elmNoType},
-		stepRow{expr: "Width(Interval[-1, 2147483647])", want: "null", spec: specRange, elm: "2147483648", elmWhy: elmNoType},
+		stepRow{expr: "width of Interval[-1, 2147483647]", want: "null", spec: specRange},
+		stepRow{expr: "Width(Interval[-1, 2147483647])", want: "null", spec: specRange},
 		stepRow{expr: "width of Interval[0, 2147483647]", want: "= 2147483647", spec: specRange, control: true},
 		stepRow{expr: "width of Interval[-1, 2147483646]", want: "= 2147483647", spec: specRange, control: true},
-		stepRow{expr: "width of Interval[-2147483648, 0]", want: "null", spec: specRange, elm: "2147483648", elmWhy: elmNoType},
+		stepRow{expr: "width of Interval[-2147483648, 0]", want: "null", spec: specRange},
 		stepRow{expr: "width of Interval[-2147483647, 0]", want: "= 2147483647", spec: specRange, control: true},
 		// A Long is 64 bits, and null by every path.
 		stepRow{expr: "width of Interval[-1L, 9223372036854775807L]", want: "null", spec: specRange},
@@ -263,8 +251,8 @@ func quantityStepRows() []stepRow {
 	}
 	// Past the range: the sum of the point size is the one checked.
 	rows = append(rows,
-		stepRow{expr: "Size(Interval[0, 2147483647])", want: "null", spec: specRange, elm: "2147483648", elmWhy: elmNoType},
-		stepRow{expr: "Size(Interval[-1, 2147483646])", want: "null", spec: specRange, elm: "2147483648", elmWhy: elmNoType},
+		stepRow{expr: "Size(Interval[0, 2147483647])", want: "null", spec: specRange},
+		stepRow{expr: "Size(Interval[-1, 2147483646])", want: "null", spec: specRange},
 		stepRow{expr: "Size(Interval[0L, 9223372036854775807L])", want: "null", spec: specRange},
 		stepRow{expr: "Size(Interval[-1L, 9223372036854775806L])", want: "null", spec: specRange},
 	)
@@ -275,9 +263,6 @@ func quantityStepRows() []stepRow {
 func checkStep(t *testing.T, r stepRow, imported bool) {
 	t.Helper()
 	want := r.want
-	if imported && r.elm != "" {
-		want = r.elm
-	}
 	if rest, ok := strings.CutPrefix(want, "= "); ok {
 		if got := millisAt(t, minus0300, "(("+r.expr+") = ("+rest+"))", imported); got != "true" {
 			t.Errorf("imported %v: %s is not %s (%s)\n  %s", imported, r.expr, rest,
@@ -288,6 +273,30 @@ func checkStep(t *testing.T, r stepRow, imported bool) {
 	if got := millisAt(t, minus0300, r.expr, imported); got != want {
 		t.Errorf("imported %v: %s = %s, want %s\n  %s", imported, r.expr, got, want, r.spec)
 	}
+}
+
+// closedNullStepRows: a closed null bound is the minimum or the maximum of the
+// type (Appendix B, Start and End; plan 039), and a result past the range of the
+// type is null. The area `quantitysteps` does not hold them: the references
+// answer with a wrapped or an unrelated number.
+func closedNullStepRows() []stepRow {
+	var rows []stepRow
+	// Size is null in every one.
+	add := func(e, width string) {
+		for _, r := range []struct{ expr, want, spec string }{
+			{"width of " + e, width, specWidth},
+			{"Width(" + e + ")", width, specWidth},
+			{"Size(" + e + ")", "null", specSize},
+		} {
+			rows = append(rows, stepRow{expr: r.expr, want: r.want, control: true, handOnly: true, spec: r.spec})
+		}
+	}
+	add("Interval[0, null]", "= 2147483647")
+	add("Interval[null, 5]", "null")
+	add("Interval[0.0, null]", "= 99999999999999999999.99999999")
+	// The extreme of a Quantity has unit 1, which does not compare with mg.
+	add("Interval[null, 5.0 'mg']", "null")
+	return rows
 }
 
 // TestQuantityStepByHand holds every row to the answer of the text, compiled. The
@@ -307,11 +316,8 @@ func TestQuantityStepByHand(t *testing.T) {
 	}
 }
 
-// TestQuantityStepThroughImportedELM holds every row to its own answer when the
-// library is the ELM the compiler writes and the importer reads back. The importer
-// keeps no static type (plan 033, "Fuera"): the rows that need it carry the answer
-// the importer gives, as a known defect, and the 64-bit rows are null by this path
-// too.
+// TestQuantityStepThroughImportedELM holds every row to the same answer when the
+// library is the ELM the compiler writes and the importer reads back.
 func TestQuantityStepThroughImportedELM(t *testing.T) {
 	for _, kind := range []struct {
 		name    string
@@ -424,12 +430,10 @@ func TestQuantityStepFromTheReferenceELM(t *testing.T) {
 		{name: "W5", want: "2"},                  // width of Interval[1, 4)
 		{name: "S1", want: "3.0", known: "null"}, // backlog 4: the Size node
 		{name: "S2", want: "4", known: "null"},   // backlog 4: the Size node
-		// The overflow of the type. O1 is past the 32 bits of an Integer, which only the static
-		// type knows and the imported ELM does not keep (backlog 4): it gives 2147483648, and
-		// null by the compiled library. O3 and O4 are Size, which imports as null (backlog 4),
-		// so they say nothing about the 64-bit check; the 64-bit one is held by the compiled
-		// rows and by W4.
-		{name: "O1", want: "null", known: "2147483648"},
+		// The overflow of the type. The interval keeps the Integer its literals are, so O1 is
+		// null (plan 039). O3 and O4 are Size, which imports as null (backlog 4), so they say
+		// nothing about the 64-bit check; it is held by the compiled rows and by W4.
+		{name: "O1", want: "null"},
 		{name: "O2", want: "2147483647"},
 		{name: "O3", want: "null", known: "null"},
 		{name: "O4", want: "9223372036854775807", known: "null"},

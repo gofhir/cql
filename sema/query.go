@@ -208,7 +208,7 @@ func (c *checker) inferFunctionCall(e *ast.FunctionCall) Type {
 			// `Shout(Enc.status)` needing FHIRHelpers.ToString recorded nothing.
 			for i, conv := range convs {
 				if i < len(exprs) {
-					c.convert(exprs[i], conv)
+					c.convertToDeclared(exprs[i], conv)
 				}
 			}
 			return c.typeOfFunction(fn, args)

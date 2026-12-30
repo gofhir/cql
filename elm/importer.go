@@ -228,6 +228,15 @@ func importTypeSpecifier(ts *TypeSpecifier) ast.TypeSpecifier {
 	}
 }
 
+// importAsType is the type of an As: its specifier, or else the name in asType
+// (ELM, As, https://cql.hl7.org/N1A/04-logicalspecification.html#as).
+func importAsType(node *ExpressionNode) ast.TypeSpecifier {
+	if node.AsTypeSpecifier == nil && node.AsType != "" {
+		return parseDataType(node.AsType)
+	}
+	return importTypeSpecifier(node.AsTypeSpecifier)
+}
+
 func importAccessLevel(s string) ast.AccessLevel {
 	if strings.EqualFold(s, "Private") {
 		return ast.AccessPrivate
@@ -317,12 +326,12 @@ func ImportExpression(node *ExpressionNode) ast.Expression {
 		if node.Strict {
 			return &ast.CastExpression{
 				Operand: importSingleOperand(node),
-				Type:    importTypeSpecifier(node.AsTypeSpecifier),
+				Type:    importAsType(node),
 			}
 		}
 		return &ast.AsExpression{
 			Operand: importSingleOperand(node),
-			Type:    importTypeSpecifier(node.AsTypeSpecifier),
+			Type:    importAsType(node),
 		}
 	case "Convert":
 		return &ast.ConvertExpression{
