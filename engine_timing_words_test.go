@@ -855,6 +855,7 @@ var timingWordOperands = [][]string{
 // CQL and from the ELM of it. The phrases with a quantity only from CQL, whose
 // ELM does not keep it (backlog 1c85).
 func TestTimingWordsAgreeWithStartOfAndEndOf(t *testing.T) {
+	parallelUnlessRewriting(t)
 	type form struct {
 		phrase, written string // with %A and %B for the operands
 		quantity        bool

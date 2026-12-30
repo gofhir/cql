@@ -439,6 +439,7 @@ func answersAt(t *testing.T, seconds int, exprs []string) []string {
 // point before the ending one, each asked by its own phrase, with a precision and
 // without one. Bounds that are not an interval fail in all three.
 func TestProperlyIncludesAPointIsItsDefinition(t *testing.T) {
+	parallelUnlessRewriting(t)
 	for _, group := range []struct {
 		values, precisions []string
 	}{

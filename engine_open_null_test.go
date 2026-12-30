@@ -585,6 +585,7 @@ func openNullVerdict(holds, fails bool) string {
 // out: as sets `(3, null)` and `[4, null)` are the same, and the reading taken
 // tells them apart, so it is in the hand table.
 func TestOpenNullIsItsEnumeration(t *testing.T) {
+	parallelUnlessRewriting(t)
 	intervals := openNullOracleIntervals()
 	var exprs, want []string
 	ask := func(expr string, holds, fails bool) {

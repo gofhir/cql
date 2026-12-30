@@ -232,3 +232,7 @@ Se quitaron de `039-closed-null.sh` dos mutaciones de la ronda 2 que el código 
 ### El caché de las mutaciones
 
 `make check` llenó dos veces un disco: todos los scripts de mutación compartían el `GOCACHE`, y lo compilado para cada mutante quedaba ahí (20 GB medidos). Desde ahora `scripts/run-mutations.py` da a cada script su propio caché, junto a su `GOTMPDIR`, y lo borra cuando el script termina. Con 001, 004, 036 y 039 a la vez el máximo fue de 2,5 GB. Lo prueba `TestRunnerGivesEachScriptItsOwnGOCACHE`, que falla sin el cambio.
+
+### Duración de los tests en CI
+
+La primera corrida de CI pasó los 10 minutos que Go da a un paquete: `TestAClosedNullWrittenAsTheExtremeChangesNoAnswer` tardaba 134 s con `-race`, y `main` ya usaba 495 s. Casi todo era analizar los mismos intervalos en decenas de miles de expresiones. Ahora cada intervalo se escribe una vez, como definición; las 61.537 expresiones respondieron igual de las dos formas. Ese test y otros tres pesados corren en paralelo.

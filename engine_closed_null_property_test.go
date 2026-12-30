@@ -2,7 +2,9 @@ package cql
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -398,6 +400,38 @@ func TestTheLimitsOfTheNullProperty(t *testing.T) {
 	}
 }
 
+var intervalSelector = regexp.MustCompile(`Interval[\[(][^\])]*[\])]`)
+
+// nullPropertyAnswers asks the expressions with each interval written once, in a
+// definition they name. Nearly all the time goes to parsing, and an interval is
+// in hundreds of expressions: written in each, the test took over two minutes in
+// CI, with the race detector. An expression of one interval has it written in it.
+func nullPropertyAnswers(t *testing.T, exprs []string) []string {
+	t.Helper()
+	engine := NewEngine()
+	answers := make([]string, 0, len(exprs))
+	for part := range slices.Chunk(exprs, 400) {
+		names := map[string]string{}
+		var preamble strings.Builder
+		named := make([]string, len(part))
+		for i, expr := range part {
+			if len(intervalSelector.FindAllString(expr, 2)) < 2 {
+				named[i] = expr
+				continue
+			}
+			named[i] = intervalSelector.ReplaceAllStringFunc(expr, func(selector string) string {
+				if names[selector] == "" {
+					names[selector] = "I" + strconv.Itoa(len(names))
+					preamble.WriteString("define " + names[selector] + ": " + selector + "\n")
+				}
+				return names[selector]
+			})
+		}
+		answers = append(answers, closedNullAnswers(t, engine, preamble.String(), named)...)
+	}
+	return answers
+}
+
 // The floor of the comparisons whose written spelling is not an error, so that a
 // change that breaks the written side does not pass by comparing nothing.
 const nullPropertyFloor = 27000
@@ -405,6 +439,7 @@ const nullPropertyFloor = 27000
 // TestAClosedNullWrittenAsTheExtremeChangesNoAnswer fails on any difference
 // outside the written limits, and on a limit no difference is left for.
 func TestAClosedNullWrittenAsTheExtremeChangesNoAnswer(t *testing.T) {
+	parallelUnlessRewriting(t)
 	cases := slices.Concat(nullPropertyUnaryCases(), nullPropertyBinaryCases())
 	// Each expression is asked once: an interval with no null is spelled one way.
 	index := map[string]int{}
@@ -417,7 +452,7 @@ func TestAClosedNullWrittenAsTheExtremeChangesNoAnswer(t *testing.T) {
 			}
 		}
 	}
-	answers := closedNullAnswers(t, NewEngine(), "", exprs)
+	answers := nullPropertyAnswers(t, exprs)
 
 	used := make([]int, len(nullPropertyLimits))
 	compared, failures := 0, 0
