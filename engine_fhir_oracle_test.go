@@ -1111,7 +1111,7 @@ func fhirEngineAnswers(t *testing.T, defs map[string]string) map[string]string {
 	}
 	src := string(raw)
 	header := src[:snapshotDefine.FindStringIndex(src)[0]]
-	provider, patient := snapshotProvider(t)
+	provider, patient := snapshotProvider(t, snapshotDataFile("fhir"))
 	engine := NewEngine(WithDataProvider(provider))
 	out := make(map[string]string, len(defs))
 	for name, expr := range defs {

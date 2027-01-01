@@ -101,6 +101,12 @@ func elementEquality(a, b fptypes.Value) elementVerdict {
 	if cqltypes.ModelAgainstSystem(a, b) {
 		return elementsUnequal
 	}
+	if equal, decided := cqltypes.ModelValuesEqual(a, b); decided {
+		if equal {
+			return elementsEqual
+		}
+		return elementsUnequal
+	}
 	// A bare number held next to a quantity is a quantity of the default unit,
 	// the same as anywhere else. Without this a container was less sure than the
 	// values it holds rather than more: `150 in {150 '1'}` was true while
@@ -326,8 +332,9 @@ func calendarUCUMQuantities(left, right fptypes.Value) bool {
 	return lok && rok && funcs.IsCalendarUCUMDurationPair(lq.Unit(), rq.Unit())
 }
 
-// incomparableQuantities reports two quantities whose dimensions differ, which is
-// a comparison with no answer rather than a negative one.
+// incomparableQuantities reports two quantities whose dimensions differ, or whose
+// units have no exact conversion, which is a comparison with no answer rather than
+// a negative one.
 //
 // CQL says it twice, once for equality and once for ordering, and names an
 // example of each:
@@ -345,9 +352,12 @@ func calendarUCUMQuantities(left, right fptypes.Value) bool {
 // coexisted with it.
 //
 // Whether two units are commensurable is fhirpath's question and it answers it:
-// Quantity.Comparable is the same predicate its own `=` uses to return empty for
+// Quantity.Decidable is the same predicate its own `=` uses to return empty for
 // `1 'kg' = 1 'm'`. Asking it beats a second implementation of unit algebra here,
-// and it is the reason this is a small change.
+// and it is the reason this is a small change. It also leaves out a logarithmic,
+// tangent or square-root scale against another unit, `2 'B' = 100 '1'`: the
+// library has no exact conversion between them, so `=` has no more of an answer
+// than `<` has.
 //
 // Equivalence is deliberately not included. `~` never returns null in CQL — it
 // answers whether two values are the same to the precision at hand — so
@@ -355,7 +365,7 @@ func calendarUCUMQuantities(left, right fptypes.Value) bool {
 func incomparableQuantities(left, right fptypes.Value) bool {
 	lq, lok := left.(fptypes.Quantity)
 	rq, rok := right.(fptypes.Quantity)
-	return lok && rok && !lq.Comparable(rq)
+	return lok && rok && !lq.Decidable(rq)
 }
 
 // queryCombo holds one combination of alias bindings from a multi-source query.
@@ -1647,7 +1657,7 @@ func (e *Evaluator) evalBinary(n *ast.BinaryExpression) (fptypes.Value, error) {
 		if res, handled := containerEquality(left, right); handled {
 			return res, nil
 		}
-		return fptypes.NewBoolean(left.Equal(right)), nil
+		return fptypes.NewBoolean(cqltypes.EqualValues(left, right)), nil
 	case ast.OpNotEqual:
 		if lt, lok := left.(cqltypes.Tuple); lok {
 			if rt, rok := right.(cqltypes.Tuple); rok {
@@ -1682,7 +1692,7 @@ func (e *Evaluator) evalBinary(n *ast.BinaryExpression) (fptypes.Value, error) {
 			}
 			return fptypes.NewBoolean(!isTrue(res)), nil
 		}
-		return fptypes.NewBoolean(!left.Equal(right)), nil
+		return fptypes.NewBoolean(!cqltypes.EqualValues(left, right)), nil
 	case ast.OpEquivalent:
 		// CQL: Tuple equivalence with different shapes is an error
 		if lt, lok := left.(cqltypes.Tuple); lok {
@@ -2209,6 +2219,9 @@ func indexedKeepFirst(lc, rc fptypes.Collection, inRC bool, stop *canceler) fpty
 func sameValue(a, b fptypes.Value) bool {
 	if cqltypes.ModelAgainstSystem(a, b) {
 		return false
+	}
+	if equal, decided := cqltypes.ModelValuesEqual(a, b); decided {
+		return equal
 	}
 	a, b = cqltypes.PairWithQuantity(a, b)
 	if equal, decided := cqltypes.TemporalValuesEqual(a, b); decided {
@@ -2817,10 +2830,11 @@ func dateKey(year, month, day, precision int) string {
 // objectKey keys an object for distinctBucket from its children.
 //
 // An object with an id is keyed by it alone: equal objects have equal ids, and
-// a resource then costs one read. Without one, every child that is not null
+// a resource then costs one read. Without one, every child that has a value
 // is keyed by its count of items and the first two of them, recursively to a
-// depth of three. Element keys (_given) and resourceType are left out, which
-// can only put more objects in a bucket, never split equal ones.
+// depth of three. An element key (_given) is a child like any other: where the
+// value is null it is all the child has. resourceType is left out, which can
+// only put more objects in a bucket, never split equal ones.
 func objectKey(o *fptypes.ObjectValue, depth int) string {
 	if id, ok := o.Get("id"); ok {
 		if s, ok := id.(fptypes.String); ok {
@@ -2834,10 +2848,10 @@ func objectKey(o *fptypes.ObjectValue, depth int) string {
 	sort.Strings(keys)
 	var b strings.Builder
 	for _, k := range keys {
-		if k == "" || k[0] == '_' || k == "resourceType" {
+		if k == "" || k == "resourceType" {
 			continue
 		}
-		items := o.GetCollection(k)
+		items := valued(o.GetCollection(k))
 		if len(items) == 0 {
 			continue // null, or nothing: not a child
 		}
@@ -2854,6 +2868,44 @@ func objectKey(o *fptypes.ObjectValue, depth int) string {
 		b.WriteByte(';')
 	}
 	return b.String()
+}
+
+// valued is the items of c that hold something. A null beside an element
+// (_given) has an item with no value, an element left out has no item, and the
+// two objects are equal, so their keys have to be. An object with no children
+// is no more than one left out.
+func valued(c fptypes.Collection) fptypes.Collection {
+	if !slices.ContainsFunc(c, holdsNothing) {
+		return c
+	}
+	return slices.DeleteFunc(slices.Clone(c), holdsNothing)
+}
+
+// holdsNothing reports an object with no value, or none of whose children holds
+// anything. It stops at the first child that does, and asks the simple ones
+// first: a deep object is not walked to learn that it holds something.
+func holdsNothing(v fptypes.Value) bool {
+	o, ok := v.(*fptypes.ObjectValue)
+	if !ok {
+		return false
+	}
+	if o.Valueless() {
+		return true
+	}
+	keys := o.Keys()
+	for _, k := range keys {
+		if c, ok := o.Get(k); ok && c != nil {
+			if _, object := c.(*fptypes.ObjectValue); !object {
+				return false
+			}
+		}
+	}
+	for _, k := range keys {
+		if slices.ContainsFunc(o.GetCollection(k), func(v fptypes.Value) bool { return !holdsNothing(v) }) {
+			return false
+		}
+	}
+	return true
 }
 
 // childValueKey keys one item of an object's child.
@@ -3182,7 +3234,7 @@ func (e *Evaluator) evalUnary(n *ast.UnaryExpression) (fptypes.Value, error) {
 			if err != nil {
 				return nil, err
 			}
-			if start != nil && end != nil && start.Equal(end) {
+			if start != nil && end != nil && cqltypes.EqualValues(start, end) {
 				return start, nil
 			}
 		}
@@ -3244,7 +3296,7 @@ func (e *Evaluator) evalCase(n *ast.CaseExpression) (fptypes.Value, error) {
 			if err != nil {
 				return nil, err
 			}
-			if comp != nil && when != nil && comp.Equal(when) {
+			if comp != nil && when != nil && cqltypes.EqualValues(comp, when) {
 				return e.Eval(item.Then)
 			}
 		}

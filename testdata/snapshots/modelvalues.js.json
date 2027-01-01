@@ -1,0 +1,742 @@
+{
+  "library": "corpus modelvalues.cql",
+  "sourceSha256": "c79d4d242b13b46106cc125578d23e4108d96774d4efd7724602e90b104e7251",
+  "engine": "cql-execution 3.3.2, cql-exec-fhir 2.2.0",
+  "evaluationDateTime": "2026-01-01T00:00:00.000-03:00",
+  "results": {
+    "D0": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D1": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D2": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D3": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D4": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D5": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D6": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D7": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D8": {
+      "type": "Integer",
+      "value": "-1"
+    },
+    "D9": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D10": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D11": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D12": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D13": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D14": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D15": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D16": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D17": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D18": {
+      "type": "Integer",
+      "value": "-1"
+    },
+    "D19": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D20": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D21": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D22": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D23": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D24": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D25": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D26": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D27": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D28": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D29": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D30": null,
+    "D31": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D32": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D33": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D34": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D35": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D36": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D37": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D38": {
+      "type": "Integer",
+      "value": "-1"
+    },
+    "D39": null,
+    "D40": null,
+    "D41": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D42": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D43": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D44": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D45": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D46": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D47": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D48": {
+      "type": "Integer",
+      "value": "-1"
+    },
+    "D49": null,
+    "D50": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D51": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D52": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D53": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D54": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D55": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D56": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D57": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D58": {
+      "type": "Integer",
+      "value": "-1"
+    },
+    "D59": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D60": null,
+    "D61": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D62": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D63": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D64": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D65": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D66": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D67": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D68": {
+      "type": "Integer",
+      "value": "-1"
+    },
+    "D69": null,
+    "D70": null,
+    "D71": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D72": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D73": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D74": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D75": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D76": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D77": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D78": {
+      "type": "Integer",
+      "value": "-1"
+    },
+    "D79": null,
+    "D80": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D81": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D82": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D83": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D84": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D85": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D86": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D87": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D88": {
+      "type": "Integer",
+      "value": "0"
+    },
+    "D89": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D90": null,
+    "D91": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D92": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D93": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D95": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D96": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D97": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D98": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D102": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D106": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D110": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D114": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D118": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D122": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D123": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D124": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D125": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D126": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D127": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D128": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D129": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D130": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D131": {
+      "type": "FHIR.string",
+      "value": "g"
+    },
+    "D132": null,
+    "D133": null,
+    "D134": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D135": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D136": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D137": null,
+    "D138": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D139": null,
+    "D140": null,
+    "D141": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D142": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D143": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D144": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D145": {
+      "type": "List",
+      "elements": [
+        {
+          "type": "FHIR.id",
+          "value": "g2"
+        },
+        {
+          "type": "FHIR.id",
+          "value": "lt"
+        },
+        {
+          "type": "FHIR.id",
+          "value": "gid"
+        },
+        {
+          "type": "FHIR.id",
+          "value": "one"
+        },
+        {
+          "type": "FHIR.id",
+          "value": "n"
+        },
+        {
+          "type": "FHIR.id",
+          "value": "gu"
+        },
+        {
+          "type": "FHIR.id",
+          "value": "gd"
+        },
+        {
+          "type": "FHIR.id",
+          "value": "gram"
+        },
+        {
+          "type": "FHIR.id",
+          "value": "mg"
+        },
+        {
+          "type": "FHIR.id",
+          "value": "g"
+        }
+      ]
+    },
+    "D146": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D147": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D148": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D149": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D150": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D151": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D152": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D153": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D154": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D155": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D156": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D158": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D159": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D160": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D161": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D162": null,
+    "D163": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D164": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D165": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D166": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D167": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D168": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D169": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D170": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D171": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D172": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D173": {
+      "type": "Integer",
+      "value": "3"
+    },
+    "D174": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D175": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D176": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D177": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D178": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D179": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D180": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D181": {
+      "type": "Integer",
+      "value": "2"
+    },
+    "D182": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D183": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D184": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D185": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D186": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D187": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D188": null,
+    "D189": null,
+    "D190": null,
+    "D191": {
+      "type": "Quantity",
+      "value": "1",
+      "unit": "B"
+    },
+    "D192": null,
+    "D193": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D194": {
+      "type": "Boolean",
+      "value": false
+    },
+    "D195": null,
+    "D196": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D197": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D198": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D199": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D200": {
+      "type": "Integer",
+      "value": "1"
+    },
+    "D201": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D202": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D203": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D204": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D205": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D206": {
+      "type": "Boolean",
+      "value": true
+    },
+    "D208": {
+      "type": "Boolean",
+      "value": false
+    }
+  }
+}
