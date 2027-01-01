@@ -25,7 +25,7 @@ trap 'rm -rf "$work"' EXIT
 java_image=maven:3.10.0-eclipse-temurin-25
 node_image=node:24.22.3
 
-areas="arithmetic integer scope types fhir codes codesets membership fhirmembership division units temporal crossmodel decimalstrings quantitystrings decimalliterals suitegaps limits limitsexp conversions durations uncertainty ages differences durationrange intervalbounds mixeddates fractionaloffset expansions expansionsoffset collapses openbounds openboundsoffset millis quantitysteps overlapsunion opennull timingwords properpoints closednull"
+areas="arithmetic integer scope types fhir codes codesets membership fhirmembership division units temporal crossmodel decimalstrings quantitystrings decimalliterals suitegaps limits limitsexp conversions durations uncertainty ages differences durationrange intervalbounds mixeddates fractionaloffset expansions expansionsoffset collapses openbounds openboundsoffset millis quantitysteps overlapsunion opennull timingwords properpoints closednull modelvalues"
 
 # The areas evaluated at an offset other than -03:00, each with the offset the
 # harness is told through CQL_EVALUATION_OFFSET, and only for that area: one
@@ -68,7 +68,10 @@ generate() {
 		java -cp "out:lib/*" Translate /o/in/lib/FHIRHelpers-4.0.1.cql /o/in/lib > /o/elm/FHIRHelpers.elm.json
 		for a in $AREAS; do
 			data=-
-			case $a in fhir | fhirmembership | crossmodel) data=/o/in/snapshots/fhir-data.json ;; esac
+			case $a in
+				fhir | fhirmembership | crossmodel) data=/o/in/snapshots/fhir-data.json ;;
+				modelvalues) data=/o/in/snapshots/modelvalues-data.json ;;
+			esac
 			unset CQL_EVALUATION_OFFSET
 			for o in $OFFSETS; do
 				if [ "${o%%=*}" = "$a" ]; then export CQL_EVALUATION_OFFSET=${o#*=}; fi
@@ -97,7 +100,10 @@ generate() {
 	docker run --rm -v "$harness":/w -v "$out":/o -w /w -e "AREAS=$areas" -e "OFFSETS=$offsets" "$node_image" sh -ec '
 		for a in $AREAS; do
 			data=
-			case $a in fhir | fhirmembership | crossmodel) data=/o/in/snapshots/fhir-data.json ;; esac
+			case $a in
+				fhir | fhirmembership | crossmodel) data=/o/in/snapshots/fhir-data.json ;;
+				modelvalues) data=/o/in/snapshots/modelvalues-data.json ;;
+			esac
 			unset CQL_EVALUATION_OFFSET
 			for o in $OFFSETS; do
 				if [ "${o%%=*}" = "$a" ]; then export CQL_EVALUATION_OFFSET=${o#*=}; fi

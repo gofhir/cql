@@ -205,7 +205,7 @@ func IntervalPointFrom(interval cqltypes.Interval) (fptypes.Value, error) {
 	if !interval.LowClosed || !interval.HighClosed {
 		return nil, nil
 	}
-	if interval.Low.Equal(interval.High) {
+	if cqltypes.EqualValues(interval.Low, interval.High) {
 		return interval.Low, nil
 	}
 	return nil, nil

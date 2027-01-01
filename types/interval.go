@@ -490,6 +490,9 @@ func valuesEqual(a, b fptypes.Value) bool {
 	if a == nil || b == nil || ModelAgainstSystem(a, b) {
 		return false
 	}
+	if equal, decided := ModelValuesEqual(a, b); decided {
+		return equal
+	}
 	a, b = PairWithQuantity(a, b)
 	if equal, decided := temporalValuesEqual(a, b); decided {
 		return equal

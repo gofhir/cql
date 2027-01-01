@@ -171,6 +171,13 @@ var snapshotAreas = []struct {
 	// docs/plans/039-numeric-null-end-of-type.md, where a closed null bound is the
 	// minimum or the maximum of the point type.
 	{"closednull", 653, true},
+	// Written by hand: the probes of docs/plans/041-model-values-by-element.md,
+	// where two values of the model are equal by their elements, on
+	// testdata/snapshots/modelvalues-data.json; and what else fhirpath v1.17.0
+	// moves: a logarithmic, tangent or square-root scale against another unit
+	// (D186 to D202, D206 and D207), and conversions that are now exact (D203 to
+	// D205, D208).
+	{"modelvalues", 209, true},
 }
 
 // TestAnswersMatchTheSnapshots holds this engine to the answers it gave over
@@ -245,7 +252,7 @@ func snapshotAnswers(t *testing.T, area string) map[string]string {
 	opts := []Option{WithEvaluationTimestamp(time.Date(2026, 1, 1, 0, 0, 0, 0, time.FixedZone("", evaloffset.Seconds(area))))}
 	var patient json.RawMessage
 	if readsFHIRData(area) {
-		provider, subject := snapshotProvider(t)
+		provider, subject := snapshotProvider(t, snapshotDataFile(area))
 		opts = append(opts, WithDataProvider(provider))
 		patient = subject
 	}
@@ -369,17 +376,25 @@ func snapshotDecimalOf(answer string) (d decimal.Decimal, float, ok bool) {
 	return d, digits > snapshotFloatDigits, true
 }
 
-// snapshotProvider serves the fhir area's resources, and its patient.
-// readsFHIRData reports whether an area's definitions read the resources of
-// testdata/snapshots/fhir-data.json, as scripts/references.sh serves them to
-// both reference engines.
+// readsFHIRData reports whether an area's definitions read the resources of a
+// data file, snapshotDataFile, as scripts/references.sh serves them to both
+// reference engines.
 func readsFHIRData(area string) bool {
-	return area == "fhir" || area == "fhirmembership" || area == "crossmodel"
+	return area == "modelvalues" || area == "fhir" || area == "fhirmembership" || area == "crossmodel"
 }
 
-func snapshotProvider(t *testing.T) (provider eval.DataProvider, patient json.RawMessage) {
+// snapshotDataFile is the data file of testdata/snapshots an area reads.
+func snapshotDataFile(area string) string {
+	if area == "modelvalues" {
+		return "modelvalues-data.json"
+	}
+	return "fhir-data.json"
+}
+
+// snapshotProvider serves the resources of a data file, and its patient.
+func snapshotProvider(t *testing.T, file string) (provider eval.DataProvider, patient json.RawMessage) {
 	t.Helper()
-	raw, err := os.ReadFile(filepath.Join("testdata", "snapshots", "fhir-data.json"))
+	raw, err := os.ReadFile(filepath.Join("testdata", "snapshots", file))
 	if err != nil {
 		t.Fatal(err)
 	}

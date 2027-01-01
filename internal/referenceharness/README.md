@@ -458,6 +458,21 @@ go run ./internal/referenceharness/differential/drift -old <dir> -new testdata/s
   -divergences arithmetic integer scope types fhir codes codesets membership fhirmembership division
 ```
 
+## The area `modelvalues`
+
+`testdata/snapshots/modelvalues.cql` holds the probes of
+`docs/plans/041-model-values-by-element.md`: two values of the model are equal
+by their elements. It is written by hand and runs, like `fhir`, one definition
+a library, on its own synthetic data, `testdata/snapshots/modelvalues-data.json`.
+cql-execution does not answer the 21 definitions the translator refuses:
+
+- D94, a choice cast to `System.Quantity`;
+- D99 to D101, D103 to D105, D107 to D109, D111 to D113, D115 to D117 and D119
+  to D121, `=`, `!=` and `in` over two `Observation.value`, a choice for which
+  the call is ambiguous;
+- D157, a sort of a choice;
+- D207, a unit it cannot read, `[m/s2/Hz^(1/2)]`, which UCUM has.
+
 ## Two things worth knowing
 
 Up to 3.26.0, `cql-to-elm-cli`'s published POM was invalid — it declared

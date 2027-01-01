@@ -1,0 +1,209 @@
+D0	Boolean true
+D1	Boolean true
+D10	Boolean true
+D100	Boolean false
+D101	Boolean false
+D102	Integer 2
+D103	Boolean true
+D104	Boolean false
+D105	Boolean false
+D106	Integer 2
+D107	error: CQL evaluation error: FHIRHelpers CQL Message error: FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.
+D108	error: CQL evaluation error: FHIRHelpers CQL Message error: FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.
+D109	error: CQL evaluation error: FHIRHelpers CQL Message error: FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.
+D11	Boolean true
+D110	Integer 2
+D111	Boolean true
+D112	Boolean false
+D113	Boolean false
+D114	Integer 2
+D115	Boolean true
+D116	Boolean false
+D117	Boolean false
+D118	Integer 1
+D119	Boolean true
+D12	Integer 2
+D120	Boolean false
+D121	Boolean false
+D122	Integer 1
+D123	Boolean true
+D124	Boolean false
+D125	Boolean true
+D126	Integer 2
+D127	Boolean false
+D128	Boolean false
+D129	Boolean true
+D13	Boolean false
+D130	Boolean true
+D131	String "mg"
+D132	null
+D133	null
+D134	Boolean false
+D135	Boolean true
+D136	Integer 1
+D137	error: CQL evaluation error: FHIRHelpers CQL Message error: FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.
+D138	error: CQL evaluation error: FHIRHelpers CQL Message error: FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.
+D139	error: CQL evaluation error: point from requires a unit interval
+D14	Integer 2
+D140	error: CQL evaluation error: point from requires a unit interval
+D141	Boolean true
+D142	Boolean false
+D143	Boolean true
+D144	Boolean true
+D145	List[String "g", String "g2", String "gd", String "gid", String "gram", String "gu", String "lt", String "mg", String "n", String "one"]
+D146	Boolean false
+D147	Integer 1
+D148	Integer 1
+D149	Integer 1
+D15	Integer 1
+D150	Integer 2
+D151	Boolean true
+D152	Boolean true
+D153	Boolean true
+D154	Boolean false
+D155	Boolean false
+D156	Boolean false
+D157	error: CQL evaluation error: cannot compare type Quantity for sorting
+D158	Boolean true
+D159	Integer 2
+D16	Integer 0
+D160	Integer 2
+D161	Integer 1
+D162	Quantity {"value":1,"unit":"g","system":"http://unitsofmeasure.org","code":"g"}
+D163	Boolean false
+D164	Boolean true
+D165	Boolean false
+D166	Integer 2
+D167	Boolean false
+D168	Boolean false
+D169	Boolean false
+D17	Boolean false
+D170	Integer 2
+D171	Integer 2
+D172	Integer 2
+D173	Integer 3
+D174	Boolean true
+D175	Boolean true
+D176	Boolean false
+D177	Integer 2
+D178	Boolean true
+D179	Boolean true
+D18	Integer -1
+D180	Boolean false
+D181	Integer 2
+D182	Boolean true
+D183	Boolean true
+D184	Boolean true
+D185	Integer 1
+D186	null
+D187	null
+D188	null
+D189	null
+D19	Boolean false
+D190	null
+D191	null
+D192	null
+D193	null
+D194	null
+D195	null
+D196	null
+D197	null
+D198	null
+D199	Boolean false
+D2	Integer 2
+D20	Boolean true
+D200	Integer 2
+D201	Boolean false
+D202	Boolean true
+D203	Boolean false
+D204	Boolean false
+D205	Boolean true
+D206	null
+D207	null
+D208	Boolean true
+D21	Boolean true
+D22	Integer 1
+D23	Boolean false
+D24	Integer 1
+D25	Integer 0
+D26	Integer 1
+D27	Boolean true
+D28	Integer 0
+D29	Boolean true
+D3	Boolean false
+D30	Boolean true
+D31	Boolean true
+D32	Integer 2
+D33	Boolean false
+D34	Integer 2
+D35	Integer 1
+D36	Integer 0
+D37	Boolean false
+D38	Integer -1
+D39	Boolean false
+D4	Integer 2
+D40	null
+D41	Boolean false
+D42	Integer 1
+D43	Boolean false
+D44	Integer 1
+D45	Integer 1
+D46	Integer 0
+D47	null
+D48	null
+D49	null
+D5	Integer 1
+D50	null
+D51	Boolean false
+D52	Integer 2
+D53	Boolean false
+D54	Integer 2
+D55	Integer 1
+D56	Integer 0
+D57	Boolean false
+D58	Integer -1
+D59	Boolean false
+D6	Integer 0
+D60	Boolean true
+D61	Boolean true
+D62	Integer 2
+D63	Boolean false
+D64	Integer 2
+D65	Integer 1
+D66	Integer 0
+D67	Boolean false
+D68	Integer -1
+D69	Boolean false
+D7	Boolean false
+D70	error: CQL evaluation error: FHIRHelpers CQL Message error: FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.
+D71	error: CQL evaluation error: FHIRHelpers CQL Message error: FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.
+D72	Integer 2
+D73	error: CQL evaluation error: FHIRHelpers CQL Message error: FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.
+D74	Integer 2
+D75	Integer 1
+D76	Integer 0
+D77	Boolean false
+D78	Integer -1
+D79	Boolean false
+D8	Integer -1
+D80	Boolean true
+D81	Boolean true
+D82	Integer 1
+D83	Boolean false
+D84	Integer 1
+D85	Integer 0
+D86	Integer 1
+D87	Boolean true
+D88	Integer 0
+D89	Boolean true
+D9	Boolean false
+D90	null
+D91	Integer 1
+D92	Integer 2
+D93	Integer 2
+D94	Integer 2
+D95	Integer 2
+D96	Integer 1
+D97	Integer 1
+D98	Integer 2
+D99	Boolean true
